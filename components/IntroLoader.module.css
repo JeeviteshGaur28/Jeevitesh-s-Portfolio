@@ -121,3 +121,13 @@
     animation-duration: 0.01ms;
   }
 }
+
+@media (max-width: 767.98px) {
+  .grid {
+    width: 140%;
+  }
+
+  .pillWrap {
+    scale: 0.9;
+  }
+}

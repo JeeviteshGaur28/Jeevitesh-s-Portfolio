@@ -55,7 +55,7 @@ export function ScaleStage({ children }: { children: React.ReactNode }) {
   const isScaled = scale > 1;
 
   return (
-    <div style={{ height: isScaled ? naturalHeight * scale : undefined, overflow: "hidden" }}>
+    <div style={{ height: isScaled ? naturalHeight * scale : undefined, overflowX: "clip" }}>
       <div
         ref={innerRef}
         style={isScaled ? { transform: `scale(${scale})`, transformOrigin: "top center" } : undefined}

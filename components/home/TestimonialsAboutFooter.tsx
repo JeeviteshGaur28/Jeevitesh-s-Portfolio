@@ -13,6 +13,7 @@ function SectionHeading({ children, gap = "10px" }: { children: string; gap?: st
   return (
     <div className="flex items-end" style={{ gap }}>
       <h2
+        data-home-section-title
         className="whitespace-nowrap font-bricolage text-[52px] leading-[52.275px] tracking-[-1.792px] text-[#0C0C0C] dark:text-[#EFF0F1]"
         style={OPSZ}
       >
@@ -25,7 +26,7 @@ function SectionHeading({ children, gap = "10px" }: { children: string; gap?: st
 
 function NeomorphicPill({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`flex shrink-0 items-center justify-center whitespace-nowrap rounded-[98px] bg-[#EFF0F1] px-[28px] py-[16px] dark:bg-[#18191B] ${NEOMORPHIC_SHADOW}`}>
+    <div data-neomorphic-pill className={`flex shrink-0 items-center justify-center whitespace-nowrap rounded-[98px] bg-[#EFF0F1] px-[28px] py-[16px] dark:bg-[#18191B] ${NEOMORPHIC_SHADOW}`}>
       {children}
     </div>
   );
@@ -50,7 +51,7 @@ function CtaPill({ label, href, external }: { label: string; href: string; exter
 
 function TestimonialsHeadingRow() {
   return (
-    <div className="border-b-[0.8px] border-l-[0.8px] border-r-[0.8px] border-[#c3c4c8] pb-[40px] pl-[27px] pt-[105px]">
+    <div data-section-heading-row className="border-b-[0.8px] border-l-[0.8px] border-r-[0.8px] border-[#c3c4c8] pb-[40px] pl-[27px] pt-[105px]">
       <SectionHeading>Testimonials</SectionHeading>
     </div>
   );
@@ -60,7 +61,7 @@ const FILTER_PILLS = ["What people say", "Feedback", "Opinions"];
 
 function FilterPillsRow() {
   return (
-    <div className="flex items-center gap-[43px] border-b-[0.8px] border-l-[0.8px] border-r-[0.8px] border-[#c3c4c8] pb-[49px] pl-[27px] pt-[46px]">
+    <div data-testimonial-filters className="flex items-center gap-[43px] border-b-[0.8px] border-l-[0.8px] border-r-[0.8px] border-[#c3c4c8] pb-[49px] pl-[27px] pt-[46px]">
       {FILTER_PILLS.map((label) => (
         <NeomorphicPill key={label}>
           <p className="font-bricolage text-[15px] font-medium text-[#18191B] dark:text-[#EFF0F1]" style={OPSZ}>
@@ -84,10 +85,11 @@ const SIDE_CARDS = [
 
 function TestimonialCardsRow() {
   return (
-    <div className="relative h-[623px] overflow-hidden border-b-[0.8px] border-l-[0.8px] border-r-[0.8px] border-[#c3c4c8]">
+    <div data-testimonial-cards className="relative h-[623px] overflow-hidden border-b-[0.8px] border-l-[0.8px] border-r-[0.8px] border-[#c3c4c8]">
       {SIDE_CARDS.map(({ left, z }) => (
         <div
           key={left}
+          data-testimonial-card="side"
           className={`absolute flex h-[283px] w-[273px] items-center justify-center rounded-[32px] bg-[#EFF0F1] blur-[4px] dark:bg-[#18191B] ${NEOMORPHIC_SHADOW}`}
           style={{ left, top: 170, zIndex: z }}
         >
@@ -95,6 +97,7 @@ function TestimonialCardsRow() {
         </div>
       ))}
       <div
+        data-testimonial-card="center"
         className={`absolute z-[3] flex h-[409px] w-[395px] items-center justify-center rounded-[31px] bg-[#EFF0F1] dark:bg-[#18191B] ${NEOMORPHIC_SHADOW}`}
         style={{ left: 407, top: 107 }}
       >
@@ -106,12 +109,12 @@ function TestimonialCardsRow() {
 
 function AboutRow() {
   return (
-    <div id="about" className="flex">
-      <div className="h-[535px] w-[578px] shrink-0 border-b-[0.8px] border-l-[0.8px] border-r-[0.8px] border-[#c3c4c8] pl-[27px] pt-[70px]">
+    <div id="about" data-about-row className="flex">
+      <div data-about-heading-pane className="h-[535px] w-[578px] shrink-0 border-b-[0.8px] border-l-[0.8px] border-r-[0.8px] border-[#c3c4c8] pl-[27px] pt-[70px]">
         <SectionHeading gap="12px">About</SectionHeading>
       </div>
-      <div className="relative h-[535px] w-[670px] shrink-0 border-b-[0.8px] border-r-[0.8px] border-[#c3c4c8]">
-        <div className="flex w-[602px] flex-col gap-[12px] pl-[34px] pt-[69px] text-[20px] tracking-[-0.1px] text-black dark:text-[#EFF0F1]">
+      <div data-about-copy-pane className="relative h-[535px] w-[670px] shrink-0 border-b-[0.8px] border-r-[0.8px] border-[#c3c4c8]">
+        <div data-about-bio className="flex w-[602px] flex-col gap-[12px] pl-[34px] pt-[69px] text-[20px] tracking-[-0.1px] text-black dark:text-[#EFF0F1]">
           <p className="font-outfit font-medium">Hey there !</p>
           <p className="text-justify font-outfit">
             {`I'm Jeevitesh. I like taking things apart to understand how they work, questioning why they work the way they do, and designing how they could work better. My work sits at the intersection of interfaces, systems thinking and emerging tech - VR, computer vision, physical computing. I care less about how something looks and more about whether it works for the person using it.`}
@@ -120,7 +123,7 @@ function AboutRow() {
             {`When I'm not designing, you'll find me scouting Ahmedabad for good chai and better food, or losing badly at pool.`}
           </p>
         </div>
-        <div className="absolute" style={{ left: 41, top: 395 }}>
+        <div data-about-cta className="absolute" style={{ left: 41, top: 395 }}>
           <CtaPill label="Full Story" href="#" />
         </div>
       </div>
@@ -130,10 +133,11 @@ function AboutRow() {
 
 function BackToTopRow() {
   return (
-    <div className="relative h-[222px] border-l-[0.8px] border-r-[0.8px] border-[#c3c4c8]">
+    <div data-back-to-top-row className="relative h-[222px] border-l-[0.8px] border-r-[0.8px] border-[#c3c4c8]">
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        data-back-to-top
         className="absolute flex h-[37px] w-[130.05px] items-center justify-center gap-[6px] rounded-[20px] border-[0.8px] border-[#121212] bg-[#EFF0F1] px-[14px] py-[10px] dark:border-[#EFF0F1] dark:bg-[#18191B]"
         style={{ left: 555.2, top: 104 }}
       >
@@ -159,14 +163,14 @@ function BackToTopRow() {
 
 function FooterLeft() {
   return (
-    <div className="h-[432px] w-[686px] shrink-0 overflow-hidden border-b-[0.8px] border-l-[0.8px] border-r-[0.8px] border-[#c3c4c8]">
-      <div className="flex w-[531px] flex-col items-start gap-[27px] pl-[37.2px] pt-[75px]">
+    <div data-footer-left className="h-[432px] w-[686px] shrink-0 overflow-hidden border-b-[0.8px] border-l-[0.8px] border-r-[0.8px] border-[#c3c4c8]">
+      <div data-footer-left-inner className="flex w-[531px] flex-col items-start gap-[27px] pl-[37.2px] pt-[75px]">
         <NeomorphicPill>
           <p className="font-mono text-[20px] font-bold tracking-[-0.1px] text-[#18191B] dark:text-[#EFF0F1]">PORTFOLIO</p>
         </NeomorphicPill>
         <div>
           <div className="flex items-end gap-[10px]">
-            <h3 className="whitespace-nowrap font-bricolage text-[64px] leading-[64.34px] font-medium tracking-[-0.1px] text-black dark:text-[#EFF0F1]" style={OPSZ}>
+            <h3 data-footer-name className="whitespace-nowrap font-bricolage text-[64px] leading-[64.34px] font-medium tracking-[-0.1px] text-black dark:text-[#EFF0F1]" style={OPSZ}>
               Jeevitesh Gaur
             </h3>
             <span className="mb-[10px] h-[8px] w-[8px] shrink-0 bg-[#FE5B2A] opacity-80" />
@@ -209,8 +213,8 @@ function SocialLink({
 
 function FooterRight() {
   return (
-    <div className="h-[431px] w-[562px] shrink-0 overflow-hidden border-b-[0.8px] border-r-[0.8px] border-[#c3c4c8]">
-      <div className="flex w-[443px] flex-col items-start pl-[60px] pt-[68px]">
+    <div data-footer-right className="h-[431px] w-[562px] shrink-0 overflow-hidden border-b-[0.8px] border-r-[0.8px] border-[#c3c4c8]">
+      <div data-footer-right-inner className="flex w-[443px] flex-col items-start pl-[60px] pt-[68px]">
         <p className="font-bricolage text-[13px] leading-[24px] tracking-[0.32px] text-[#18191B] dark:text-[#EFF0F1]" style={OPSZ}>
           {`Currently based in Ahmedabad, India's Heritage City.`}
           <br />
@@ -236,7 +240,7 @@ function FooterRight() {
           <div className="h-[0.8px] w-full bg-[#c3c4c8]" />
         </div>
 
-        <div className="flex gap-[38px]">
+        <div data-footer-socials className="flex gap-[38px]">
           <SocialLink icon="mail" label="jeeviteshgaur28@gmail.com" href="mailto:jeeviteshgaur28@gmail.com" />
           <SocialLink
             icon="linkedin"
@@ -266,7 +270,7 @@ function FooterRight() {
 
 function CopyrightBar() {
   return (
-    <div className="flex h-[62px] items-center justify-between border-l-[0.8px] border-r-[0.8px] border-[#c3c4c8] px-[38px]">
+    <div data-copyright-bar className="flex h-[62px] items-center justify-between border-l-[0.8px] border-r-[0.8px] border-[#c3c4c8] px-[38px]">
       <p className="whitespace-nowrap font-outfit text-[14px] tracking-[0.24px] text-[#18191B] dark:text-[#EFF0F1]">© Jeevitesh Gaur @2026</p>
       <p className="whitespace-nowrap font-outfit font-light text-[14px] tracking-[-0.1px] text-black dark:text-[#EFF0F1]">
         Designed through iterations, late nights and caffeine
@@ -281,7 +285,7 @@ function CopyrightBar() {
 // not a separate divider strip squeezed in above.
 function FooterBackground() {
   return (
-    <div className="relative overflow-hidden border-t-[0.8px] border-[#c3c4c8]">
+    <div data-footer-background className="relative overflow-hidden border-t-[0.8px] border-[#c3c4c8]">
       <img
         src="/images/plus-grid.png"
         alt=""
@@ -292,8 +296,8 @@ function FooterBackground() {
         alt=""
         className="pointer-events-none absolute left-0 top-0 hidden h-full w-[112.5%] object-cover dark:block"
       />
-      <div className="relative mx-auto max-w-[1440px] px-[96px]">
-        <div className="flex">
+      <div data-home-frame className="relative mx-auto max-w-[1440px] px-[96px]">
+        <div data-footer-row className="flex">
           <FooterLeft />
           <FooterRight />
         </div>
@@ -306,7 +310,7 @@ function FooterBackground() {
 export function TestimonialsAboutFooter() {
   return (
     <section className="relative bg-[#EFF0F1] dark:bg-[#18191B]">
-      <div className="relative mx-auto max-w-[1440px] px-[96px]">
+      <div data-home-frame className="relative mx-auto max-w-[1440px] px-[96px]">
         <TestimonialsHeadingRow />
         <FilterPillsRow />
         <TestimonialCardsRow />

@@ -4,13 +4,16 @@ import { TestimonialsAboutFooter } from "@/components/home/TestimonialsAboutFoot
 import { BottomNav } from "@/components/home/BottomNav";
 import { ScaleStage } from "@/components/ScaleStage";
 import { IntroLoader } from "@/components/IntroLoader";
+// Home-only responsive layer (<1440px). Imported here, not in layout.tsx,
+// so the case study routes don't ship it.
+import "./home-responsive.css";
 
 export default function Home() {
   return (
     <>
       <IntroLoader />
       <ScaleStage>
-        <main className="mx-auto w-[1440px]">
+        <main data-home-main className="mx-auto w-[1440px]">
           <Hero />
           <FeaturedProjects />
           <TestimonialsAboutFooter />
@@ -22,7 +25,7 @@ export default function Home() {
           `position: fixed` descendants, which would break this. Living
           outside it keeps this glued to the real browser edges at its
           own natural, unscaled size on every screen width. */}
-      <div className="fixed bottom-[29px] left-1/2 z-50 -translate-x-1/2">
+      <div data-bottom-nav-shell className="fixed bottom-[29px] left-1/2 z-50 -translate-x-1/2">
         <BottomNav />
       </div>
     </>

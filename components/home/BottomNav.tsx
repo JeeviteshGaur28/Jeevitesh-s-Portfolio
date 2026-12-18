@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import styles from "./BottomNav.module.css";
 
@@ -97,7 +97,7 @@ function CollapsedCenter() {
   );
 }
 
-function ExpandedCenter() {
+function ExpandedCenter({ onNavigate }: { onNavigate: () => void }) {
   // Measuring the hovered word's real position/width directly (instead of
   // relying on layoutId's mount/unmount shared-element detection) and
   // driving one single, always-mounted highlight via spring. layoutId was
@@ -136,7 +136,10 @@ function ExpandedCenter() {
             setHighlight({ left: el.offsetLeft, width: el.offsetWidth });
           }}
           onMouseLeave={() => setHighlight(null)}
-          onClick={() => scrollToSection(targetId)}
+          onClick={() => {
+            scrollToSection(targetId);
+            onNavigate();
+          }}
         >
           <span className="relative whitespace-nowrap font-bricolage text-[21.2px] uppercase tracking-[-0.1px] text-[#EFF0F1]">
             {label}
@@ -151,6 +154,25 @@ export function BottomNav() {
   const [expanded, setExpanded] = useState(false);
   const [behanceHovered, setBehanceHovered] = useState(false);
   const [linkedinHovered, setLinkedinHovered] = useState(false);
+  const centreRef = useRef<HTMLDivElement>(null);
+  // Type of the pointer that started the current press. Touch browsers fire
+  // a simulated mouseenter before click, which used to open the nav and then
+  // have the tap toggle shut it again (two taps to open). Hover handlers now
+  // ignore anything but a real mouse, and the tap toggle ignores mouse clicks
+  // (hover already opened it). Tracked per press, not via a media query, so
+  // touch on a laptop with a touchscreen still works.
+  const pressPointerRef = useRef<string>("mouse");
+
+  // Touch has no pointerleave to collapse the nav, so a tap anywhere outside
+  // the centre pill closes it.
+  useEffect(() => {
+    if (!expanded) return;
+    const onDown = (event: PointerEvent) => {
+      if (centreRef.current && !centreRef.current.contains(event.target as Node)) setExpanded(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [expanded]);
 
   return (
     // No hover handlers on this outer div: Behance/LinkedIn are DOM
@@ -182,13 +204,26 @@ export function BottomNav() {
 
       <motion.div
         layout
+        ref={centreRef}
+        onPointerDown={(event) => {
+          pressPointerRef.current = event.pointerType;
+        }}
+        onClick={(event) => {
+          if ((event.target as HTMLElement).closest("button")) return;
+          if (pressPointerRef.current === "mouse") return;
+          setExpanded((value) => !value);
+        }}
         className="relative z-[1] overflow-hidden rounded-[999px]"
         transition={{ layout: { duration: 0.42, ease: EASE } }}
-        onMouseEnter={() => setExpanded(true)}
-        onMouseLeave={() => setExpanded(false)}
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") setExpanded(true);
+        }}
+        onPointerLeave={(event) => {
+          if (event.pointerType === "mouse") setExpanded(false);
+        }}
       >
         <AnimatePresence mode="popLayout" initial={false}>
-          {expanded ? <ExpandedCenter /> : <CollapsedCenter />}
+          {expanded ? <ExpandedCenter onNavigate={() => setExpanded(false)} /> : <CollapsedCenter />}
         </AnimatePresence>
       </motion.div>
 

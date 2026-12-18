@@ -22,7 +22,7 @@ const revealViewport = { once: true, amount: 0.2 };
 
 function PlusDivider() {
   return (
-    <div className="relative h-[153px] w-full overflow-hidden border-x-[0.8px] border-[#c3c4c8]">
+    <div data-plus-divider className="relative h-[153px] w-full overflow-hidden border-x-[0.8px] border-[#c3c4c8]">
       <img
         src="/images/plus-grid.png"
         alt=""
@@ -39,9 +39,10 @@ function PlusDivider() {
 
 function HeadingRow() {
   return (
-    <div className="border-[0.8px] border-[#c3c4c8] pb-[40px] pl-[27px] pt-[105px]">
+    <div data-section-heading-row className="border-[0.8px] border-[#c3c4c8] pb-[40px] pl-[27px] pt-[105px]">
       <div className="flex items-end gap-[10px]">
         <h2
+          data-home-section-title
           className="whitespace-nowrap font-bricolage text-[52px] leading-[52.275px] tracking-[-1.792px] text-[#0C0C0C] dark:text-[#EFF0F1]"
           style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }}
         >
@@ -65,6 +66,7 @@ const SKILLS = [
 function SkillsRow() {
   return (
     <motion.div
+      data-skills-row
       className="border-b-[0.8px] border-l-[0.8px] border-r-[0.8px] border-[#c3c4c8] py-[33px] pl-[27px] pr-[23px]"
       variants={revealVariants}
       initial="hidden"
@@ -72,11 +74,11 @@ function SkillsRow() {
       viewport={revealViewport}
       transition={revealTransition}
     >
-      <div className="flex items-center gap-[20px]">
-        <div className="flex shrink-0 items-center justify-center rounded-[98px] bg-[#EFF0F1] px-[28px] py-[16px] shadow-[10px_10px_20px_0px_rgba(24,25,27,0.18),-10px_-10px_20px_0px_rgba(255,255,255,0.95)] dark:bg-[#18191B] dark:shadow-[5px_5px_10px_0px_rgba(0,0,0,0.7),-5px_-5px_10px_0px_rgba(82,87,94,0.55)]">
+      <div data-skills-content className="flex items-center gap-[20px]">
+        <div data-skills-label className="flex shrink-0 items-center justify-center rounded-[98px] bg-[#EFF0F1] px-[28px] py-[16px] shadow-[10px_10px_20px_0px_rgba(24,25,27,0.18),-10px_-10px_20px_0px_rgba(255,255,255,0.95)] dark:bg-[#18191B] dark:shadow-[5px_5px_10px_0px_rgba(0,0,0,0.7),-5px_-5px_10px_0px_rgba(82,87,94,0.55)]">
           <p className="whitespace-nowrap font-bricolage text-[15px] font-medium text-[#18191B] dark:text-[#EFF0F1]">SKILLS</p>
         </div>
-        <div className="flex flex-wrap items-center gap-[8px]">
+        <div data-skill-tags className="flex flex-wrap items-center gap-[8px]">
           {SKILLS.map((skill) => (
             <div
               key={skill}
@@ -178,6 +180,7 @@ function VasnaImage() {
   return (
     <>
       <div
+        data-vasna-art="polygon"
         className="pointer-events-none absolute flex items-center justify-center"
         style={{ left: 336, top: -57, width: 286.661, height: 264.414 }}
       >
@@ -189,7 +192,7 @@ function VasnaImage() {
           </div>
         </div>
       </div>
-      <div className="pointer-events-none absolute" style={{ left: 100.97, top: 13, width: 341, height: 350 }}>
+      <div data-vasna-art="board" className="pointer-events-none absolute" style={{ left: 100.97, top: 13, width: 341, height: 350 }}>
         <img
           src="/images/projects/vasna-board-photo.png"
           alt=""
@@ -208,7 +211,7 @@ function VasnaImage() {
 function BuriedImage() {
   return (
     <>
-      <div className="pointer-events-none absolute overflow-hidden" style={{ left: 21.2, top: 34, width: 327, height: 108 }}>
+      <div data-buried-art="title" className="pointer-events-none absolute overflow-hidden" style={{ left: 21.2, top: 34, width: 327, height: 108 }}>
         <img
           src="/images/projects/buried-title.png"
           alt=""
@@ -216,7 +219,7 @@ function BuriedImage() {
           style={{ height: "234.73%", left: "-23.1%", top: "0.34%", width: "138.5%" }}
         />
       </div>
-      <div className="pointer-events-none absolute overflow-hidden" style={{ left: 0.2, top: 177, width: 441, height: 198 }}>
+      <div data-buried-art="large" className="pointer-events-none absolute overflow-hidden" style={{ left: 0.2, top: 177, width: 441, height: 198 }}>
         <img
           src="/images/projects/buried-illustration-large.png"
           alt=""
@@ -225,6 +228,7 @@ function BuriedImage() {
         />
       </div>
       <div
+        data-buried-art="small"
         className="pointer-events-none absolute overflow-hidden rounded-[32px]"
         style={{ left: 391.2, top: 0, width: 178, height: 164 }}
       >
@@ -334,18 +338,19 @@ function ProjectImage({ id }: { id: Project["id"] }) {
 
 function ProjectCard({ project, className }: { project: Project; className?: string }) {
   return (
-    <div className={`flex flex-col gap-[28px] bg-[#EFF0F1] px-[27px] py-[39px] dark:bg-[#18191B] ${className ?? ""}`}>
-      <div className="group/image relative h-[375px] w-full overflow-hidden bg-[#D9D9D9]">
+    <div data-project-card className={`flex flex-col gap-[28px] bg-[#EFF0F1] px-[27px] py-[39px] dark:bg-[#18191B] ${className ?? ""}`}>
+      <div data-project-image className="group/image relative h-[375px] w-full overflow-hidden bg-[#D9D9D9]">
         <ProjectImage id={project.id} />
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-90 opacity-0 transition-all duration-300 ease-out group-hover/image:scale-100 group-hover/image:opacity-100">
+        <div data-project-cta className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-90 opacity-0 transition-all duration-300 ease-out group-hover/image:scale-100 group-hover/image:opacity-100">
           {project.cta === "read" ? <ReadPill href={project.href!} bgColor={project.bgColor!} /> : <ComingSoonPill />}
         </div>
       </div>
 
       <div className="flex w-full flex-col gap-[20px]">
         <div className="flex flex-col gap-[6px]">
-          <div className="flex items-center justify-between gap-[12px]">
+          <div data-project-title-row className="flex items-center justify-between gap-[12px]">
             <h3
+              data-project-title
               className="whitespace-nowrap font-bricolage text-[22px] font-medium capitalize tracking-[-0.2px] text-[#121212] dark:text-[#EFF0F1]"
               style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }}
             >
@@ -368,6 +373,7 @@ function ProjectCard({ project, className }: { project: Project; className?: str
 function ProjectRow({ projects }: { projects: [Project, Project] }) {
   return (
     <motion.div
+      data-project-row
       className="grid grid-cols-2 bg-[rgba(70,67,67,0.12)]"
       variants={revealVariants}
       initial="hidden"
@@ -384,7 +390,7 @@ function ProjectRow({ projects }: { projects: [Project, Project] }) {
 export function FeaturedProjects() {
   return (
     <section id="featured-projects" className="relative bg-[#EFF0F1] dark:bg-[#18191B]">
-      <div className="relative mx-auto max-w-[1440px] px-[96px]">
+      <div data-home-frame className="relative mx-auto max-w-[1440px] px-[96px]">
         <HeadingRow />
         <SkillsRow />
         <PlusDivider />

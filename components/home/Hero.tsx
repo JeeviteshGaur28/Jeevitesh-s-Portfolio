@@ -11,7 +11,7 @@ const pillClass =
 
 function PortfolioBadge() {
   return (
-    <div className={pillClass}>
+    <div data-hero-portfolio-badge className={pillClass}>
       <p className="whitespace-nowrap font-mono text-[18px] font-bold tracking-[-0.1px] text-[#18191B] dark:text-[#EFF0F1]">
         PORTFOLIO
       </p>
@@ -46,6 +46,7 @@ function ThemeToggle() {
       aria-label="Toggle dark mode"
       aria-pressed={isOn}
       onClick={() => setTheme(isOn ? "light" : "dark")}
+      data-theme-toggle
       className="relative h-[31px] w-[53.842px] shrink-0 cursor-pointer border-none bg-transparent p-0"
     >
       <span
@@ -195,7 +196,7 @@ function HoverLetters({ text, leadingTrim }: { text: string; leadingTrim?: numbe
 
 function Eyebrow() {
   return (
-    <div className="flex items-baseline gap-[8px]">
+    <div data-hero-eyebrow className="flex items-baseline gap-[8px]">
       <span className="h-[8px] w-[8px] shrink-0 bg-[#FE5B2A] opacity-80" />
       <p className="whitespace-nowrap font-outfit text-[20px] uppercase tracking-[1px] text-[#18191B] dark:text-[#EFF0F1]">
         Hi ! I&rsquo;m Jeevitesh Gaur. A&mdash;
@@ -281,17 +282,17 @@ function Headline() {
 
   return (
     <div className={styles.headline} role="heading" aria-level={1}>
-      <span ref={line1Ref} className={`${headlineTextClass} whitespace-nowrap`} style={headlineTextStyle}>
+      <span data-headline-line="primary" ref={line1Ref} className={`${headlineTextClass} whitespace-nowrap`} style={headlineTextStyle}>
         <HoverLetters text="Designer Who" leadingTrim={10} />
       </span>
-      <div className="relative flex items-center justify-end" style={{ width: line1Width }}>
+      <div data-headline-second-line className="relative flex items-center justify-end" style={{ width: line1Width }}>
         {/* Left edge pinned to 0 - row 2 shares the same left origin as
             row 1 (both flex-start in .headline), so 0 here IS "Designer"'s
             own left edge ("D"), a fixed anchor with no measurement needed. */}
-        <div className="absolute left-0 top-1/2" style={{ transform: "translateY(calc(-50% + 7px))" }}>
+        <div data-audio-anchor className="absolute left-0 top-1/2" style={{ transform: "translateY(calc(-50% + 7px))" }}>
           <AudioPlayer />
         </div>
-        <span className={`${headlineTextClass} translate-y-[3px] whitespace-nowrap`} style={headlineTextStyle}>
+        <span data-headline-line="swap" className={`${headlineTextClass} translate-y-[3px] whitespace-nowrap`} style={headlineTextStyle}>
           <SwappingWord />
         </span>
       </div>
@@ -301,7 +302,7 @@ function Headline() {
 
 function LocationPill() {
   return (
-    <div className={pillClass}>
+    <div data-hero-info-pill className={pillClass}>
       <p className="whitespace-nowrap font-mono text-[15px] tracking-[-0.1px] text-[#18191B] dark:text-[#EFF0F1]">
         Ahmedabad, Gujarat
       </p>
@@ -311,7 +312,7 @@ function LocationPill() {
 
 function GradYearPill() {
   return (
-    <div className={pillClass}>
+    <div data-hero-info-pill className={pillClass}>
       <p className="whitespace-nowrap font-mono text-[15px] tracking-[-0.1px] text-[#18191B] dark:text-[#EFF0F1]">
         Graduating 2027
       </p>
@@ -335,6 +336,7 @@ function ViewWorkCta() {
   return (
     <button
       type="button"
+      data-view-work
       onClick={() => document.getElementById("featured-projects")?.scrollIntoView({ behavior: "smooth" })}
       className="group relative flex shrink-0 items-center gap-[10px] overflow-hidden rounded-[98px] bg-[#FE5B2A] px-[28px] py-[16px] shadow-[0px_20px_20px_0px_rgba(26,18,10,0.42)]"
     >
@@ -365,6 +367,7 @@ function HeroPhoto() {
     <img
       src="/images/hero-photo.jpg"
       alt="Jeevitesh Gaur"
+      data-hero-photo
       className="absolute right-[93px] top-[25.22%] h-[408px] w-[297px] object-cover object-bottom shadow-[0px_20px_40px_0px_rgba(26,18,10,0.42)]"
     />
   );
@@ -382,7 +385,7 @@ function HeroPhoto() {
 //   Nav bar  x=598 y=793 w=244 h=78     -> bottom (900-871)/900 = 3.22%, centered
 export function Hero() {
   return (
-    <section className="relative h-screen overflow-visible bg-[#EFF0F1] dark:bg-[#18191B]">
+    <section data-hero-section className="relative h-screen overflow-visible bg-[#EFF0F1] dark:bg-[#18191B]">
       <span
         aria-hidden
         className="pointer-events-none absolute bottom-[-0.8px] left-0 z-10 h-[0.8px] w-full bg-[#C3C4C8]"
@@ -407,20 +410,20 @@ export function Hero() {
 
       {/* Item 2: this whole block scales up from 92% and fades in together,
           the instant IntroLoader's exit panel finishes (see Hero.module.css). */}
-      <div className={`absolute inset-0 mx-auto max-w-[1440px] ${styles.content}`}>
-        <header className="absolute left-[93px] right-[93px] top-[2.11%] flex items-center justify-between">
+      <div data-hero-content className={`absolute inset-0 mx-auto max-w-[1440px] ${styles.content}`}>
+        <header data-hero-header className="absolute left-[93px] right-[93px] top-[2.11%] flex items-center justify-between">
           <PortfolioBadge />
           <ThemeToggle />
         </header>
 
-        <div className="absolute left-[93px] top-[26.67%] flex flex-col gap-[16px]">
+        <div data-hero-copy className="absolute left-[93px] top-[26.67%] flex flex-col gap-[16px]">
           <Eyebrow />
           <Headline />
         </div>
 
         <HeroPhoto />
 
-        <div className="absolute left-[103px] top-[66%] flex translate-y-[3px] items-center gap-[32px]">
+        <div data-hero-cta-row className="absolute left-[103px] top-[66%] flex translate-y-[3px] items-center gap-[32px]">
           <LocationPill />
           <GradYearPill />
           <ViewWorkCta />

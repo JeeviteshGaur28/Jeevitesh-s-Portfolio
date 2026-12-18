@@ -249,7 +249,7 @@ export function AudioPlayer() {
   const progressPct = Math.min(100, Math.max(0, progress * 100));
 
   return (
-    <div className="relative flex h-[98px] w-[315px] shrink-0 items-center justify-between rounded-[999px] bg-[#c3c4c8] px-[11px] shadow-[0px_5.5px_2.4px_0px_rgba(0,0,0,0.25)]">
+    <div data-audio-player className="relative flex h-[98px] w-[315px] shrink-0 items-center justify-between rounded-[999px] bg-[#c3c4c8] px-[11px] shadow-[0px_5.5px_2.4px_0px_rgba(0,0,0,0.25)]">
       <span className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0px_2.5px_3.65px_0px_#f5f1ee,inset_-1px_-5px_1.15px_0px_#b8b7b2]" />
 
       <audio ref={audioRef} src={AUDIO_SRC} preload="metadata" />

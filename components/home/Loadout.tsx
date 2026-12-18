@@ -33,7 +33,7 @@ const SLOW_SPEED = 16; // px/sec, on hover - slows, never pauses/reverses
 
 function ToolCard({ name, src, darkSrc }: { name: string; src: string; darkSrc: string }) {
   return (
-    <div className="flex h-[65px] w-[65px] shrink-0 items-center justify-center rounded-[8.421px] bg-[#EFF0F1] p-[6px] shadow-[2.526px_2.526px_5.895px_0px_rgba(24,25,27,0.16),-2.526px_-2.526px_5.895px_0px_rgba(255,255,255,0.9)] dark:bg-[#18191B] dark:shadow-[5px_5px_10px_0px_rgba(0,0,0,0.7),-5px_-5px_10px_0px_rgba(82,87,94,0.55)]">
+    <div data-tool-card className="flex h-[65px] w-[65px] shrink-0 items-center justify-center rounded-[8.421px] bg-[#EFF0F1] p-[6px] shadow-[2.526px_2.526px_5.895px_0px_rgba(24,25,27,0.16),-2.526px_-2.526px_5.895px_0px_rgba(255,255,255,0.9)] dark:bg-[#18191B] dark:shadow-[5px_5px_10px_0px_rgba(0,0,0,0.7),-5px_-5px_10px_0px_rgba(82,87,94,0.55)]">
       <img src={src} alt={name} className="max-h-full max-w-full object-contain dark:hidden" />
       <img src={darkSrc} alt={name} className="hidden max-h-full max-w-full object-contain dark:block" />
     </div>
@@ -80,6 +80,7 @@ function Marquee() {
 
   return (
     <div
+      data-loadout-marquee
       className="relative h-[76px] w-full overflow-hidden"
       onMouseEnter={() => {
         speedRef.current = SLOW_SPEED;
@@ -88,7 +89,7 @@ function Marquee() {
         speedRef.current = NORMAL_SPEED;
       }}
     >
-      <div ref={trackRef} className="absolute left-0 top-0 flex items-center gap-[30px]" style={{ willChange: "transform" }}>
+      <div data-loadout-track ref={trackRef} className="absolute left-0 top-0 flex items-center gap-[30px]" style={{ willChange: "transform" }}>
         {[...TOOLS, ...TOOLS].map((tool, i) => (
           <ToolCard key={`${tool.name}-${i}`} name={tool.name} src={tool.src} darkSrc={tool.darkSrc} />
         ))}
@@ -109,6 +110,7 @@ const revealTransition = { duration: 0.5, ease: [0.65, 0, 0.35, 1] as const };
 export function Loadout() {
   return (
     <motion.div
+      data-loadout
       className="border-[0.8px] border-[#c3c4c8] py-[40px]"
       variants={revealVariants}
       initial="hidden"
@@ -116,8 +118,9 @@ export function Loadout() {
       viewport={{ once: true, amount: 0.2 }}
       transition={revealTransition}
     >
-      <div className="flex items-end gap-[9px] pb-[68px] pl-[27px]">
+      <div data-loadout-heading className="flex items-end gap-[9px] pb-[68px] pl-[27px]">
         <h2
+          data-home-section-title
           className="whitespace-nowrap font-bricolage text-[52px] leading-[52.275px] tracking-[-1.792px] text-[#0C0C0C] dark:text-[#EFF0F1]"
           style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }}
         >
