@@ -18,8 +18,17 @@ import { usePathname, useRouter } from "next/navigation";
 // the screen at that point) -> REVEAL (continues sliding up and off, at
 // the arrival color, so there's no visible seam when it uncovers the new
 // page).
+//
+// Intro variant (introBackground given): the destination opens on a
+// full-screen intro of its own (ShipTurtle's orange splash). The panel then
+// slides up AS that intro screen, and once the page has mounted it is simply
+// removed: the splash underneath is pixel-identical, so the intro appears to
+// start on the very screen that slipped up, with no second slide.
 const BRAND_ACCENT = "#FE5B2A";
 const COVER_MS = 650;
+// Shorter when sliding up as the destination's intro screen: the intro is
+// what the visitor is waiting for, so get to it fast.
+const INTRO_COVER_MS = 450;
 const REVEAL_MS = 650;
 const EASE = "cubic-bezier(0.65,0,0.35,1)";
 // Safety net only: if the destination route somehow never mounts, don't
@@ -27,7 +36,7 @@ const EASE = "cubic-bezier(0.65,0,0.35,1)";
 const REVEAL_TIMEOUT_MS = 4000;
 
 type TransitionContextValue = {
-  navigate: (href: string, leavingColor: string, arrivingColor: string) => void;
+  navigate: (href: string, leavingColor: string, arrivingColor: string, introBackground?: string) => void;
 };
 
 const TransitionContext = createContext<TransitionContextValue | null>(null);
@@ -43,17 +52,30 @@ export function PageTransitionProvider({ children }: { children: React.ReactNode
   // issued; cleared once the reveal actually runs. A ref, not state -
   // read from the pathname effect below without needing to be a
   // dependency that re-fires navigate.
-  const pendingRef = useRef<{ href: string; arrivingColor: string } | null>(null);
+  const pendingRef = useRef<{ href: string; arrivingColor: string; intro: boolean } | null>(null);
   const revealTimeoutRef = useRef<number>();
 
-  const runReveal = useCallback((arrivingColor: string) => {
+  const runReveal = useCallback((arrivingColor: string, intro: boolean) => {
     const el = panelRef.current;
     if (!el) return;
     window.clearTimeout(revealTimeoutRef.current);
 
+    if (intro) {
+      // The destination's own intro screen is now mounted underneath and
+      // looks exactly like the panel: drop the panel without a slide.
+      el.style.transition = "none";
+      el.style.transform = "translateY(100%)";
+      el.style.background = "";
+      busyRef.current = false;
+      setActive(false);
+      pendingRef.current = null;
+      return;
+    }
+
     // Instant swap while fully covered - invisible to the viewer, and
     // puts the panel at the exact color the new page will show.
     el.style.transition = "none";
+    el.style.background = "";
     el.style.backgroundColor = arrivingColor;
     void el.offsetHeight;
 
@@ -85,12 +107,12 @@ export function PageTransitionProvider({ children }: { children: React.ReactNode
     const pending = pendingRef.current;
     // Compare without any #hash: "/#featured-projects" arrives as pathname "/".
     if (pending && pathname === pending.href.split("#")[0]) {
-      runReveal(pending.arrivingColor);
+      runReveal(pending.arrivingColor, pending.intro);
     }
   }, [pathname, runReveal]);
 
   const navigate = useCallback(
-    (href: string, leavingColor: string, arrivingColor: string) => {
+    (href: string, leavingColor: string, arrivingColor: string, introBackground?: string) => {
       const panel = panelRef.current;
       if (!panel || busyRef.current) return;
 
@@ -108,25 +130,32 @@ export function PageTransitionProvider({ children }: { children: React.ReactNode
       router.prefetch(href);
 
       panel.style.transition = "none";
-      panel.style.backgroundColor = BRAND_ACCENT;
+      panel.style.background = "";
+      if (introBackground) {
+        // Slides up already looking like the destination's intro screen.
+        panel.style.background = introBackground;
+      } else {
+        panel.style.backgroundColor = BRAND_ACCENT;
+      }
       panel.style.transform = "translateY(100%)";
       void panel.offsetHeight; // force reflow so the next change actually transitions
 
-      panel.style.transition = `transform ${COVER_MS}ms ${EASE}, background-color ${COVER_MS}ms ease`;
+      const coverMs = introBackground ? INTRO_COVER_MS : COVER_MS;
+      panel.style.transition = `transform ${coverMs}ms ${EASE}, background-color ${coverMs}ms ease`;
       panel.style.transform = "translateY(0%)";
-      panel.style.backgroundColor = leavingColor;
+      if (!introBackground) panel.style.backgroundColor = leavingColor;
 
       window.setTimeout(() => {
-        pendingRef.current = { href, arrivingColor };
+        pendingRef.current = { href, arrivingColor, intro: Boolean(introBackground) };
         router.push(href);
 
         // Safety net only - the pathname effect above is what actually
         // triggers the reveal in the normal case, once the destination
         // route has genuinely mounted.
         revealTimeoutRef.current = window.setTimeout(() => {
-          if (pendingRef.current) runReveal(pendingRef.current.arrivingColor);
+          if (pendingRef.current) runReveal(pendingRef.current.arrivingColor, pendingRef.current.intro);
         }, REVEAL_TIMEOUT_MS);
-      }, COVER_MS);
+      }, coverMs);
     },
     [router, runReveal]
   );

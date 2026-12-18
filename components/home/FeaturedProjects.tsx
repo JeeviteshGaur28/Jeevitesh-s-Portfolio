@@ -1,9 +1,12 @@
 "use client";
 
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { motion } from "framer-motion";
 import { Loadout } from "./Loadout";
 import { usePageTransition } from "../PageTransition";
+import { INTRO_BACKGROUND } from "../shipturtle/intro";
 
 // Scroll-in treatment matches the hero's own entrance (scale 92%->100% +
 // fade), but triggered per-row via whileInView instead of on page load -
@@ -129,7 +132,11 @@ function TagPill({ children }: { children: string }) {
 // (light/dark aware, via next-themes), "arriving" color is that specific
 // case study's real page background, so the reveal on the other side is
 // seamless rather than a flat brand-orange cut.
-function ReadPill({ href, bgColor }: { href: string; bgColor: string }) {
+//
+// A case study that opens on its own intro screen (ShipTurtle) gets the
+// panel in that intro's colours instead, so the slip-up IS the intro's
+// first frame and the intro plays on straight from it.
+function ReadPill({ href, bgColor, introBackground }: { href: string; bgColor: string; introBackground?: string }) {
   const { navigate } = usePageTransition();
   const { resolvedTheme } = useTheme();
   const homeColor = resolvedTheme === "dark" ? "#18191B" : "#EFF0F1";
@@ -137,7 +144,7 @@ function ReadPill({ href, bgColor }: { href: string; bgColor: string }) {
   return (
     <button
       type="button"
-      onClick={() => navigate(href, homeColor, bgColor)}
+      onClick={() => navigate(href, homeColor, bgColor, introBackground)}
       className="relative flex items-center gap-[8px] rounded-[98px] bg-[#FE5B2A] px-[28px] py-[15px] drop-shadow-[0px_20px_13.75px_rgba(26,18,10,0.3)]"
     >
       <span className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0px_-5px_4px_0px_rgba(255,255,255,0.31),inset_0px_8px_6.3px_0px_rgba(0,0,0,0.25)]" />
@@ -150,13 +157,27 @@ function ReadPill({ href, bgColor }: { href: string; bgColor: string }) {
 }
 
 // Real project images, pulled directly from each card's own Figma node
-// (1582:2115 for row 1, 1582:2177 for row 2) - exact same absolute
-// positions/crops as the source, not simplified to one full-bleed photo,
-// since Vasna and Buried in the Crowd are genuine collages there, not a
-// single image. Card 4 (Polite paparazzo) has no image in the source file
-// itself yet, so it correctly stays the plain grey placeholder.
+// (1582:2115 / 1582:2177 for the original cards, 2790:458 for ShipTurtle) -
+// exact same absolute positions/crops as the source, not simplified to one
+// full-bleed photo, since Vasna and Buried in the Crowd are genuine collages
+// there, not a single image.
 
-// Card 1: a single full-bleed photo, object-position bottom (matches the
+// ShipTurtle: Figma 2790:458 is one full-bleed image (1413x821 frame,
+// zoomed into the laptop with the ring behind it) filling the card with
+// object-cover. The JPG is that node's own crop (img w 147.49% / h 169.86%,
+// left -24.2% / top -24.88%) cut from the 2400px source, so it is 1627px
+// wide: sharper than the 1x node export and still 2x the 570px slot.
+function ShipTurtleImage() {
+  return (
+    <img
+      src="/images/projects/shipturtle-laptop.jpg"
+      alt=""
+      className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+    />
+  );
+}
+
+// Kuldhara: a single full-bleed photo, object-position bottom (matches the
 // source exactly).
 function KuldharaImage() {
   return (
@@ -168,7 +189,7 @@ function KuldharaImage() {
   );
 }
 
-// Card 2: a rotated decorative polygon peeking in from the top-right,
+// Vasna: a rotated decorative polygon peeking in from the top-right,
 // behind the board-game photo sitting directly on the grey background -
 // no card/shadow wrapper around the photo itself. (Figma also has a small
 // ellipse+arrow decoration on this node, but it sits at local y=623 inside
@@ -203,7 +224,7 @@ function VasnaImage() {
   );
 }
 
-// Card 3: three separately-cropped images (title graphic, the large
+// Buried in the Crowd: three separately-cropped images (title graphic, the large
 // crowd-reaching sketch, and the small reaching-arm sketch) - each crop
 // window (the oversized image + overflow-hidden window it sits in) copied
 // exactly from Figma's own percentages rather than approximated with
@@ -243,55 +264,36 @@ function BuriedImage() {
   );
 }
 
-// Card 4: added after the fact in Figma - a single full-bleed photo with
-// a 2.5px blur (matching the node exactly), fitting since this one's
-// still "Coming Soon".
-function PaparazzoImage() {
-  return (
-    <img
-      src="/images/projects/paparazzo-photo.png"
-      alt=""
-      className="pointer-events-none absolute inset-0 h-full w-full object-cover blur-[2.5px]"
-    />
-  );
-}
-
-// Pulled from card 4's own Figma node - same pill treatment, no arrow.
-function ComingSoonPill() {
-  return (
-    <div className="relative flex items-center rounded-[98px] bg-[#FE5B2A] px-[28px] py-[15px] drop-shadow-[0px_20px_13.75px_rgba(26,18,10,0.3)]">
-      <span className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0px_-5px_4px_0px_rgba(255,255,255,0.31),inset_0px_8px_6.3px_0px_rgba(0,0,0,0.25)]" />
-      <p className="relative whitespace-nowrap font-mono text-[20px] font-extrabold tracking-[-0.1px] text-[#EFF0F1]">
-        Coming Soon
-      </p>
-    </div>
-  );
-}
-
 export type Project = {
-  id: "kuldhara" | "vasna" | "buried" | "paparazzo";
+  id: "shipturtle" | "kuldhara" | "vasna" | "buried";
   title: string;
   description: string;
   tags: string[];
   team: "solo" | "group";
-  cta: "read" | "coming-soon";
-  href?: string;
+  cta: "read";
+  href: string;
   // That case study's own real page background - used so the page
   // transition's reveal color matches exactly what's actually there.
-  bgColor?: string;
+  bgColor: string;
+  // CSS background of the case study's own full-screen intro, if it has one.
+  introBackground?: string;
 };
 
+// Order = order on the page (rows of two), and also the "View other
+// projects" chain on each case study (NextProject links to the next one).
 export const PROJECTS: Project[] = [
   {
-    id: "kuldhara",
-    title: "The Village of Kuldhara (VR)",
+    id: "shipturtle",
+    title: "ShipTurtle Vendor Onboarding",
     description:
-      "Pull a real rope inside a VR experience set in Kuldhara to unravel what actually happened, witnessed through Munshi, the village's record-keeper.",
-    tags: ["Multisensory Design", "VR Experience Design", "Narrative Design", "3D World-Building"],
+      "Redesigning how marketplace owners add, invite and set up sellers, so a created account is never mistaken for one that's ready to sell.",
+    tags: ["UX Audit", "Information Architecture", "UI Design", "Design System"],
     team: "solo",
     cta: "read",
-    href: "/work/kuldhara",
-    bgColor: "#FFF9F0",
+    href: "/work/shipturtle",
+    // The page's own --st-bg (components/shipturtle/Hero.module.css).
+    bgColor: "#ECECEC",
+    introBackground: INTRO_BACKGROUND,
   },
   {
     id: "vasna",
@@ -304,6 +306,17 @@ export const PROJECTS: Project[] = [
     bgColor: "#193C3C",
   },
   {
+    id: "kuldhara",
+    title: "The Village of Kuldhara (VR)",
+    description:
+      "Pull a real rope inside a VR experience set in Kuldhara to unravel what actually happened, witnessed through Munshi, the village's record-keeper.",
+    tags: ["Multisensory Design", "VR Experience Design", "Narrative Design", "3D World-Building"],
+    team: "solo",
+    cta: "read",
+    href: "/work/kuldhara",
+    bgColor: "#FFF9F0",
+  },
+  {
     id: "buried",
     title: "Buried in the Crowd",
     description:
@@ -314,25 +327,16 @@ export const PROJECTS: Project[] = [
     href: "/work/buried-in-the-crowd",
     bgColor: "#E9E4D7",
   },
-  {
-    id: "paparazzo",
-    title: "Polite paparazzo",
-    description:
-      "A CCTV camera on a Raspberry Pi that blurs the face of anyone wearing a hand-painted marker, and records everyone else as usual.",
-    tags: ["Critical Design", "Smart Living", "Physical Computing", "Computer Vision"],
-    team: "solo",
-    cta: "coming-soon",
-  },
 ];
 
-// All four cards now have their real image/collage from Figma, inserted
-// BEFORE the hover-reveal pill below so the pill's own DOM position (and
-// therefore its stacking + hover target) is completely unchanged.
+// Each card's real image/collage from Figma, inserted BEFORE the
+// hover-reveal pill below so the pill's own DOM position (and therefore its
+// stacking + hover target) is unchanged.
 function ProjectImage({ id }: { id: Project["id"] }) {
+  if (id === "shipturtle") return <ShipTurtleImage />;
   if (id === "kuldhara") return <KuldharaImage />;
   if (id === "vasna") return <VasnaImage />;
   if (id === "buried") return <BuriedImage />;
-  if (id === "paparazzo") return <PaparazzoImage />;
   return null;
 }
 
@@ -342,7 +346,7 @@ function ProjectCard({ project, className }: { project: Project; className?: str
       <div data-project-image className="group/image relative h-[375px] w-full overflow-hidden bg-[#D9D9D9]">
         <ProjectImage id={project.id} />
         <div data-project-cta className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-90 opacity-0 transition-all duration-300 ease-out group-hover/image:scale-100 group-hover/image:opacity-100">
-          {project.cta === "read" ? <ReadPill href={project.href!} bgColor={project.bgColor!} /> : <ComingSoonPill />}
+          <ReadPill href={project.href} bgColor={project.bgColor} introBackground={project.introBackground} />
         </div>
       </div>
 
@@ -388,6 +392,14 @@ function ProjectRow({ projects }: { projects: [Project, Project] }) {
 }
 
 export function FeaturedProjects() {
+  // Buttons, not <Link>s, so Next doesn't prefetch the case studies on its
+  // own. Do it here, so after a "Read" click the page is already loaded by
+  // the time the transition panel has covered the screen.
+  const router = useRouter();
+  useEffect(() => {
+    PROJECTS.forEach((p) => router.prefetch(p.href));
+  }, [router]);
+
   return (
     <section id="featured-projects" className="relative bg-[#EFF0F1] dark:bg-[#18191B]">
       <div data-home-frame className="relative mx-auto max-w-[1440px] px-[96px]">

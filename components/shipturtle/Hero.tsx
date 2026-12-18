@@ -17,11 +17,10 @@ import styles from "./Hero.module.css";
 // The hero content is timed from the moment the lift starts:
 //   +0.25      headline word by word, then subline; laptop rises
 //   +0.70      nav fades in, then the three cards pop in one after another
-// Plays once per browser session, skips on click or Escape, and is off
-// under prefers-reduced-motion.
+// Plays on every visit (every "Read" click from home starts it), skips on
+// click or Escape, and is off under prefers-reduced-motion.
 
 const PAGE_BG = "#ECECEC";
-const STORAGE_KEY = "st-intro-played";
 const EASE = [0.65, 0, 0.35, 1] as const; // site-wide easing (PageTransition, home reveals)
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const EASE_POP = [0.34, 1.56, 0.64, 1] as const;
@@ -30,9 +29,9 @@ const WORDMARK = "ShipTurtle";
 const HEADLINE = "Created isn’t the same as ready";
 const SUBLINE = "Redesigning how ShipTurtle marketplace owners add sellers";
 
-// Runs during HTML parse, before first paint, so a returning visitor (or a
-// reduced-motion visitor) never sees the splash flash in and out.
-const SKIP_SCRIPT = `try{if(sessionStorage.getItem("${STORAGE_KEY}")||matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.stIntro="skip"}}catch(e){}`;
+// Runs during HTML parse, before first paint, so a reduced-motion visitor
+// never sees the splash flash in and out.
+const SKIP_SCRIPT = `try{if(matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.stIntro="skip"}}catch(e){}`;
 
 type Mode = "pending" | "play" | "skip";
 
@@ -66,18 +65,11 @@ export function Hero() {
   const logoRef = useRef<HTMLDivElement>(null);
   const { navigate } = usePageTransition();
   const { resolvedTheme } = useTheme();
+  const goHome = () => navigate("/", PAGE_BG, resolvedTheme === "dark" ? "#18191B" : "#EFF0F1");
 
-  // Decide before paint whether this visit plays the intro. Read-only on
-  // purpose: the "played" flag is written when the intro ends (below), so
-  // React Strict Mode's double-run of this effect in dev can't make the
-  // second run see its own flag and skip.
+  // Decide before paint whether this visit plays the intro.
   useLayoutEffect(() => {
-    let skip = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    try {
-      skip = skip || sessionStorage.getItem(STORAGE_KEY) !== null;
-    } catch {
-      // Storage blocked (private mode etc.): just play it.
-    }
+    const skip = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setMode(skip ? "skip" : "play");
     if (skip) setSplashGone(true);
   }, []);
@@ -97,21 +89,10 @@ export function Hero() {
       return controls;
     };
 
-    const markPlayed = () => {
-      try {
-        sessionStorage.setItem(STORAGE_KEY, "1");
-      } catch {
-        // ignore
-      }
-    };
-    const finish = () => {
-      markPlayed();
-      setSplashGone(true);
-    };
+    const finish = () => setSplashGone(true);
     const skipNow = () => {
       cancelled = true;
       running.forEach((c) => c.stop());
-      markPlayed();
       setMode("skip");
       setSplashGone(true);
     };
@@ -192,13 +173,18 @@ export function Hero() {
 
       <Fragment key={mode === "skip" ? "skip" : "anim"}>
         <motion.header className={styles.nav} variants={navVariants} {...motionProps} data-st-anim>
-          <button
-            type="button"
-            className={styles.brand}
-            onClick={() => navigate("/", PAGE_BG, resolvedTheme === "dark" ? "#18191B" : "#EFF0F1")}
-          >
-            Jeevitesh Gaur <em>Portfolio</em>
-          </button>
+          <div className={styles.navStart}>
+            {/* Site-wide orange BACK pill (Vasna / Kuldhara BackButton recipe),
+                sized for this nav; arrow-only on narrow phones. */}
+            <button type="button" className={styles.back} aria-label="Back to home" onClick={goHome}>
+              <span className={styles.backShine} aria-hidden="true" />
+              <img src="/images/shipturtle/cta-arrow.svg" alt="" width={14} height={14} className={styles.backArrow} />
+              <span className={styles.backLabel}>BACK</span>
+            </button>
+            <button type="button" className={styles.brand} onClick={goHome}>
+              Jeevitesh Gaur <em>Portfolio</em>
+            </button>
+          </div>
           <p className={styles.navLabel}>UI/UX Case Study</p>
         </motion.header>
 

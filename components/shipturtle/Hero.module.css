@@ -101,6 +101,76 @@
   color: var(--st-ink-nav);
 }
 
+.navStart {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.1vw, 16px);
+  min-width: 0;
+}
+
+/* Orange pill CTA, same recipe as the other case studies' BackButton:
+   #fe5b2a, inset highlight/shadow, drop shadow. 44px tall = tap target. */
+.back {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 98px;
+  background: #fe5b2a;
+  filter: drop-shadow(0 10px 12px rgba(26, 18, 10, 0.3));
+  cursor: pointer;
+  transition: transform 0.2s ease-out;
+}
+
+.back:hover {
+  transform: scale(1.05);
+}
+
+.back:focus-visible {
+  outline: 2px solid var(--st-ink-nav);
+  outline-offset: 3px;
+}
+
+.backShine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 -5px 4px 0 rgba(255, 255, 255, 0.31), inset 0 8px 6.3px 0 rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+/* cta-arrow.svg points down-left; 45deg turns it to point left. */
+.backArrow {
+  position: relative;
+  transform: rotate(45deg);
+}
+
+.backLabel {
+  position: relative;
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+  line-height: 1;
+  color: #eff0f1;
+}
+
+@media (max-width: 480px) {
+  .back {
+    padding: 0;
+  }
+
+  .backLabel {
+    display: none;
+  }
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -365,10 +435,10 @@
   height: auto;
 }
 
-/* ---------- Intro already seen / reduced motion ----------
+/* ---------- Reduced motion ----------
    The inline script in Hero.tsx sets this attribute before first paint,
-   so returning visitors never see a flash of the splash or of the hidden
-   pre-animation state. */
+   so reduced-motion visitors never see a flash of the splash or of the
+   hidden pre-animation state. */
 :global(html[data-st-intro="skip"]) .splash {
   display: none;
 }
