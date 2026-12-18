@@ -1,0 +1,679 @@
+/* Figma y 16146-17597: heading (640 wide) then the 1092 x 1270 board at
+   x 174, 59px below it. Tiles share Figma's tile style: radius 24,
+   1px #EFE7E2 border. The states strip is 1092 x 196 at y 1074 of the
+   board. Figma's 12px labels are raised to the 13px text floor. */
+
+.section {
+  position: relative;
+  padding: clamp(72px, 10vw, 148px) var(--st-gutter) clamp(80px, 11.3vw, 163px);
+  overflow-x: clip;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(34px, 1.5rem + 1.9vw, 48px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: #d9502b;
+  text-wrap: balance;
+}
+
+.lead {
+  width: min(640px, 100%);
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #606561;
+}
+
+/* ---------- Board ---------- */
+
+.boardWrap {
+  width: min(1092px, 100%);
+  margin: clamp(36px, 4.1vw, 59px) auto 0;
+}
+
+.board {
+  position: relative;
+}
+
+/* Figma "Glow" 2729:28: #FF6C4C at 15%, blurred, behind the top tiles. */
+.glow {
+  position: absolute;
+  top: 11.34%; /* 144 / 1270 */
+  left: 26.1%; /* 285 / 1092 */
+  width: 40.1%; /* 438 / 1092 */
+  aspect-ratio: 438 / 426;
+  border-radius: 50%;
+  background: rgba(255, 108, 76, 0.15);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+/* Desktop: a stage at the board's proportions; each tile at its Figma
+   x / y / w / h as percentages. */
+.tiles {
+  position: relative;
+  aspect-ratio: 1092 / 1270;
+}
+
+.tile {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tileBox {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--w);
+  height: var(--h);
+  pointer-events: auto;
+}
+
+.tileBox img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- States strip (HTML) ---------- */
+
+.statesTile {
+  position: absolute;
+  inset: auto 0 0 0;
+  top: 84.57%; /* 1074 / 1270 */
+  pointer-events: auto;
+}
+
+.states {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  height: 100%;
+  min-height: 196px;
+  padding: 31px 23px 28px;
+  border: 1px solid #efe7e2;
+  border-radius: 24px;
+  background: rgba(250, 247, 245, 0.2);
+}
+
+.statesLabel {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #aa361f;
+}
+
+.statesList {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 160px));
+  gap: 16px;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.stateButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 48px;
+  border-radius: 24px;
+  background: #ff6c4c;
+  font-family: var(--font-lato), system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.hover {
+  background: #ff5736;
+}
+
+.focus {
+  box-shadow: inset 0 0 0 3px #aa361f;
+}
+
+.disabled {
+  background: #e9e9ec;
+  color: #767a78;
+}
+
+.error {
+  border: 1px solid #b42318;
+  background: #fff0ee;
+  color: #b42318;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+.stateLabel {
+  font-family: var(--font-lato), system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--st-ink);
+}
+
+/* ---------- Below 960px: responsive bento (BentoGrid) ----------
+   Specimen tiles rebuilt in HTML with the Figma tile styles (radius 24,
+   1px #EFE7E2, #FAF7F5 at 20%). Figma's 11px specimen labels are raised to
+   12px; big specimen text ("Aa", the type scale) scales with clamp(). Tiles
+   size to their content, so nothing is cut off except the elements that
+   bleed past a tile edge on purpose in Figma (the buttons, the pill and the
+   inputs). */
+
+.bento {
+  display: none;
+}
+
+@media (max-width: 959.98px) {
+  .boardWrap {
+    display: none;
+  }
+
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: min(720px, 100%);
+    margin: clamp(32px, 5vw, 48px) auto 0;
+    font-family: var(--font-lato), system-ui, sans-serif;
+  }
+
+  .b {
+    min-width: 0;
+  }
+
+  /* 600-959: DOM order, except the neutrals pair up with the inputs */
+  .bType,
+  .bScreen,
+  .bLogo,
+  .bStates {
+    grid-column: span 2;
+  }
+  .bType { order: 1; }
+  .bButtons { order: 2; }
+  .bContrast { order: 3; }
+  .bScreen { order: 4; }
+  .bHeadings { order: 5; }
+  .bBody { order: 6; }
+  .bLogo { order: 7; }
+  .bGreys { order: 8; }
+  .bInputs { order: 9; }
+  .bHand { order: 10; }
+  .bSpacing { order: 11; }
+  .bStates { order: 12; }
+
+  .bTile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+    padding: 18px 16px;
+    border: 1px solid #efe7e2;
+    border-radius: 24px;
+    background: rgba(250, 247, 245, 0.2);
+    box-sizing: border-box;
+  }
+
+  .bImg {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .bLabel,
+  .bLabelMuted {
+    margin: 0;
+    font-family: var(--font-bricolage), system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em; /* 0.72 / 12 */
+    color: #ff6c4c;
+  }
+
+  .bLabelMuted {
+    color: #606561;
+  }
+
+  .bNote,
+  .bSmall {
+    margin: 0;
+    font-size: 12px;
+    line-height: 16px;
+    color: #606561;
+  }
+
+  .bSmall {
+    line-height: 17px;
+  }
+
+  /* Type scale */
+  .tsList {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tsRow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    color: #ff6c4c;
+  }
+
+  .tsSample {
+    font-family: var(--font-bricolage), system-ui, sans-serif;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .tsDisplay { font-size: clamp(28px, 6.4vw, 40px); line-height: 1.1; }
+  .tsPage { font-size: clamp(24px, 5.2vw, 32px); line-height: 1.12; }
+  .tsSection { font-size: clamp(20px, 4vw, 24px); line-height: 1.17; }
+  .tsCard { font-size: 18px; line-height: 24px; }
+  .tsBody { font-family: var(--font-lato), system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 22px; }
+
+  .tsSpec {
+    flex-shrink: 0;
+    font-size: 12px;
+    text-align: right;
+  }
+
+  /* Buttons: the two 70px buttons start at 39% and run off the right edge */
+  .bButtons {
+    display: grid;
+    grid-template-columns: 39% minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    min-height: 240px;
+    padding: 13px 0 14px 17px;
+  }
+
+  .bButtons .bNote { grid-area: 1 / 1; }
+  .bButtons .bLabelMuted { grid-area: 2 / 1; align-self: end; }
+
+  .btnStack {
+    grid-area: 1 / 2 / 3 / 3;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 139%; /* 308 / 222 of the column, as in Figma */
+    padding-top: 32px;
+  }
+
+  .btnBig {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: clamp(56px, 15vw, 70px);
+    padding-right: 20%;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .btnPrimary {
+    background: #ff6c4c;
+    color: #fff;
+  }
+
+  .btnSecondary {
+    border: 1px solid #d6d9d7;
+    background: #fff;
+    color: #202322;
+  }
+
+  /* Contrast */
+  .contrastList {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 12px 0 14px;
+  }
+
+  .contrastRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .contrastAa {
+    flex-shrink: 0;
+    margin-left: -9px;
+    font-family: var(--font-bricolage), system-ui, sans-serif;
+    font-size: clamp(56px, 15vw, 96px);
+    font-weight: 700;
+    line-height: 0.85;
+  }
+
+  .contrastRow dd {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    min-width: 0;
+  }
+
+  .contrastRow strong {
+    font-size: 14px;
+    color: #202322;
+  }
+
+  .contrastRow dd span {
+    font-size: 12px;
+    color: #606561;
+  }
+
+  .bContrast .bSmall {
+    margin-top: auto;
+  }
+
+  /* Neutrals: the Figma strip, filling its tile's height */
+  .greys {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 200px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    list-style: none;
+  }
+
+  .greys li {
+    flex: 1;
+  }
+
+  /* Headings / Body font tiles */
+  .fontTile {
+    min-height: clamp(240px, 60vw, 300px);
+    padding: 16px 16px 20px clamp(16px, 4vw, 23px);
+  }
+
+  .bBody {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .pillAdd {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    align-self: flex-end;
+    width: min(183px, calc(100% + 30px));
+    height: 48px;
+    margin: 8px -46px 0 0; /* runs past the right edge, as in Figma */
+    padding-left: 3px;
+    border-radius: 24px;
+    background: #ff5736;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  .pillPlus {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  .pillPlus img {
+    width: 16px;
+    height: 16px;
+  }
+
+  .vLabel {
+    position: absolute; /* decorative side label */
+    top: 50%;
+    right: 10px;
+    font-family: var(--font-bricolage), system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: #606561;
+    writing-mode: vertical-rl;
+  }
+
+  .fontAa {
+    margin: auto 0 4px -9px;
+    font-size: clamp(72px, 20vw, 128px);
+    line-height: 0.82;
+    color: #202322;
+  }
+
+  .fontAaBricolage {
+    font-family: var(--font-bricolage), system-ui, sans-serif;
+    font-weight: 700;
+  }
+
+  .fontAaLato {
+    font-family: var(--font-lato), system-ui, sans-serif;
+    font-weight: 400;
+  }
+
+  .fontName {
+    margin: 8px 0 6px;
+    font-family: var(--font-bricolage), system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #202322;
+  }
+
+  .fontName.lato {
+    font-family: var(--font-lato), system-ui, sans-serif;
+  }
+
+  /* Inputs: fields indented 63px (scaled) and running off the right edge */
+  .bInputs {
+    gap: 0;
+    padding: 24px 0 20px clamp(20px, 13vw, 63px);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .inputsTitle {
+    margin: 0 14px 10px 0;
+    font-family: var(--font-bricolage), system-ui, sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: #606561;
+    text-align: right;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .fieldLabel {
+    font-size: 12px;
+    font-weight: 700;
+    color: #202322;
+  }
+
+  .input {
+    display: flex;
+    align-items: center;
+    width: calc(100% + 27px);
+    height: 60px;
+    padding-left: 14px;
+    border: 1px solid #d6d9d7;
+    border-radius: 18px;
+    background: #fff;
+    font-size: 20px;
+    color: #202322;
+    white-space: nowrap;
+    box-sizing: border-box;
+  }
+
+  .inputError {
+    border: 1.5px solid #b42318;
+    background: #fff0ee;
+  }
+
+  .fieldError {
+    max-width: 221px;
+    padding-right: 12px;
+    font-size: 12px;
+    line-height: 16px;
+    color: #b42318;
+  }
+
+  /* Spacing: SPACING reads upward on the left, bars grow from the baseline */
+  .bSpacing {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: clamp(8px, 3vw, 20px);
+  }
+
+  .spacingTitle {
+    margin: 0;
+    font-family: var(--font-bricolage), system-ui, sans-serif;
+    font-size: clamp(36px, 10vw, 48px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    color: #606561;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .spacing {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    justify-content: space-between;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .spacing li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 18px;
+  }
+
+  .bar {
+    width: 12px;
+    border-radius: 4px;
+  }
+
+  .barValue {
+    font-size: 12px;
+    font-weight: 700;
+    color: #606561;
+  }
+
+  /* Six states: 3 x 2 here, 2 x 3 on phones; labels stay under buttons */
+  .bStates .states {
+    gap: 24px;
+    padding: 24px 16px;
+  }
+
+  .bStates .statesLabel {
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .bStates .statesList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+
+  .bStates .state {
+    gap: 10px;
+  }
+
+  .glow {
+    display: none;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .bento {
+    gap: 12px;
+  }
+
+  /* one column, except the small squares, 2 across */
+  .bButtons,
+  .bInputs,
+  .bHand,
+  .bSpacing {
+    grid-column: span 2;
+  }
+
+  .bGreys { order: 4; }
+  .bScreen { order: 5; }
+  .bHeadings { order: 6; }
+  .bBody { order: 7; }
+  .bLogo { order: 8; }
+
+  .bStates .statesList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bContrast {
+    padding-inline: 14px 10px;
+  }
+}

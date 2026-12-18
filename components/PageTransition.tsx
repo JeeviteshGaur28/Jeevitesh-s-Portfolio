@@ -83,7 +83,8 @@ export function PageTransitionProvider({ children }: { children: React.ReactNode
   // mounted, flashing it back into view before the new page took over.
   useEffect(() => {
     const pending = pendingRef.current;
-    if (pending && pathname === pending.href) {
+    // Compare without any #hash: "/#featured-projects" arrives as pathname "/".
+    if (pending && pathname === pending.href.split("#")[0]) {
       runReveal(pending.arrivingColor);
     }
   }, [pathname, runReveal]);

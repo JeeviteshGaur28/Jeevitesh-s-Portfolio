@@ -1,0 +1,275 @@
+/* Figma y 10849-15993. Header: pt 100, pb 40; solutions 120px below it.
+   Each solution is a 1088 box with 96px padding: text 420 wide (x 96 odd,
+   x 572 even), 40px gap, screenshot 820 x 513 (x 96 odd, x 172 even) or
+   two 436 x 273 side by side. Solutions are 66px apart. The pale numeral
+   (560px, #FBE6DC) sits at x 620 (odd) / x 0 (even), 60px above the box.
+   Figma sets the "Solves" chip at 12px; raised to the 13px floor. */
+
+.section {
+  position: relative;
+  padding: clamp(56px, 6.9vw, 100px) var(--st-gutter) clamp(80px, 9vw, 130px);
+  overflow-x: clip;
+  scroll-margin-top: 24px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 40px;
+  text-align: center;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(34px, 1.5rem + 1.9vw, 48px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #d9502b;
+}
+
+.lead {
+  margin: 0;
+  font-size: 16px;
+  color: #606561;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 66px;
+  width: min(1088px, 100%);
+  margin: 120px auto 0;
+}
+
+.solution {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 96px 96px 96px;
+}
+
+/* Figma solution 3 and 4 are a little shorter (720 / 936 tall). */
+.pair {
+  padding-bottom: 96px;
+}
+
+.numeral {
+  position: absolute;
+  top: -60px;
+  z-index: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: 560px;
+  line-height: 1.1;
+  color: #fbe6dc;
+  pointer-events: none;
+  user-select: none;
+}
+
+.left .numeral {
+  left: 620px;
+}
+
+.right .numeral {
+  left: 0;
+}
+
+.text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: min(420px, 100%);
+}
+
+.right .text {
+  align-self: flex-end;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(28px, 1.3rem + 1vw, 34px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--st-ink);
+}
+
+.body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #606561;
+}
+
+.chip {
+  margin: 8px 0 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f1f1f1;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--st-ink);
+}
+
+.chipLabel {
+  margin-right: 2px;
+  font-weight: 600;
+  color: #d9502b;
+}
+
+.shots {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 24px;
+  width: min(820px, 100%);
+}
+
+.right .shots {
+  align-self: flex-end;
+}
+
+.pair .shots {
+  width: 100%;
+}
+
+.shot {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 12px;
+  box-shadow: 0 24px 48px -12px rgba(31, 15, 8, 0.12);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 900;
+  border: 1px dashed #d6d6d6;
+  border-radius: 12px;
+  background: #f1f1f1;
+}
+
+/* Figma "See Prototype !!" (2727:1292): x 1144, y 15845, i.e. to the
+   right of the last screenshot, near its bottom. */
+.ctaWrap {
+  position: absolute;
+  right: -101px;
+  bottom: 96px;
+  z-index: 2;
+}
+
+.cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 16px 28px;
+  border-radius: 98px;
+  background: #fe5b2a;
+  box-shadow: inset 0 -5px 4px rgba(255, 255, 255, 0.31), inset 0 8px 6.3px rgba(0, 0, 0, 0.25);
+  filter: drop-shadow(0 20px 20px rgba(26, 18, 10, 0.42));
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #eff0f1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 200ms ease-out;
+}
+
+.ctaArrow {
+  width: 14px;
+  height: 14px;
+  transform: rotate(-90deg);
+}
+
+@media (hover: hover) {
+  .cta:hover {
+    transform: scale(1.04);
+  }
+}
+
+.cta:focus-visible {
+  outline: 2px solid #030e1a;
+  outline-offset: 4px;
+}
+
+/* ---------- Narrower desktops ---------- */
+
+@media (max-width: 1279.98px) {
+  .ctaWrap {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 1099.98px) {
+  .solution {
+    padding: 72px 0 24px;
+  }
+
+  .numeral {
+    font-size: clamp(240px, 40vw, 440px);
+  }
+
+  .left .numeral {
+    right: 0;
+    left: auto;
+  }
+}
+
+/* ---------- Stacked (< 960) ---------- */
+
+@media (max-width: 959.98px) {
+  .list {
+    gap: 40px;
+    margin-top: 56px;
+  }
+
+  .solution {
+    gap: 28px;
+    padding: 56px 0 8px;
+  }
+
+  .numeral {
+    top: -24px;
+    font-size: 240px;
+  }
+
+  .left .numeral,
+  .right .numeral {
+    right: 0;
+    left: auto;
+  }
+
+  .right .text,
+  .right .shots {
+    align-self: stretch;
+  }
+
+  .text,
+  .shots {
+    width: 100%;
+  }
+
+  .ctaWrap {
+    align-self: center;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .pair .shots {
+    flex-direction: column;
+  }
+}

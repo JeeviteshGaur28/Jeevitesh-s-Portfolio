@@ -1,0 +1,144 @@
+/* Figma y 17760-18313, 896 wide (x 272). Intro 600 wide; table columns
+   430 / 442 with a 24px gap; header 12px (raised to 13), rows 16px.
+   Measures chips: #FFF1EC on #FFD3C6, 12px (raised to 13). */
+
+/* 896px of content plus the page gutters, never wider than the screen. */
+.section {
+  max-width: calc(896px + 2 * var(--st-gutter));
+  margin: 0 auto;
+  padding: 0 var(--st-gutter) clamp(64px, 7.8vw, 112px);
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: min(600px, 100%);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(34px, 1.5rem + 1.9vw, 48px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #d9502b;
+}
+
+.lead {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #606561;
+}
+
+.table {
+  margin-top: 44px; /* 20 gap + 24 table padding */
+  line-height: 1.4;
+}
+
+.rowInner {
+  display: grid;
+  grid-template-columns: 430fr 442fr;
+  gap: 24px;
+}
+
+.headRow {
+  padding: 12px 0;
+  border-bottom: 1px solid #202322;
+  font-size: 13px;
+  font-weight: 600;
+  color: #606561;
+}
+
+.row {
+  padding: 18px 0;
+  border-bottom: 1px solid #e6e6e6;
+  font-size: 16px;
+  color: var(--st-ink);
+}
+
+.task {
+  font-weight: 500;
+}
+
+.cardLabel {
+  display: none;
+}
+
+.measures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.measuresLabel {
+  font-size: 13px;
+  color: #606561;
+}
+
+.measure {
+  padding: 6px 12px;
+  border: 1px solid #ffd3c6;
+  border-radius: 999px;
+  background: #fff1ec;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--st-ink);
+}
+
+/* Phones: each task becomes a card. */
+@media (max-width: 767.98px) {
+  .headRow {
+    display: none;
+  }
+
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .row {
+    padding: 16px;
+    border: 1px solid #efe7e2;
+    border-radius: 16px;
+    background: #fffaf8;
+  }
+
+  .rowInner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .task {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .better {
+    font-size: 15px;
+    color: #606561;
+  }
+
+  .cardLabel {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #d9502b;
+  }
+
+  .measures {
+    justify-content: flex-start;
+  }
+}

@@ -264,7 +264,7 @@ function ComingSoonPill() {
   );
 }
 
-type Project = {
+export type Project = {
   id: "kuldhara" | "vasna" | "buried" | "paparazzo";
   title: string;
   description: string;
@@ -277,7 +277,7 @@ type Project = {
   bgColor?: string;
 };
 
-const PROJECTS: Project[] = [
+export const PROJECTS: Project[] = [
   {
     id: "kuldhara",
     title: "The Village of Kuldhara (VR)",

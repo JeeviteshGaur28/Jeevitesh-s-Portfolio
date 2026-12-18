@@ -5,3 +5,27 @@
 npm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
+
+# local secrets / editor settings
+.env
+.claude/settings.local.json
+
+# tool scratch output (agents, audits, review captures) — never deployed
+.agents/
+.codex*/
+.impeccable*/
+.taste-skill*/
+.taste-skill-main.zip
+.project-audit-source/
+.figma-review/
+Jeevi-case-study-test/
+deliverables/
+output/
+tmp/
+*.zip
+*.mp4
+*.mov
+
+# root-level review screenshots and dev-server logs
+/*.png
+/.dev-server.*.log

@@ -1,0 +1,261 @@
+/* Figma y 5027-6149, content box x 249-1210 (961px).
+   Desktop spacing: eyebrow -> tile 47, tile -> audience 22,
+   audience -> process 241 (the squiggle sits in that gap), pattern band
+   357px tall at the bottom. */
+
+.section {
+  position: relative;
+  /* Figma: "Let's diggg in" -> eyebrow 85px. The flight above releases its
+     pin exactly at its own bottom, so this is plain section spacing. */
+  padding: 85px var(--st-gutter) clamp(160px, 22vw, 317px);
+  overflow: visible;
+  background: #fff;
+}
+
+/* Figma: x 1066 (74.03% of 1440), top 4749 = 193px above this section's
+   top (which sits at "Let's diggg in" + 0), 560px glyph, line-height 1.1.
+   Behind the content (z 0); the flight wrapper (z 1) stays above it.
+   Nothing here clips: the section and the page only clip horizontally. */
+.numeral {
+  position: absolute;
+  top: calc(-193 / 1440 * min(100vw, 1440px));
+  left: 74.03%;
+  z-index: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: min(38.89vw, 560px);
+  line-height: 1.1;
+  color: #fbe6dc;
+  pointer-events: none;
+  user-select: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  width: min(961px, 100%);
+  margin-inline: auto;
+}
+
+/* Figma "hero-plus-pattern-preview 5": same image as the hero, 30%,
+   faded to white at the top and bottom edges. */
+.pattern {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 357px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pattern img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  opacity: 0.3;
+}
+
+.pattern::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #fff 0%, #fff 4%, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0) 80%, #fff 96%, #fff 100%);
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: clamp(17px, 0.9rem + 0.35vw, 20px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--st-ink);
+}
+
+/* ---------- Question tile ---------- */
+
+.question {
+  position: relative;
+  width: min(752px, 100%);
+  margin: clamp(28px, 3.3vw, 47px) auto 0;
+}
+
+/* Figma "Glow" 2745:55: #FF6C4C at 31%, blurred, under the tile. */
+.glow {
+  position: absolute;
+  top: 26%;
+  left: 7.3%;
+  width: 85.2%;
+  height: 49%;
+  border-radius: 50%;
+  background: rgba(255, 108, 76, 0.31);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.tile {
+  position: relative;
+  padding: clamp(28px, 3.3vw, 47px) clamp(20px, 3.9vw, 56px) clamp(28px, 2.3vw, 33px);
+  border: 1px solid #efe7e2;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+.questionText {
+  max-width: 640px;
+  margin: 0 auto;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(26px, 1.2rem + 1.3vw, 36px);
+  line-height: 1.1;
+  color: var(--st-ink);
+  text-wrap: balance;
+}
+
+/* x 622-1182 of the canvas: starts 373px into the 961 box. */
+.audience {
+  width: min(560px, 100%);
+  margin: 22px 0 0 38.8%;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #606561;
+}
+
+.audience strong {
+  font-weight: 700;
+}
+
+/* ---------- Process ---------- */
+
+.process {
+  position: relative;
+  display: grid;
+  grid-template-columns: 360px 420px;
+  gap: 64px;
+  align-items: center;
+  justify-content: center;
+  margin-top: clamp(120px, 16.7vw, 241px);
+}
+
+/* Figma "Vector 2": 522 x 189 at x 166, 127px above the process row. */
+.squiggle {
+  position: absolute;
+  bottom: calc(100% - 62px);
+  left: -8.6%;
+  width: min(522px, 54%);
+  pointer-events: none;
+}
+
+.squiggle img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lead {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.leadText {
+  margin: 0;
+  font-size: clamp(16px, 0.9rem + 0.25vw, 18px);
+  line-height: 1.45;
+  color: #606561;
+}
+
+.leadAccent {
+  margin: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(36px, 1.6rem + 1.1vw, 44px);
+  line-height: 1.1;
+  color: #d9502b;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.stepNumber {
+  min-width: 15px;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: 36px;
+  line-height: 1.1;
+  color: var(--st-ink);
+}
+
+.stepText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stepTitle {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--st-ink);
+}
+
+.stepBody {
+  font-size: 14px;
+  color: #606561;
+}
+
+/* ---------- Stacked ---------- */
+
+@media (max-width: 959.98px) {
+  .audience {
+    margin-left: auto;
+  }
+
+  .process {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    justify-content: stretch;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  /* Stacked: sit just above the lead instead of overlapping it. */
+  .squiggle {
+    bottom: calc(100% + 8px);
+    left: -6%;
+    width: min(420px, 90%);
+  }
+
+  .pattern {
+    height: 240px;
+  }
+}
+
+/* Phones: the drawing is centred and full width, so the "?" moves inside
+   this section (top-right, behind the question tile) instead of beside
+   the landing, where it would sit under "Let's diggg in". */
+@media (max-width: 767.98px) {
+  .numeral {
+    top: 128px; /* below the eyebrow line, beside the question tile */
+    right: 2%;
+    left: auto;
+    font-size: 44vw;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .audience {
+    width: 100%;
+  }
+}

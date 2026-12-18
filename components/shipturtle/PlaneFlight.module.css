@@ -1,0 +1,79 @@
+/* Paper-plane flight. Static by default (server HTML, no JS, reduced
+   motion): normal height, full trail, plane landed, text shown.
+   .linked (added by JS when motion is allowed): the wrapper becomes a
+   scroll track sized in JS (stage height + pinned distance) and the stage
+   is sticky, vertically centred (its `top` is set in JS to
+   50vh - stageHeight / 2). */
+
+.wrapper {
+  position: relative;
+  z-index: 1; /* the pinned stage always paints above the next section */
+  padding: 0 var(--st-gutter);
+}
+
+.stage {
+  padding-top: 33px; /* Figma: after-dashboard -> caption */
+}
+
+.linked .stage {
+  position: sticky;
+  top: 0; /* replaced by JS */
+}
+
+/* ---------- Caption (Figma 2683:68), on the 961px content box ---------- */
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: min(961px, 100%);
+  margin: 0 auto;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  line-height: 1.1;
+}
+
+.captionLead {
+  font-size: clamp(22px, 1rem + 1.1vw, 30px);
+  color: var(--st-ink);
+}
+
+.captionAccent {
+  font-size: clamp(30px, 1.4rem + 1.6vw, 44px);
+  color: #d9502b;
+}
+
+/* ---------- Drawing ---------- */
+
+/* The 1440 Figma canvas, scaled to the page width; the drawing keeps
+   its Figma x position (viewBox x 515-955). */
+.canvas {
+  width: min(1440px, 100vw);
+  margin-inline: calc(50% - min(720px, 50vw));
+}
+
+.drawing {
+  display: block;
+  width: 30.556%; /* 440 / 1440 */
+  height: auto;
+  margin: 21px 0 0 35.764%; /* 515 / 1440; Figma caption -> viewBox top 21px */
+  overflow: visible;
+}
+
+/* Figma: centred under the plane, 44px Instrument Serif, #D9502B. */
+.dig {
+  margin: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(32px, 1.6rem + 1.4vw, 44px);
+  line-height: 1.1;
+  color: #d9502b;
+  text-align: center;
+}
+
+@media (max-width: 767.98px) {
+  /* Bigger, centred drawing; the stage (caption + drawing + text) always
+     fits on screen. */
+  .drawing {
+    width: min(88%, 440px, calc(100svh - 330px));
+    margin: 16px auto 0;
+  }
+}

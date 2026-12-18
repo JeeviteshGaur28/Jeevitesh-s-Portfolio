@@ -1,0 +1,229 @@
+/* Scroll windows for "In a nutshell".
+   --ratio  frame shape from the Figma layout, at every width */
+
+.window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(32, 35, 34, 0.06), 0 18px 40px -12px rgba(32, 35, 34, 0.22);
+}
+
+.scroller {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: auto; /* at the top/bottom the page carries on */
+  border-radius: inherit;
+  scrollbar-width: none;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.scroller:focus-visible {
+  outline: none;
+}
+
+.window:has(.scroller:focus-visible) {
+  outline: 2px solid #ff6c4c;
+  outline-offset: 3px;
+}
+
+/* Mouse / trackpad: the custom pill replaces the cursor. */
+@media (pointer: fine) {
+  .scroller {
+    cursor: none;
+  }
+}
+
+/* Soft fade on the bottom edge: "there's more". Hidden at the end. */
+.fade {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 18%;
+  max-height: 72px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.92));
+  pointer-events: none;
+  transition: opacity 250ms ease;
+}
+
+.fade[data-hidden] {
+  opacity: 0;
+}
+
+/* ---------- Screens ---------- */
+
+.beforeScreen {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* 325 / 1890 wide; sits 4px (of 1890) lower than the main column. */
+.beforeSidebar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  flex: 0 0 17.196%;
+  margin-top: 0.2116%;
+}
+
+/* 1565 / 1890 wide. */
+.beforeMain {
+  flex: 0 0 82.804%;
+}
+
+.beforeSidebar img,
+.beforeMain img,
+.afterImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Touch ----------
+   The window keeps its desktop shape and scrolls under a swipe (no
+   override here). The corner button opens the full-screen viewer. */
+
+.expand {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .scroller {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .expand {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #ff6c4c;
+    box-shadow: 0 6px 16px rgba(255, 108, 76, 0.35);
+    color: #fff;
+    cursor: pointer;
+  }
+}
+
+.expand:focus-visible {
+  outline: 2px solid #030e1a;
+  outline-offset: 3px;
+}
+
+/* ---------- Custom cursor (portalled to <body>) ---------- */
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  translate: -50% -50%;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #ff6c4c;
+  box-shadow: 0 6px 16px rgba(255, 108, 76, 0.35);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---------- Full-screen viewer ---------- */
+
+.viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #fff;
+}
+
+.viewer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.viewer::backdrop {
+  background: rgba(3, 14, 26, 0.6);
+}
+
+.viewerBar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 8px 6px 16px;
+  border-bottom: 1px solid #e4e4e4;
+  background: #fff;
+}
+
+.viewerTitle {
+  margin: 0;
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #202322;
+}
+
+.viewerClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: #f1f1f1;
+  color: #202322;
+  cursor: pointer;
+}
+
+.viewerClose:focus-visible {
+  outline: 2px solid #ff6c4c;
+  outline-offset: 2px;
+}
+
+/* Scrolls freely on both axes; the dashboard is shown wide enough to read
+   (pinch-zoom still works), with the before sidebar pinned like the app. */
+.viewerScroll {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* max-width: none overrides Tailwind's global `img { max-width: 100% }`,
+   which would otherwise cap the after image at the phone's width. */
+.viewerScroll > *,
+.viewerScroll > .afterImage {
+  width: max(100%, 1000px);
+  max-width: none;
+}
+
+.viewerScroll[data-screen="before"] > * {
+  width: max(100%, 1100px);
+}

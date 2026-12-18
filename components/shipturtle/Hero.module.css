@@ -1,0 +1,380 @@
+/* ShipTurtle case study: hero + opening animation.
+   Values come from Figma frame 2657:436 (1440 canvas). Layout is fluid:
+   clamp() type and spacing, and the laptop "stage" keeps the Figma
+   proportions through aspect-ratio and percentage offsets. */
+
+.page {
+  --st-bg: #ececec;
+  --st-ink: #202322;
+  --st-ink-nav: #030e1a;
+  --st-muted: #606561;
+  --st-orange: #ff5736;
+  --st-orange-soft: #ff714e;
+  --st-orange-deep: #e2462a;
+  --st-gutter: clamp(16px, 4.44vw, 64px);
+
+  min-height: 100vh;
+  background: #fff;
+  color: var(--st-ink);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-variation-settings: "opsz" 14, "wdth" 100; /* Bricolage axes used throughout the Figma file */
+  overflow-x: clip;
+}
+
+/* Gray band behind the hero, Project Snapshot and CTAs (Figma
+   "Rectangle 158", 0-1885). The page turns white after it. */
+.heroBand {
+  position: relative;
+  background: var(--st-bg);
+  overflow: clip;
+}
+
+/* ---------- Splash (curtain) ---------- */
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(155deg, var(--st-orange-soft) 0%, var(--st-orange) 52%, var(--st-orange-deep) 100%);
+  cursor: pointer;
+  will-change: transform;
+}
+
+.splashMark {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 24px);
+  padding-inline: 16px;
+  transform-origin: center;
+}
+
+.logoTile {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: clamp(64px, 7.9vw, 114px);
+  aspect-ratio: 1;
+  border-radius: 24%;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(122, 32, 12, 0.28);
+}
+
+.logoTile img {
+  width: 76%;
+  height: auto;
+}
+
+.wordmark {
+  margin: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(48px, 7.8vw, 112px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.letter {
+  display: inline-block;
+}
+
+/* ---------- Nav ---------- */
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 13px;
+  max-width: 1440px;
+  min-height: 72px;
+  margin-inline: auto;
+  padding-inline: var(--st-gutter);
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(17px, 0.9rem + 0.6vw, 25px);
+  line-height: 1.55;
+  letter-spacing: -0.25px;
+  color: var(--st-ink-nav);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.brand em {
+  font-style: italic;
+}
+
+.navLabel {
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(40px, 5.4vw, 78px) 16px clamp(56px, 7.2vw, 104px);
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  max-width: 100%;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(40px, 1.6rem + 4.2vw, 80px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--st-ink);
+  text-wrap: balance;
+}
+
+.word {
+  display: inline-block;
+}
+
+.subline {
+  margin: 14px 0 0;
+  font-size: clamp(15px, 0.875rem + 0.3vw, 18px);
+  font-variation-settings: "opsz" 14, "wdth" 100;
+  line-height: 1.35;
+  color: var(--st-muted);
+}
+
+/* Laptop + floating cards, treated as one picture. The stage is the
+   Figma "Group 2" box (1091.46 × 597). Positions are percentages of it and
+   every size inside is tied to its width (container query units), so the
+   whole composition scales up and down together, keeping the Figma
+   proportions exactly at any screen width. */
+.stage {
+  position: relative;
+  width: min(1091.46px, 100%);
+  aspect-ratio: 1091.46 / 597;
+  margin-top: clamp(40px, 5.4vw, 78px);
+  container-type: inline-size;
+  /* 14px at the full 1091.46px width, scaled with it: 14 / 1091.46 */
+  --card-fs: calc(100cqw * 0.012827);
+}
+
+.pattern {
+  position: absolute;
+  top: 38.86%;
+  left: 50%;
+  z-index: 0;
+  width: 100vw;
+  height: 144.4%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.pattern img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  opacity: 0.3;
+}
+
+.pattern::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(236, 236, 236, 0.3) 0%,
+    rgba(236, 236, 236, 0.3) 4%,
+    rgba(236, 236, 236, 0) 20%,
+    rgba(236, 236, 236, 0) 80%,
+    rgba(236, 236, 236, 0.3) 96%,
+    rgba(236, 236, 236, 0.3) 100%
+  );
+}
+
+/* Tilt wrapper + its inner layer: both fill the stage, so the laptop and
+   cards keep their percentage positions inside it. */
+.tiltLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.laptop {
+  position: absolute;
+  top: 0;
+  left: 8.063%;
+  z-index: 1;
+  width: 83.924%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1.0994cqw; /* 12px at full width */
+}
+
+/* The Figma crop of ShipTurtle-laptop-2x (node 2676:1246). */
+.laptop img {
+  position: absolute;
+  top: -0.06%;
+  left: -14.96%;
+  width: 122.16%;
+  max-width: none;
+  height: 105.49%;
+}
+
+/* Floating cards. Every size is in em off --card-fs, so they scale with
+   the stage like part of the image. They're decorative copies of the
+   dashboard UI (aria-hidden), the same as the screenshot behind them. */
+.card {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  width: 14.714em; /* 206px */
+  padding: 1.071em 0.643em 1.071em 1.071em; /* 15 9 15 15 */
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 2.286em; /* 32px */
+  background: rgba(249, 249, 249, 0.2);
+  box-shadow: 0 1.143em 2.857em rgba(32, 35, 34, 0.08);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  font-family: var(--font-lato), system-ui, sans-serif;
+  font-size: var(--card-fs);
+  line-height: 1.4;
+  text-align: left;
+}
+
+.cardTotal {
+  top: 15.91%;
+  left: 0;
+}
+
+/* Flush with the stage's right edge in Figma (885 + 206 ≈ 1091), so it
+   anchors right and never overflows the viewport on narrower screens. */
+.cardPerDay {
+  top: 23.62%;
+  right: 0;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cardLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5em; /* 7px */
+  margin: 0;
+  font-size: 1em; /* 14px */
+  font-weight: 700;
+  color: var(--st-ink);
+}
+
+.cardIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.857em; /* 26px */
+  height: 1.857em;
+  border-radius: 50%;
+  background: #f4f4f4;
+}
+
+.cardIcon img {
+  width: 1.286em; /* 18px */
+  height: auto;
+}
+
+.cardInfo {
+  width: 1.214em; /* 17px */
+  height: auto;
+}
+
+.cardValue {
+  margin: 0;
+  font-size: 1.857em; /* 26px */
+  font-weight: 700;
+  color: var(--st-ink);
+}
+
+.cardValueAccent {
+  color: var(--st-orange-soft);
+}
+
+/* Figma sets this at 12px; 13px at full size (the page's text floor). */
+.cardMeta {
+  margin: 0;
+  font-size: 0.929em;
+  color: var(--st-muted);
+}
+
+.addVendor {
+  position: absolute;
+  top: 57.29%;
+  left: 2.29%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.857em; /* 12px */
+  width: 13.071em; /* 183px */
+  height: 3.429em; /* 48px */
+  padding-left: 0.286em; /* 4px */
+  border-radius: 1.714em; /* 24px */
+  background: var(--st-orange);
+  font-family: var(--font-lato), system-ui, sans-serif;
+  font-size: var(--card-fs);
+  font-weight: 700;
+  line-height: 1.45;
+  color: #fff;
+}
+
+.addVendorPlus {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 3em; /* 42px */
+  height: 3em;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.addVendorPlus img {
+  width: 1.143em; /* 16px */
+  height: auto;
+}
+
+/* ---------- Intro already seen / reduced motion ----------
+   The inline script in Hero.tsx sets this attribute before first paint,
+   so returning visitors never see a flash of the splash or of the hidden
+   pre-animation state. */
+:global(html[data-st-intro="skip"]) .splash {
+  display: none;
+}
+
+:global(html[data-st-intro="skip"]) .page [data-st-anim] {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}

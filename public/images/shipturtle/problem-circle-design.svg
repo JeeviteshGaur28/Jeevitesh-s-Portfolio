@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="500" height="500" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Circle / DESIGN &#38; SYSTEM">
+<circle cx="250" cy="250" r="250" fill="url(#paint0_linear_0_6)"/>
+<circle cx="250" cy="250" r="249.375" stroke-width="1.25" stroke="url(#paint1_linear_0_6)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_6" x1="500" y1="250" x2="0" y2="250" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF6C4C" stop-opacity="0.12"/>
+<stop offset="0.35" stop-color="#FF6C4C" stop-opacity="0.06"/>
+<stop offset="0.62" stop-color="#FF6C4C" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_6" x1="500" y1="250" x2="0" y2="250" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF6C4C" stop-opacity="0.55"/>
+<stop offset="0.3" stop-color="#FF6C4C" stop-opacity="0.35"/>
+<stop offset="0.55" stop-color="#FF6C4C" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,326 @@
+/* "Where ShipTurtle's onboarding stood..." — Figma y 6107-8184.
+   Rows sit in a 1178px box (x 131-1309):
+     row 1: screenshot 803 | gap 44 | findings 311   (findings centred)
+     row 2: findings 319   | gap 44 | screenshot 803
+     row 3: screenshot 803 | gap 44 | findings 331
+   Row gap 167px; footnote 17px above the first row. */
+
+.section {
+  position: relative;
+  /* Figma: the heading starts 42px inside the previous section's faded
+     pattern band, so pull up a little on desktop. */
+  margin-top: -42px;
+  padding: 0 var(--st-gutter) clamp(96px, 11vw, 160px);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  width: min(640px, 100%);
+  margin: 0 auto;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(34px, 1.5rem + 1.9vw, 48px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--st-ink);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.intro {
+  width: min(598px, 100%);
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #5a5a5a;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.intro strong {
+  font-weight: 700;
+}
+
+/* ---------- Method chips ---------- */
+
+.methods {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 35px;
+  margin: 53px 0 0; /* 45 + the chips' own 8px top padding in Figma */
+  padding: 0;
+  list-style: none;
+}
+
+.method {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f1f1f1;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #d9502b;
+  white-space: nowrap;
+}
+
+/* ---------- Rows ---------- */
+
+.body {
+  width: min(1178px, 100%);
+  margin: clamp(56px, 6.1vw, 88px) auto 0;
+}
+
+.note {
+  margin: 0 0 17px;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: #000;
+}
+
+.row {
+  display: grid;
+  align-items: center;
+  column-gap: 44px;
+}
+
+.row + .row {
+  margin-top: clamp(80px, 11.6vw, 167px);
+}
+
+.rowImageFirst {
+  grid-template-columns: minmax(0, 803fr) minmax(0, 331fr);
+}
+
+/* Figma row 2: 319 + 44 + 803 = 1166 of 1178; the last 12px stay empty. */
+.rowImageLast {
+  grid-template-columns: minmax(0, 319fr) minmax(0, 803fr);
+  padding-right: 1.0187%;
+}
+
+.rowImageLast .shot {
+  order: 2;
+}
+
+/* ---------- Screenshot frame (Figma 803 x 460 / 445) ---------- */
+
+.frame {
+  position: relative;
+  width: 100%;
+}
+
+.imageWrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f1f1f1;
+  box-shadow: 0 24px 24px rgba(31, 15, 8, 0.1);
+}
+
+/* Figma's dashed frame border, drawn as an overlay so it doesn't shift
+   the pins' coordinate box. */
+.imageWrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px dashed #b0b0b0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.imageCover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.imageCrop {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  max-width: none;
+}
+
+/* ---------- Pins ---------- */
+
+.pin {
+  --pin: #d9502b;
+  --pin-tint: rgba(217, 80, 43, 0.06);
+  --pin-tint-hot: rgba(217, 80, 43, 0.16);
+  --pin-glow: rgba(217, 80, 43, 0.22);
+  transition: opacity 200ms ease-out;
+}
+
+/* Figma: the "works well" pin (9) is dashed and dark. */
+.pinWorks {
+  --pin: #202322;
+  --pin-tint: rgba(32, 35, 34, 0.06);
+  --pin-tint-hot: rgba(32, 35, 34, 0.14);
+  --pin-glow: rgba(32, 35, 34, 0.18);
+}
+
+.pinBox {
+  position: absolute;
+  border: 1.5px solid var(--pin);
+  border-radius: 3px;
+  background: var(--pin-tint);
+  transition: background-color 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.pinWorks .pinBox {
+  border-style: dashed;
+}
+
+.pinTab {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  min-height: 18px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: var(--pin);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+  white-space: nowrap;
+  transform-origin: 0 100%;
+}
+
+.isHot .pinBox {
+  background: var(--pin-tint-hot);
+  box-shadow: 0 0 0 4px var(--pin-glow);
+}
+
+/* Spotlight: while one pin on this screenshot is active, the others
+   step back to 40%. */
+.frame[data-spotlight] .pin:not(.isHot) {
+  opacity: 0.4;
+}
+
+/* ---------- Notes ---------- */
+
+.findings {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 2px border + 12px padding are pulled back by a negative margin, so the
+   text sits exactly at its Figma x and nothing shifts when it lights up. */
+.finding {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-left: -14px;
+  padding: 6px 8px 6px 12px;
+  border-left: 2px solid transparent;
+  border-radius: 0 6px 6px 0;
+  outline: none;
+  cursor: default;
+  transition: border-color 200ms ease-out, background-color 200ms ease-out;
+}
+
+.finding.isHot {
+  border-left-color: #d9502b;
+  background: rgba(217, 80, 43, 0.06);
+}
+
+.finding.positive.isHot {
+  border-left-color: #202322;
+  background: rgba(32, 35, 34, 0.05);
+}
+
+.finding:focus-visible {
+  box-shadow: inset 0 0 0 1.5px rgba(217, 80, 43, 0.5);
+}
+
+.findingHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  color: #d9502b;
+}
+
+.positive .findingHead {
+  color: var(--st-ink);
+}
+
+.findingNumber {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.findingTitle {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.findingBody {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #606561;
+}
+
+@media (pointer: coarse) {
+  .finding {
+    cursor: pointer;
+  }
+}
+
+/* ---------- Stacked: screenshot, then its findings ---------- */
+
+@media (max-width: 959.98px) {
+  .section {
+    margin-top: 0;
+  }
+
+  .rowImageFirst,
+  .rowImageLast {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
+  }
+
+  .rowImageLast {
+    padding-right: 0;
+  }
+
+  .rowImageLast .shot {
+    order: 0;
+  }
+
+  .findings {
+    gap: 24px;
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .methods {
+    gap: 10px;
+  }
+
+  .method {
+    font-size: 15px;
+  }
+
+  .intro {
+    text-align: left;
+    hyphens: manual;
+  }
+}

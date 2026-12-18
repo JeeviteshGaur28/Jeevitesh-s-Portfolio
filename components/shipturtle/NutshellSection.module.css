@@ -1,0 +1,117 @@
+/* Figma "In a nutshell" (y 3364-4434). The content box is 961px wide
+   (x 249-1210). Desktop layout uses fr columns taken from the Figma x
+   positions, so the frames keep their size and offsets at any width:
+     row 1: before 0-587 | gap 66 | "I took this" from 653
+     row 2: "And made this" at 137-294 | after 344-961 */
+
+.section {
+  position: relative;
+  /* No bottom padding: the paper-plane trail starts right under the caption. */
+  padding: clamp(56px, 5.6vw, 80px) var(--st-gutter) 0;
+  background: #fff;
+}
+
+.inner {
+  width: min(961px, 100%);
+  margin-inline: auto;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(36px, 1.6rem + 1.9vw, 48px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #d9502b;
+}
+
+.collage {
+  position: relative;
+  margin-top: clamp(40px, 5.8vw, 84px);
+}
+
+/* Figma "Glow": #FF6C4C at 15%, blurred, behind both frames. */
+.glow {
+  position: absolute;
+  top: 4.8%;
+  left: 3.33%;
+  width: 68.9%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255, 108, 76, 0.15);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.rowBefore,
+.rowAfter {
+  position: relative;
+  display: grid;
+  align-items: center;
+}
+
+.rowBefore {
+  grid-template-columns: 587fr 66fr 308fr;
+}
+
+.rowAfter {
+  grid-template-columns: 137fr 157fr 50fr 617fr;
+  margin-top: clamp(24px, 2.3vw, 33px);
+}
+
+.frameBefore {
+  grid-column: 1;
+  min-width: 0;
+}
+
+.labelBefore {
+  grid-column: 3;
+}
+
+.labelAfter {
+  grid-column: 2;
+  white-space: nowrap;
+}
+
+.frameAfter {
+  grid-column: 4;
+  min-width: 0;
+}
+
+.label {
+  margin: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(24px, 1rem + 1.1vw, 32px);
+  line-height: 1.1;
+  color: var(--st-ink);
+}
+
+/* Stacked: label, before, label, after, caption. */
+@media (max-width: 959.98px) {
+  .rowBefore,
+  .rowAfter {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .rowAfter {
+    margin-top: 40px;
+  }
+
+  .frameBefore,
+  .labelBefore,
+  .labelAfter,
+  .frameAfter {
+    grid-column: 1;
+  }
+
+  .labelBefore {
+    order: -1;
+  }
+
+  .glow {
+    top: 10%;
+    left: -10%;
+    width: 120%;
+  }
+}

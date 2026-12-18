@@ -1,0 +1,131 @@
+/* Figma y 9878-10668. Heading 592 wide; strips 1109 x 220 at x 166
+   (54px under the heading, 193px apart); squiggles sit in that gap,
+   one hugging each edge of the page. */
+
+.section {
+  position: relative;
+  padding: 0 var(--st-gutter) clamp(96px, 12.6vw, 181px);
+  overflow-x: clip;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(34px, 1.5rem + 1.9vw, 48px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #d9502b;
+  text-wrap: balance;
+}
+
+.lead {
+  width: min(538px, 100%);
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #606561;
+}
+
+.strips {
+  width: min(1109px, 100%);
+  margin: clamp(40px, 3.75vw, 54px) auto 0;
+}
+
+.strip {
+  border-radius: 12px;
+  box-shadow: 0 24px 48px rgba(31, 15, 8, 0.1);
+}
+
+.scroller {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.scroller::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px dashed #d6d6d6;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.scroller img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scroller:focus-visible {
+  outline: 2px solid #d9502b;
+  outline-offset: 3px;
+}
+
+/* The 193px gap between strips, with the two Figma squiggles pinned to
+   the page edges (x 12 and x 883 of 1440). */
+.squiggles {
+  position: relative;
+  height: clamp(80px, 13.4vw, 193px);
+}
+
+.squiggleLeft,
+.squiggleRight {
+  position: absolute;
+  pointer-events: none;
+}
+
+.squiggleLeft {
+  top: 30%;
+  right: calc(100% - 392px); /* ends 392px into the 1109 box (x 558) */
+  width: min(546px, 40vw);
+}
+
+.squiggleRight {
+  top: 19%;
+  left: calc(717px); /* starts at x 883 (717 into the box) */
+  width: min(548px, 40vw);
+}
+
+.squiggleLeft img,
+.squiggleRight img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Narrower than the 1109 box: keep the squiggles at the edges. */
+@media (max-width: 1199.98px) {
+  .squiggleLeft {
+    right: auto;
+    left: calc(-1 * var(--st-gutter));
+  }
+
+  .squiggleRight {
+    right: calc(-1 * var(--st-gutter));
+    left: auto;
+  }
+}
+
+/* Phones: the 1109px strip would shrink its wireframes to unreadable, so
+   it keeps a readable height and scrolls sideways inside its frame. */
+@media (max-width: 767.98px) {
+  .scroller {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .scroller img {
+    width: 760px;
+    max-width: none;
+  }
+}

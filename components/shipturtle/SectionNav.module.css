@@ -1,0 +1,375 @@
+/* Section index: tuner dial (>= 1280px, hover devices) and pill + bottom
+   sheet (narrower screens and touch). See SectionNav.tsx.
+   No card behind the dial: labels carry a soft white text halo instead. */
+
+/* ---------- Dial ---------- */
+
+.dial {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  z-index: 40;
+  width: 72px; /* hover / wheel area while compact: the scale strip */
+  height: 440px;
+  overscroll-behavior: contain;
+  transform: translateY(-50%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 250ms ease, visibility 0s linear 250ms;
+}
+
+.dial[data-shown] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 250ms ease, visibility 0s;
+}
+
+.dial[data-expanded] {
+  width: 280px;
+}
+
+/* The scale: centred on the circle's centre, 220px off the left edge
+   (left = -(220 + 300), the svg is 600px square). */
+.scale {
+  position: absolute;
+  top: 50%;
+  left: -520px;
+  margin-top: -300px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.tickMinor,
+.tickSection {
+  stroke: #202322;
+  stroke-linecap: round;
+  transition: stroke 180ms ease, stroke-opacity 180ms ease;
+}
+
+.tickMinor {
+  stroke-width: 1;
+  stroke-opacity: 0.18;
+}
+
+.tickSection {
+  stroke-width: 1.4;
+  stroke-opacity: 0.35;
+}
+
+.tickSection[data-on] {
+  stroke-opacity: 1;
+}
+
+.tickSection[data-hover] {
+  stroke: #d9502b;
+  stroke-opacity: 1;
+}
+
+/* Fixed needle at 3 o'clock: 2 x 28px, crossing the scale (x 40), with a
+   6px circle at its inner end. */
+.needle {
+  position: absolute;
+  top: 50%;
+  left: 27px;
+  width: 28px;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 1px;
+  background: #d9502b;
+  pointer-events: none;
+}
+
+.needle::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d9502b;
+}
+
+.items {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each item's origin is its label anchor, just outside its section tick. */
+.item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+
+.label {
+  position: absolute;
+  top: 0;
+  left: -6px;
+  display: block;
+  padding: 4px 6px;
+  border-radius: 6px;
+  color: #606561;
+  text-decoration: none;
+  white-space: nowrap;
+  text-shadow: 0 0 8px #fff, 0 0 2px #fff;
+  transform: translateY(-50%);
+  transition: opacity 200ms ease;
+}
+
+.labelText {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), color 180ms ease;
+}
+
+.num {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.name {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+/* Under the needle */
+.item[data-needle] .labelText {
+  color: #d9502b;
+}
+
+.item[data-needle] .name {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+/* Compact: only the label under the needle. */
+.dial:not([data-expanded]) .item:not([data-needle]) .label {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Expanded: every label, fading with distance from the needle
+   (1 at the needle -> 0.6 one section away -> 0 at about 75deg). */
+.dial[data-expanded] .item:not([data-needle]) .label {
+  opacity: max(calc(1 - var(--abs) * 0.025), calc(0.763 - var(--abs) * 0.01017));
+}
+
+/* Hover / focus: 6px outward along the radius, text to ink. */
+.label:hover .labelText,
+.label:focus-visible .labelText {
+  transform: translate(calc(var(--cos) * 6px), calc(var(--sin) * 6px));
+}
+
+.item:not([data-needle]) .label:hover .labelText,
+.item:not([data-needle]) .label:focus-visible .labelText {
+  color: #202322;
+}
+
+.label:focus-visible {
+  outline: 2px solid #d9502b;
+  outline-offset: 2px;
+}
+
+/* ---------- Pill (below 1280px, or no hover) ---------- */
+
+/* Bottom left, so the back-to-top button keeps the centre; never wider
+   than the space left of that button. */
+.pillWrap {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 40;
+  display: none;
+  max-width: calc(50vw - 24px - 16px - 10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 250ms ease, visibility 0s linear 250ms;
+}
+
+.pillWrap[data-shown] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 250ms ease, visibility 0s;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #202322;
+  box-shadow: 0 10px 28px rgba(32, 35, 34, 0.28);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+}
+
+.pillArrows {
+  flex-shrink: 0;
+  color: #ff8a6e;
+}
+
+.pillText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pill:focus-visible {
+  outline: 2px solid #d9502b;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1279.98px), (hover: none) {
+  .dial {
+    display: none;
+  }
+
+  .pillWrap {
+    display: block;
+  }
+}
+
+/* ---------- Bottom sheet ---------- */
+
+.sheet {
+  width: 100%;
+  max-width: 520px;
+  max-height: 85dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  background: #fff;
+  box-shadow: 0 -10px 40px rgba(32, 35, 34, 0.18);
+}
+
+.sheet[open] {
+  animation: sheetUp 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sheet::backdrop {
+  background: rgba(3, 14, 26, 0.45);
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.sheetInner {
+  padding: 8px 16px calc(20px + env(safe-area-inset-bottom));
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0 8px 8px;
+}
+
+.sheetTitle {
+  margin: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: 26px;
+  line-height: 1.1;
+  color: #d9502b;
+}
+
+.sheetClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: #f1f1f1;
+  color: #202322;
+  cursor: pointer;
+}
+
+.sheetList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sheetLink {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: 17px;
+  color: #202322;
+  text-decoration: none;
+}
+
+.sheetNum {
+  font-size: 13px;
+  color: #9a9e9b;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheetLink[aria-current] {
+  background: #fff1ec;
+  font-weight: 600;
+  color: #d9502b;
+}
+
+.sheetLink[aria-current] .sheetNum {
+  color: #d9502b;
+}
+
+.sheetLink:focus-visible,
+.sheetClose:focus-visible {
+  outline: 2px solid #d9502b;
+  outline-offset: 2px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet[open] {
+    animation: none;
+  }
+
+  .label,
+  .labelText,
+  .tickMinor,
+  .tickSection {
+    transition: none;
+  }
+}
