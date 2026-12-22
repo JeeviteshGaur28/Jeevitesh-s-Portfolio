@@ -397,6 +397,42 @@
   --hg-radius-feat-shot: 11.04px;
   --hg-feat-edge-w: 0.74px;
 
+  /* decisions (Figma 3121:7475, 3073:438 / 447 / 456 / 465, 3079:427) */
+  --hg-dec-tile: #f7f5ff;
+  --hg-dec-numeral: #e6e0fa;
+  --hg-dec-glow: rgba(203, 191, 251, 0.6);
+  --hg-dec-ink: #1f1b24;
+  --hg-dec-chip: #f3eff7;
+  --hg-dec-chip-ink: #554c67;
+  --hg-dec-chip-arrow: #8b7cba;
+  --hg-dec-pill: #1f1b24;
+  --hg-dec-pill-ink: #ffffff;
+  --hg-dec-callout: #7564d8;
+  --hg-dec-callout-shadow: 0 7px 18px rgba(31, 26, 36, 0.14);
+  --hg-dec-link: #23232d;
+  --hg-dec-link-disc: #dbd2f4;
+  --hg-dec-link-arrow: #392786;
+  --hg-dec-flow-gap: 9px;
+  --hg-dec-flow-pad: 7.4px 12.9px;
+  --hg-dec-strip-gap: 20px;
+  --hg-dec-first-gap: clamp(32px, 5.8vw, 84px); /* flow strip to the first decision */
+  --hg-dec-gap: clamp(56px, 6.3vw, 91px); /* between decisions */
+  --hg-dec-text-gap: 18.4px;
+  --hg-dec-pill-pad: 10.1px 18.4px;
+  --hg-dec-pill-gap: 9.2px;
+  --hg-dec-chip-pad: 10.1px 16.6px;
+  --hg-dec-link-pad: 8.3px 9.2px 8.3px 18.4px;
+  --hg-dec-link-gap: 16.6px;
+  --hg-dec-link-disc-size: 28px;
+  --hg-dec-link-top: 56px;
+  --hg-dec-tile-pad-sm: 24px;
+  --hg-dec-phone-w-sm: 340px;
+  --hg-fs-dec-numeral-sm: clamp(96px, 30vw, 180px);
+  --hg-ls-dec: -0.02em;
+  --hg-lh-dec-body: 28px;
+  --hg-lh-chip: 20px;
+  --hg-radius-dec-link-disc: 13.8px;
+
   min-height: 100vh;
   background: var(--hg-bg);
   color: var(--hg-ink);
