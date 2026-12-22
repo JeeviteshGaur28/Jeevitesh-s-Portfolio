@@ -47,6 +47,11 @@
   text-align: justify;
 }
 
+/* band + solution: the scroll range of animation A */
+.scene {
+  position: relative;
+}
+
 /* The gap between the two blocks (320 in Figma) holds the drawing. */
 .band {
   position: relative;
@@ -68,16 +73,24 @@
   position: absolute;
   top: 63px;
   left: calc(50% - 34px);
+  z-index: 1;
   width: 68px;
   height: 68px;
 }
 
+/* scrubbed: placed by its x/y transform from the band's top-left */
+.buddyLive {
+  top: 0;
+  left: 0;
+  will-change: transform, opacity;
+}
+
 /* Figma: a 201 disc of purple at 36%, layer blur 101 (CSS blur is about half
-   Figma's radius). It sits 5 lower than the buddy, as drawn. */
+   Figma's radius), centred on the buddy and 5 lower, as drawn. */
 .glow {
   position: absolute;
-  top: 5px;
-  left: -67px;
+  top: 68px;
+  left: calc(50% - 100.5px);
   width: 201px;
   height: 201px;
   border-radius: 50%;
@@ -86,7 +99,6 @@
 }
 
 .buddyImg {
-  position: relative;
   width: 100%;
   height: 100%;
 }
@@ -135,6 +147,14 @@
 
   .buddy {
     top: 66px;
+  }
+
+  .buddyLive {
+    top: 0;
+  }
+
+  .glow {
+    top: 71px;
   }
 
   .lineOut {

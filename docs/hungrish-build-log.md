@@ -18,7 +18,7 @@ Branch: `hungrish-case-study` (never pushed or merged).
 |---|---|---|---|---|
 | 1 | Hero + CTA row | built | – | hero approved earlier; CTA "View final screens" points to `#decisions` until the designer gives its target |
 | 2 | Snapshot | built | 2 | 10 px header gap added after first compare |
-| 3 | Problem / solution | rebuilding with animation A | – | |
+| 3 | Problem / solution | built, animation A | 3 | scroll-scrubbed buddy (framer useScroll + spring); checked forwards, backwards, 390 and reduced motion. Prod build needed a `.scene` CSS rule so the class exists. Note: one `next/font` Google fetch failed once and passed on retry (network) |
 | 4 | Research approach | built | 2 | tag spacing fixed (CSS tracking after last digit) |
 | 5 | Survey | built | 2 | location gap and chart width fixed |
 | 6 | Quotes | built | 1 | |
