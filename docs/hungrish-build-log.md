@@ -22,7 +22,11 @@ Branch: `hungrish-case-study` (never pushed or merged).
 | 4 | Research approach | built | 2 | tag spacing fixed (CSS tracking after last digit) |
 | 5 | Survey | built | 2 | location gap and chart width fixed |
 | 6 | Quotes | built | 1 | |
+| 7 | User personas | built, animation B | 3 | Cards from 3121:7473, expanded content verbatim from 2994:244/292/340. Hover intent 120 ms, click pins, Esc and "All personas −" close, focus moves to the close pill and back to the "+". Strips = 64 px; widths use container-query units so the details panel never reflows mid-motion. Accordion below 960. Fixes: focus return after close (needed a frame), duplicate name on mobile hidden, details fade starts earlier. Test-script bug (element screenshots scrolled the page) fixed in the script, not the page |
 
 ## Placeholders and open items
 
 - "View final screens" (CTA row) and "View all screens" destinations: waiting for the designer.
+- Persona interview excerpt: Figma itself shows "Interview excerpt · [Add verified line from interview notes]" in each expanded persona. Rendered as that marked placeholder until a verified line is supplied.
+- Personas: the "Hover or tap a profile" hint pill and the glass survey callouts from 2994:211 are not in the case-study frame (3121:7473), so they are not built. The qualification line "Fictional profiles · Stock photos for illustration only; models are not participants. Survey figures apply to all 50 respondents." (from the persona frames) is shown under the panel, because it keeps the personas honest.
+- Personas without JavaScript: the three cards show; the expanded details need JS (the "+" is a button). Acceptable for a progressive enhancement; noted.

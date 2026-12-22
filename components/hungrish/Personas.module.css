@@ -1,0 +1,587 @@
+/* User personas (Figma 3121:7473; expanded content 2994:244 / 292 / 340).
+   Animation B: see the header comment in Personas.tsx. */
+
+/* Heading: Bricolage Medium 44/52, -3% tracking, 35 above the panel */
+.head {
+  margin-bottom: var(--hg-gap-personas-head);
+}
+
+.head h2 {
+  letter-spacing: var(--hg-ls-h2-personas);
+}
+
+/* Grey panel: #ececec, r29.44, 12 inset, 8 between cards */
+.panel {
+  /* Card widths come from the panel's content box (100cqw), so every state
+     has an explicit width and the details panel never reflows mid-motion. */
+  --rest: calc((100cqw - 2 * var(--hg-persona-gap)) / 3);
+  --open: calc(100cqw - 2 * var(--hg-persona-gap) - 2 * var(--hg-persona-strip));
+
+  container-type: inline-size;
+  display: flex;
+  gap: var(--hg-persona-gap);
+  padding: var(--hg-persona-pad);
+  border-radius: var(--hg-radius-persona);
+  background: var(--hg-persona-panel);
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: var(--rest);
+  height: var(--hg-persona-h);
+  padding: 0 var(--hg-persona-card-pad) var(--hg-persona-card-pad-b);
+  overflow: hidden;
+  border-radius: var(--hg-radius-persona);
+  transition:
+    width var(--hg-persona-ms) var(--hg-ease-out),
+    border-radius var(--hg-persona-ms) var(--hg-ease-out);
+}
+
+.card[data-state="open"] {
+  width: var(--open);
+  border-radius: var(--hg-radius-persona-details);
+}
+
+.card[data-state="strip"] {
+  width: var(--hg-persona-strip);
+}
+
+/* Photo: under the overlays (z -1 inside the card's own stacking context) */
+.photo {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  width: var(--rest);
+  overflow: hidden;
+  border-radius: var(--hg-radius-persona);
+  background: var(--hg-bg);
+  transition: width var(--hg-persona-ms) var(--hg-ease-out);
+}
+
+.card[data-state="open"] .photo {
+  width: var(--hg-persona-portrait);
+}
+
+.card[data-state="strip"] .photo {
+  width: var(--hg-persona-strip);
+}
+
+.img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Glass profile summary: white 83%, 0.92 edge, r17.48, glass blur 9.2,
+   12 padding, 7.4 gap. Fixed at the resting width so its text never
+   reflows while the card resizes. */
+.summary {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--hg-persona-summary-gap);
+  width: calc(var(--rest) - 2 * var(--hg-persona-card-pad));
+  padding: var(--hg-persona-pad);
+  border: var(--hg-hairline) solid var(--hg-persona-glass-edge);
+  border-radius: var(--hg-radius-persona-glass);
+  background: var(--hg-persona-glass);
+  -webkit-backdrop-filter: blur(var(--hg-persona-blur));
+  backdrop-filter: blur(var(--hg-persona-blur));
+  transition:
+    opacity var(--hg-persona-fade-ms) ease,
+    background-color var(--hg-persona-fade-ms) ease,
+    border-color var(--hg-persona-fade-ms) ease,
+    visibility 0s;
+}
+
+.who {
+  flex: 1;
+  min-width: 0;
+  transition: opacity var(--hg-persona-fade-ms) ease;
+}
+
+/* Bricolage Medium 24/26, -2% */
+.name {
+  margin: 0;
+  color: var(--hg-text-dark);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-persona-name);
+  font-weight: 500;
+  line-height: var(--hg-lh-persona-name);
+  letter-spacing: var(--hg-ls-persona-name);
+}
+
+/* Onest Regular 13/18 */
+.cardContext {
+  margin: var(--hg-space-2xs) 0 0;
+  color: var(--hg-muted-2);
+  font-size: var(--hg-fs-small);
+  line-height: var(--hg-lh-small);
+}
+
+/* The "+": a 61px #25232b disc (Onest Thin "+" in Figma, drawn as a thin
+   SVG cross here). The <button> is the disc on a card and the whole strip
+   when the card is a strip. */
+.plus {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--hg-persona-plus);
+  height: var(--hg-persona-plus);
+  padding: 0;
+  border: 0;
+  border-radius: var(--hg-radius-pill);
+  background: transparent;
+  color: var(--hg-persona-btn-ink);
+  cursor: pointer;
+}
+
+.plusDisc {
+  display: grid;
+  place-items: center;
+  width: var(--hg-persona-plus);
+  height: var(--hg-persona-plus);
+  border-radius: var(--hg-radius-pill);
+  background: var(--hg-persona-btn);
+  transition:
+    transform var(--hg-persona-fade-ms) var(--hg-ease-out),
+    opacity var(--hg-persona-fade-ms) ease;
+}
+
+.plusDisc svg {
+  transition: transform var(--hg-persona-ms) var(--hg-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .plus:hover .plusDisc {
+    transform: scale(1.06);
+  }
+}
+
+.plus:focus-visible {
+  outline: 2px solid var(--hg-accent);
+  outline-offset: 3px;
+}
+
+/* Strip name: vertical, reads bottom to top */
+.stripName {
+  position: absolute;
+  bottom: var(--hg-space-l);
+  left: 50%;
+  padding: var(--hg-space-sm) var(--hg-space-s);
+  border-radius: var(--hg-radius-pill);
+  background: var(--hg-persona-glass);
+  color: var(--hg-text-dark);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-small);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  opacity: 0;
+  transform: translateX(-50%) rotate(180deg);
+  pointer-events: none;
+  transition: opacity var(--hg-persona-fade-ms) ease;
+}
+
+/* ---- strip state ---- */
+.card[data-state="strip"] {
+  cursor: pointer;
+}
+
+.card[data-state="strip"] .summary {
+  border-color: transparent;
+  background-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.card[data-state="strip"] .who,
+.card[data-state="strip"] .plusDisc {
+  opacity: 0;
+}
+
+/* The summary is not positioned, so the button covers the whole card. */
+.card[data-state="strip"] .plus {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+}
+
+.card[data-state="strip"] .plus:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--hg-radius-persona);
+}
+
+.card[data-state="strip"] .stripName {
+  opacity: 1;
+  transition-delay: calc(var(--hg-persona-ms) * 0.4);
+}
+
+/* ---- open state ---- */
+.card[data-state="open"] .summary {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--hg-persona-fade-ms) ease,
+    visibility 0s var(--hg-persona-fade-ms);
+}
+
+/* Details: white panel beside the portrait (286 + 20 gap in Figma), laid
+   out at its final width and faded in once the card has mostly grown. */
+.details {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--hg-persona-portrait) + var(--hg-persona-inner-gap));
+  width: calc(var(--open) - var(--hg-persona-portrait) - var(--hg-persona-inner-gap));
+  visibility: hidden;
+  overflow: hidden auto;
+  border-radius: var(--hg-radius-persona-details);
+  background: var(--hg-persona-details);
+  opacity: 0;
+  transform: translateX(var(--hg-space-l));
+  transition:
+    opacity var(--hg-persona-fade-ms) ease,
+    transform var(--hg-persona-fade-ms) ease,
+    visibility 0s var(--hg-persona-fade-ms);
+}
+
+.card[data-state="open"] .details {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity calc(var(--hg-persona-ms) * 0.6) ease calc(var(--hg-persona-ms) * 0.18),
+    transform var(--hg-persona-ms) var(--hg-ease-out) calc(var(--hg-persona-ms) * 0.12),
+    visibility 0s;
+}
+
+.detailsBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hg-space-s);
+  padding: var(--hg-persona-details-pad);
+}
+
+.identity {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--hg-space-s);
+}
+
+.identity p {
+  margin: 0;
+}
+
+/* Bricolage Medium 36/40 */
+.bigName {
+  color: var(--hg-text-dark);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-persona-name-lg);
+  font-weight: 500;
+  line-height: var(--hg-lh-persona-name-lg);
+  letter-spacing: var(--hg-ls-persona-name);
+}
+
+/* Onest Regular 16/22 */
+.context {
+  margin-top: var(--hg-space-3xs) !important;
+  color: var(--hg-muted-2);
+  font-size: var(--hg-fs-body);
+  line-height: var(--hg-lh-persona-context);
+}
+
+/* "All personas −": #25232b pill, Onest Medium 14/19 (38 tall in Figma,
+   44 here for the tap target) */
+.closePill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--hg-space-s);
+  min-height: 44px;
+  padding: 0 var(--hg-space-ml);
+  border: 0;
+  border-radius: var(--hg-radius-pill);
+  background: var(--hg-persona-btn);
+  color: var(--hg-persona-btn-ink);
+  font: inherit;
+  font-size: var(--hg-fs-pill-sm);
+  font-weight: 500;
+  line-height: var(--hg-lh-pill-sm);
+  cursor: pointer;
+}
+
+.closePill:focus-visible {
+  outline: 2px solid var(--hg-accent);
+  outline-offset: 2px;
+}
+
+/* Situation / do / want / frustrates: 2 columns, 22 apart */
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: minmax(var(--hg-persona-fact-h), auto);
+  gap: var(--hg-space-s) var(--hg-persona-col-gap);
+  margin: 0;
+}
+
+.facts div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hg-space-2xs);
+}
+
+/* Onest Medium 15/20 purple */
+.facts dt {
+  color: var(--hg-heading-purple);
+  font-size: var(--hg-fs-persona-label);
+  font-weight: 500;
+  line-height: var(--hg-lh-persona-label);
+}
+
+/* Onest Regular 15/19 */
+.facts dd {
+  margin: 0;
+  color: var(--hg-text-dark);
+  font-size: var(--hg-fs-persona-label);
+  line-height: var(--hg-lh-persona-value);
+}
+
+.evidence p {
+  margin: 0;
+}
+
+/* Onest Medium 13/17 */
+.evidenceLabel {
+  color: var(--hg-muted-2);
+  font-size: var(--hg-fs-small);
+  font-weight: 500;
+  line-height: var(--hg-lh-small-2);
+}
+
+.signals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--hg-persona-signal-gap);
+  margin: var(--hg-space-3xs) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.signals li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hg-space-3xs);
+}
+
+/* Bricolage Medium 28/30 purple */
+.pct {
+  color: var(--hg-heading-purple);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-persona-pct);
+  font-weight: 500;
+  line-height: var(--hg-lh-persona-pct);
+}
+
+/* Onest Regular 13/18 */
+.sigLabel {
+  color: var(--hg-muted-2);
+  font-size: var(--hg-fs-small);
+  line-height: var(--hg-lh-small);
+}
+
+/* "What Hungrish should offer": #f5f2fa, r12, 9/12 padding */
+.need {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hg-space-3xs);
+  padding: var(--hg-persona-need-pad);
+  border-radius: var(--hg-radius-persona-need);
+  background: var(--hg-persona-need);
+}
+
+.need p {
+  margin: 0;
+}
+
+.needLabel {
+  color: var(--hg-heading-purple);
+  font-size: var(--hg-fs-small);
+  font-weight: 500;
+  line-height: var(--hg-lh-small-2);
+}
+
+.needText {
+  color: var(--hg-text-dark);
+  font-size: var(--hg-fs-persona-label);
+  line-height: var(--hg-lh-persona-value);
+}
+
+.excerpt {
+  margin: 0;
+  color: var(--hg-muted-2);
+  font-size: var(--hg-fs-small);
+  line-height: var(--hg-lh-small);
+}
+
+/* Qualification under the panel (from the persona frames): Onest 13/19 */
+.note {
+  margin: var(--hg-space-sm) 0 0;
+  color: var(--hg-muted-2);
+  font-size: var(--hg-fs-small);
+  line-height: var(--hg-lh-small-2);
+  text-wrap: pretty;
+}
+
+/* ---- below 960: stacked cards, details open below the photo ---- */
+@media (max-width: 959.98px) {
+  .panel {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card,
+  .card[data-state="open"],
+  .card[data-state="strip"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, var(--hg-persona-w-sm));
+    height: auto;
+    padding: 0;
+    border-radius: var(--hg-radius-persona);
+    cursor: auto;
+    transition: none;
+  }
+
+  .photo,
+  .card[data-state="open"] .photo,
+  .card[data-state="strip"] .photo {
+    position: relative;
+    grid-area: 1 / 1;
+    width: 100%;
+    aspect-ratio: var(--hg-persona-ratio-sm);
+    transition: none;
+  }
+
+  .summary,
+  .card[data-state="strip"] .summary,
+  .card[data-state="open"] .summary {
+    grid-area: 1 / 1;
+    align-self: end;
+    width: auto;
+    margin: 0 var(--hg-space-sm) var(--hg-space-m);
+    visibility: visible;
+    border-color: var(--hg-persona-glass-edge);
+    background-color: var(--hg-persona-glass);
+    -webkit-backdrop-filter: blur(var(--hg-persona-blur));
+    backdrop-filter: blur(var(--hg-persona-blur));
+    opacity: 1;
+  }
+
+  .card[data-state="strip"] .who,
+  .card[data-state="strip"] .plusDisc {
+    opacity: 1;
+  }
+
+  .plus,
+  .card[data-state="strip"] .plus {
+    position: static;
+    width: var(--hg-persona-plus-sm);
+    height: var(--hg-persona-plus-sm);
+    border-radius: var(--hg-radius-pill);
+  }
+
+  .plusDisc {
+    width: var(--hg-persona-plus-sm);
+    height: var(--hg-persona-plus-sm);
+  }
+
+  .card[data-state="open"] .plusDisc svg {
+    transform: rotate(45deg);
+  }
+
+  .stripName {
+    display: none;
+  }
+
+  /* The glass summary above already names the persona. */
+  .identity {
+    display: none;
+  }
+
+  /* Accordion: grid rows 0fr -> 1fr */
+  .details,
+  .card[data-state="open"] .details {
+    position: static;
+    display: grid;
+    grid-template-rows: 0fr;
+    width: auto;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+    transform: none;
+  }
+
+  .details {
+    transition:
+      grid-template-rows var(--hg-persona-ms) var(--hg-ease-out),
+      opacity var(--hg-persona-fade-ms) ease,
+      visibility 0s var(--hg-persona-ms);
+  }
+
+  .card[data-state="open"] .details {
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows var(--hg-persona-ms) var(--hg-ease-out),
+      opacity var(--hg-persona-ms) ease,
+      visibility 0s;
+  }
+
+  .detailsInner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .detailsBody {
+    margin-top: var(--hg-persona-gap);
+    border-radius: var(--hg-radius-persona-details);
+    background: var(--hg-persona-details);
+  }
+}
+
+@media (max-width: 559.98px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+
+  .signals {
+    gap: var(--hg-space-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .photo,
+  .summary,
+  .who,
+  .plusDisc,
+  .plusDisc svg,
+  .stripName,
+  .details,
+  .card[data-state="open"] .details,
+  .card[data-state="open"] .summary,
+  .card[data-state="strip"] .stripName {
+    transition: none;
+  }
+}

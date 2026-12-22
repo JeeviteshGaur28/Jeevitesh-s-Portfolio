@@ -246,6 +246,59 @@
   --hg-shadow-neu: 10px 10px 20px rgba(24, 25, 27, 0.18), -10px -10px 20px rgba(255, 255, 255, 0.95);
   --hg-shadow-quote: 0 7px 33px rgba(102, 86, 138, 0.12);
 
+  /* personas (Figma 3121:7473 cards; 2994:244 / 292 / 340 expanded) */
+  --hg-persona-panel: #ececec;
+  --hg-persona-glass: rgba(255, 255, 255, 0.83);
+  --hg-persona-glass-edge: #ececec;
+  --hg-persona-btn: #25232b;
+  --hg-persona-btn-ink: #ffffff;
+  --hg-persona-details: #ffffff;
+  --hg-persona-need: #f5f2fa;
+  --hg-persona-h: 468px;
+  --hg-persona-ratio-sm: 4 / 5;
+  --hg-persona-fact-h: 81px; /* Figma rows are 81 tall (room for 3 lines) */
+  --hg-persona-w-sm: 480px;
+  --hg-persona-pad: 12px;
+  --hg-persona-gap: 8px;
+  --hg-persona-strip: 64px;
+  --hg-persona-portrait: clamp(210px, 26cqw, 286px);
+  --hg-persona-inner-gap: 20px;
+  --hg-persona-card-pad: 16.6px;
+  --hg-persona-card-pad-b: 21.2px;
+  --hg-persona-summary-gap: 7.4px;
+  --hg-persona-plus: 61px;
+  --hg-persona-plus-sm: 48px;
+  --hg-persona-col-gap: 22px;
+  --hg-persona-signal-gap: 15px;
+  --hg-persona-details-pad: 12px 12px 10px;
+  --hg-persona-need-pad: 9px 12px;
+  --hg-persona-blur: 9px;
+  --hg-persona-ms: 520ms;
+  --hg-persona-fade-ms: 180ms;
+  --hg-ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* lib/motion.ts EASE */
+  --hg-fs-persona-name: 24px;
+  --hg-lh-persona-name: 26px;
+  --hg-fs-persona-name-lg: clamp(28px, 1.2rem + 1.2vw, 36px);
+  --hg-lh-persona-name-lg: 1.11;
+  --hg-fs-persona-pct: 28px;
+  --hg-lh-persona-pct: 30px;
+  --hg-fs-persona-label: 15px;
+  --hg-lh-persona-label: 20px;
+  --hg-lh-persona-value: 19px;
+  --hg-lh-persona-context: 22px;
+  --hg-fs-small: 13px;
+  --hg-lh-small: 18px;
+  --hg-lh-small-2: 17px;
+  --hg-fs-pill-sm: 14px;
+  --hg-lh-pill-sm: 19px;
+  --hg-ls-persona-name: -0.02em;
+  --hg-ls-h2-personas: -0.03em;
+  --hg-radius-persona: 29.44px;
+  --hg-radius-persona-glass: 17.48px;
+  --hg-radius-persona-details: 18px;
+  --hg-radius-persona-need: 12px;
+  --hg-gap-personas-head: 35px;
+
   min-height: 100vh;
   background: var(--hg-bg);
   color: var(--hg-ink);
