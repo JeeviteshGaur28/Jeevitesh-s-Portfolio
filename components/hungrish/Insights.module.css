@@ -1,0 +1,148 @@
+/* Insights (Figma 3048:388) */
+
+/* Subtitle Onest 18/26 #53515a, 9 under the heading */
+.head {
+  gap: var(--hg-insight-sub-gap);
+}
+
+.head p {
+  color: var(--hg-insight-sub);
+  line-height: var(--hg-lh-insight-sub);
+}
+
+.pattern {
+  position: relative;
+  margin-top: var(--hg-insight-pattern-gap);
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, var(--hg-insight-card-w)));
+  grid-template-rows: repeat(3, auto);
+  justify-content: center;
+  gap: var(--hg-insight-row-gap) var(--hg-insight-col-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Card: lavender gradient, 0.92 edge, r22.08; content centred vertically */
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--hg-insight-gap);
+  min-height: var(--hg-insight-card-h);
+  padding: var(--hg-insight-pad);
+  border: var(--hg-hairline) solid var(--hg-insight-edge);
+  border-radius: var(--hg-radius-insight);
+  background: var(--hg-insight-card);
+}
+
+.top {
+  grid-area: 1 / 2;
+}
+
+.left {
+  grid-area: 2 / 1;
+}
+
+.right {
+  grid-area: 2 / 3;
+}
+
+.bottom {
+  grid-area: 3 / 2;
+}
+
+/* Bricolage Medium 24/27 */
+.title {
+  margin: 0;
+  color: var(--hg-insight-title);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-insight);
+  font-weight: 500;
+  line-height: var(--hg-lh-insight);
+}
+
+/* Onest Regular 16/21 */
+.body {
+  margin: 0;
+  color: var(--hg-insight-body);
+  font-size: var(--hg-fs-body);
+  line-height: var(--hg-lh-insight-body);
+}
+
+/* ---- decoration: rings + thread, sized to the 3 card columns ---- */
+.decor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(100%, calc(3 * var(--hg-insight-card-w) + 2 * var(--hg-insight-col-gap)));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* 1px thread from ~19px above the first card to the bottom card */
+.thread {
+  position: absolute;
+  top: calc(-1 * var(--hg-space-ml));
+  bottom: 0;
+  left: 50%;
+  width: var(--hg-hairline);
+  background: var(--hg-insight-thread);
+}
+
+/* Rings: 397/964 of the columns wide, centres at 20.9% / 50% / 79.1%,
+   8px above the middle row's centre (Figma 3048:393-395). */
+.ring {
+  position: absolute;
+  top: calc(50% - var(--hg-space-s));
+  width: 41.2%;
+  aspect-ratio: 1;
+  border: var(--hg-insight-ring-w) solid var(--hg-insight-ring);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ring1 {
+  left: 20.9%;
+}
+
+.ring2 {
+  left: 50%;
+}
+
+.ring3 {
+  left: 79.1%;
+}
+
+/* ---- below 960: one column on the thread ---- */
+@media (max-width: 959.98px) {
+  .grid {
+    grid-template-columns: minmax(0, var(--hg-insight-stack-w));
+    grid-template-rows: none;
+    gap: var(--hg-space-m);
+  }
+
+  .top,
+  .left,
+  .right,
+  .bottom {
+    grid-area: auto;
+  }
+
+  .card {
+    min-height: 0;
+  }
+
+  .ring {
+    display: none;
+  }
+
+  .thread {
+    top: calc(-1 * var(--hg-space-ml));
+  }
+}

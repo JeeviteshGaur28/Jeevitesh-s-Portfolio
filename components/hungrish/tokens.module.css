@@ -299,6 +299,48 @@
   --hg-radius-persona-need: 12px;
   --hg-gap-personas-head: 35px;
 
+  /* insights (Figma 3048:388) */
+  --hg-insight-sub: #53515a;
+  --hg-insight-card: linear-gradient(100deg, #f5f1fd 0%, #ede7fa 100%);
+  --hg-insight-edge: #e7dff7;
+  --hg-insight-title: #272238;
+  --hg-insight-body: #4b4458;
+  --hg-insight-ring: rgba(221, 212, 244, 0.74);
+  --hg-insight-thread: rgba(223, 215, 243, 0.78);
+  --hg-insight-card-w: 320px;
+  --hg-insight-card-h: 180px;
+  --hg-insight-col-gap: 2px;
+  --hg-insight-row-gap: 23.5px;
+  --hg-insight-pad: 19.3px 22.1px;
+  --hg-insight-gap: 9.2px;
+  --hg-insight-ring-w: 1.38px;
+  --hg-insight-sub-gap: 9px;
+  --hg-insight-pattern-gap: 39px; /* subtitle to the first card */
+  --hg-insight-stack-w: 480px;
+  --hg-fs-insight: 24px;
+  --hg-lh-insight: 27px;
+  --hg-lh-insight-body: 21px;
+  --hg-lh-insight-sub: 26px;
+  --hg-radius-insight: 22.08px;
+
+  /* supporting work (Figma 3019:260) */
+  --hg-support-pad: 18.4px 15.6px;
+  --hg-support-gap: 7.4px;
+  --hg-support-head-gap: 24px;
+  --hg-support-h: 460px;
+
+  /* how might we (Figma 3022:298) */
+  --hg-hmw-lead: #8f8f8f; /* Figma #b9b9b9 is 1.96:1 on white; darkened to pass 3:1 for large text */
+  --hg-fs-display: clamp(36px, 1.2rem + 4.2vw, 72px);
+  --hg-lh-display: 1.028; /* 74 / 72 */
+  --hg-ls-display: -0.053em; /* -3.8px at 72 */
+  --hg-hmw-w: 1058px;
+  --hg-hmw-pad: 29px;
+  --hg-hmw-caret-w: 0.06em;
+  --hg-hmw-char-ms: 34ms;
+  --hg-gap-hmw-top: clamp(120px, 24.2vw, 349px); /* supporting work to the statement */
+  --hg-gap-hmw-bottom: clamp(0px, 9.5vw, 137px); /* + the usual 170 = 307 to the next section */
+
   min-height: 100vh;
   background: var(--hg-bg);
   color: var(--hg-ink);

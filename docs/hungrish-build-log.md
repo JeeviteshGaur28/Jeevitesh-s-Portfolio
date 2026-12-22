@@ -23,6 +23,9 @@ Branch: `hungrish-case-study` (never pushed or merged).
 | 5 | Survey | built | 2 | location gap and chart width fixed |
 | 6 | Quotes | built | 1 | |
 | 7 | User personas | built, animation B | 3 | Cards from 3121:7473, expanded content verbatim from 2994:244/292/340. Hover intent 120 ms, click pins, Esc and "All personas −" close, focus moves to the close pill and back to the "+". Strips = 64 px; widths use container-query units so the details panel never reflows mid-motion. Accordion below 960. Fixes: focus return after close (needed a frame), duplicate name on mobile hidden, details fade starts earlier. Test-script bug (element screenshots scrolled the page) fixed in the script, not the page |
+| 8 | Insights | built, normal Reveal | 2 | Cross of four cards on a 3x3 grid (320 columns) reproduces the Figma positions; rings and thread decorative, rings dropped below 960. Removed balanced wrapping so titles break as in Figma |
+| 9 | Supporting work | built, card only | 2 | No animation and no click target yet (designer will do both); the "+" is drawn, not a button, so there is no dead control. Fix: the glass caption grows (in Figma the fixed 85 px box lets two-line titles push the detail line out) |
+| 10 | How might we | built, animation C | 2 | Types once on entry (34 ms/char, short beat before the purple half), caret blinks ~2.4 s then goes. Full sentence always in the DOM as visually hidden text; the typed layer is aria-hidden; untyped characters are transparent so nothing shifts. Server HTML, no-JS and reduced motion show the full sentence. Fixes: centred on the column (Figma box sits 25 px right of centre); grey lead #b9b9b9 (1.96:1) darkened to #8f8f8f (3.2:1, AA for large text) |
 
 ## Placeholders and open items
 

@@ -1,0 +1,98 @@
+/* How might we (Figma 3022:298): Bricolage Medium 72/74, -3.8px tracking,
+   centred, 1058 wide; grey lead, purple answer. */
+
+.section {
+  margin: var(--hg-gap-hmw-top) 0 var(--hg-gap-hmw-bottom);
+  padding: 0 var(--hg-gutter);
+  scroll-margin-top: var(--hg-space-l);
+}
+
+.statement {
+  width: min(var(--hg-hmw-w), 100%);
+  margin: 0 auto;
+  color: var(--hg-heading);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-display);
+  font-weight: 500;
+  line-height: var(--hg-lh-display);
+  letter-spacing: var(--hg-ls-display);
+  text-align: center;
+}
+
+.lead {
+  color: var(--hg-hmw-lead);
+}
+
+.ink {
+  color: var(--hg-heading);
+}
+
+.accent {
+  color: var(--hg-heading-purple);
+}
+
+.ch {
+  position: relative;
+}
+
+.pending {
+  color: transparent;
+}
+
+/* Caret: a thin purple bar right after the last typed character (or before
+   the first one while nothing is typed yet). Absolutely placed, so it
+   never moves the text. */
+.caret::after,
+.caretBefore::before {
+  content: "";
+  position: absolute;
+  top: 0.12em;
+  bottom: 0.06em;
+  width: var(--hg-hmw-caret-w);
+  border-radius: var(--hg-radius-pill);
+  background: var(--hg-heading-purple);
+  animation: hg-caret 1s steps(1, end) infinite;
+}
+
+.caret::after {
+  left: calc(100% + 0.04em);
+}
+
+.caretBefore::before {
+  right: calc(100% + 0.04em);
+}
+
+/* While typing the caret stays solid; it blinks once the sentence is done. */
+.statement[data-typing] .caret::after,
+.statement[data-typing] .caretBefore::before {
+  animation: none;
+}
+
+@keyframes hg-caret {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret::after,
+  .caretBefore::before {
+    animation: none;
+  }
+}

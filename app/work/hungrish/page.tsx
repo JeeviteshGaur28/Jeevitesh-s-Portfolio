@@ -7,6 +7,9 @@ import { ResearchApproach } from "@/components/hungrish/ResearchApproach";
 import { Survey } from "@/components/hungrish/Survey";
 import { Quotes } from "@/components/hungrish/Quotes";
 import { Personas } from "@/components/hungrish/Personas";
+import { Insights } from "@/components/hungrish/Insights";
+import { SupportingWork } from "@/components/hungrish/SupportingWork";
+import { HowMightWe } from "@/components/hungrish/HowMightWe";
 import { bricolageExtraBold, onest } from "@/components/hungrish/fonts";
 import tokens from "@/components/hungrish/tokens.module.css";
 
@@ -44,6 +47,9 @@ export default function HungrishCaseStudy() {
         <Survey />
         <Quotes />
         <Personas />
+        <Insights />
+        <SupportingWork />
+        <HowMightWe />
       </main>
     </div>
   );

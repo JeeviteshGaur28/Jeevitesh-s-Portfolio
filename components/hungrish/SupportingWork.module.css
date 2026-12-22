@@ -1,0 +1,108 @@
+/* Explore the supporting work (Figma 3019:260). The cards share the
+   persona card styling (glass caption, dark "+"), so they reuse its tokens. */
+
+.heading {
+  margin-bottom: var(--hg-support-head-gap);
+  text-align: center;
+}
+
+/* Grey panel: r29.44, 18.4/15.6 inset, 7.4 between cards */
+.panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--hg-support-gap);
+  margin: 0;
+  padding: var(--hg-support-pad);
+  border-radius: var(--hg-radius-persona);
+  background: var(--hg-persona-panel);
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: var(--hg-support-h);
+  padding: 0 var(--hg-persona-card-pad) var(--hg-persona-card-pad-b);
+  overflow: hidden;
+  border-radius: var(--hg-radius-persona);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Frosted caption: white 83%, 0.92 edge, r17.48, blur 9.2, 12 padding */
+.caption {
+  display: flex;
+  align-items: center;
+  gap: var(--hg-persona-summary-gap);
+  padding: var(--hg-persona-pad);
+  border: var(--hg-hairline) solid var(--hg-persona-glass-edge);
+  border-radius: var(--hg-radius-persona-glass);
+  background: var(--hg-persona-glass);
+  -webkit-backdrop-filter: blur(var(--hg-persona-blur));
+  backdrop-filter: blur(var(--hg-persona-blur));
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Bricolage Medium 24/26, -2% */
+.name {
+  margin: 0;
+  color: var(--hg-text-dark);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-persona-name);
+  font-weight: 500;
+  line-height: var(--hg-lh-persona-name);
+  letter-spacing: var(--hg-ls-persona-name);
+}
+
+/* Onest Regular 13/18 */
+.detail {
+  margin: var(--hg-space-2xs) 0 0;
+  color: var(--hg-muted-2);
+  font-size: var(--hg-fs-small);
+  line-height: var(--hg-lh-small);
+}
+
+.plus {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--hg-persona-plus);
+  height: var(--hg-persona-plus);
+  border-radius: var(--hg-radius-pill);
+  background: var(--hg-persona-btn);
+  color: var(--hg-persona-btn-ink);
+}
+
+@media (max-width: 959.98px) {
+  .panel {
+    grid-template-columns: minmax(0, var(--hg-persona-w-sm));
+    justify-content: center;
+  }
+
+  .card {
+    height: auto;
+    aspect-ratio: var(--hg-persona-ratio-sm);
+    padding: 0 var(--hg-space-sm) var(--hg-space-m);
+  }
+
+  .plus {
+    width: var(--hg-persona-plus-sm);
+    height: var(--hg-persona-plus-sm);
+  }
+}
