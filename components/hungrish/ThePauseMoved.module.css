@@ -1,0 +1,174 @@
+/* The pause moved (Figma 3121:7474) */
+
+/* Onest 18/27 #625d6b, 509 wide, justified as in Figma, 16 under the title */
+.lead {
+  max-width: var(--hg-pause-body-w);
+  margin: var(--hg-pause-body-gap) 0 0;
+  color: var(--hg-pause-body);
+  font-size: var(--hg-fs-lead);
+  line-height: var(--hg-lh-pause-body);
+  text-align: justify;
+  text-align-last: center;
+}
+
+/* Lavender panel, r29.44. Columns 383 | 73 | 274 | 348 at 1440 (as fr). */
+.panel {
+  display: grid;
+  grid-template-columns: 383fr 73fr 274fr 348fr;
+  align-items: start;
+  margin-top: var(--hg-pause-panel-gap);
+  padding: var(--hg-pause-panel-pad);
+  border-radius: var(--hg-radius-persona);
+  background: var(--hg-pause-panel);
+}
+
+.before,
+.after {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--hg-radius-pause-card);
+  background: var(--hg-pause-card);
+}
+
+/* 383x466 */
+.before {
+  min-height: var(--hg-pause-before-h);
+  padding: var(--hg-pause-before-pad);
+}
+
+/* 274x352 */
+.after {
+  min-height: var(--hg-pause-after-h);
+  padding: var(--hg-pause-after-pad);
+}
+
+.before p,
+.after p,
+.headline {
+  margin: 0;
+}
+
+/* Onest Medium 16/22 */
+.label {
+  color: var(--hg-pause-body);
+  font-size: var(--hg-fs-body);
+  font-weight: 500;
+  line-height: var(--hg-lh-persona-context);
+}
+
+/* Bricolage Medium 44/50 */
+.headline {
+  margin-top: var(--hg-pause-label-gap) !important;
+  color: var(--hg-pause-ink);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-pause-head);
+  font-weight: 500;
+  line-height: var(--hg-lh-pause-head);
+}
+
+.after .headline {
+  margin-top: var(--hg-pause-after-label-gap) !important;
+}
+
+.headlineTight {
+  line-height: var(--hg-lh-pause-head-tight);
+}
+
+/* Onest 18/27 */
+.body {
+  margin-top: var(--hg-pause-before-body-gap) !important;
+  color: var(--hg-pause-body);
+  font-size: var(--hg-fs-lead);
+  line-height: var(--hg-lh-pause-body);
+}
+
+/* Onest 16/22, 218 wide in Figma */
+.afterBody {
+  max-width: var(--hg-pause-after-body-w);
+  margin-top: var(--hg-pause-after-body-gap) !important;
+  color: var(--hg-pause-body);
+  font-size: var(--hg-fs-body);
+  line-height: var(--hg-lh-persona-context);
+}
+
+/* "Why would anyone…": #f6f5f3, r16.56, Onest SemiBold 18/26; it sits 8px
+   further left than the card's text (x 20 vs 28) */
+.ask {
+  margin: auto 0 0 calc(-1 * var(--hg-space-s)) !important;
+  padding: var(--hg-pause-ask-pad);
+  border-radius: var(--hg-radius-pause-ask);
+  background: var(--hg-pause-ask);
+  color: var(--hg-pause-ink);
+  font-size: var(--hg-fs-lead);
+  font-weight: 600;
+  line-height: var(--hg-lh-pause-ask);
+}
+
+/* Arrow #7564d8, centred on the gap (Figma y 391) */
+.arrow {
+  align-self: center;
+  justify-self: center;
+  margin-top: calc(-1 * var(--hg-space-l));
+  color: var(--hg-pause-arrow);
+}
+
+/* Phone: 57 above the panel and 52 below it, i.e. 92 above / 86 below the
+   panel's content box: -26.4% / -24.7% of its 348 width */
+.phone {
+  margin: -26.4% 0 -24.7%;
+}
+
+.phoneImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 959.98px) {
+  .lead {
+    text-align: left;
+    text-align-last: auto;
+  }
+
+  .panel {
+    grid-template-columns: minmax(0, var(--hg-persona-w-sm));
+    justify-content: center;
+    gap: var(--hg-space-m);
+    padding: var(--hg-space-m);
+  }
+
+  .before,
+  .after {
+    min-height: 0;
+  }
+
+  .before .ask {
+    margin-top: var(--hg-space-xl) !important;
+  }
+
+  .headline,
+  .after .headline {
+    margin-top: var(--hg-space-xl) !important;
+  }
+
+  .afterBody {
+    max-width: none;
+  }
+
+  .arrow {
+    margin: 0;
+    transform: rotate(90deg);
+  }
+
+  .phone {
+    justify-self: center;
+    width: min(100%, var(--hg-pause-phone-w-sm));
+    margin: 0;
+  }
+}
+
+@media (max-width: 699.98px) {
+  .lead {
+    line-height: var(--hg-lh-intro-tight);
+  }
+}

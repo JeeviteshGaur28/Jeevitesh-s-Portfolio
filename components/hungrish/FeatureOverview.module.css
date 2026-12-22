@@ -1,0 +1,163 @@
+/* Feature overview (Figma 3022:321) */
+
+/* 1128x840, r27.6, #d9d6ea under the photo */
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--hg-radius-feat);
+  background: var(--hg-feat-bg);
+}
+
+.meadow {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center;
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hg-feat-veil);
+}
+
+.content {
+  padding: var(--hg-feat-pad) var(--hg-feat-pad) var(--hg-feat-pad-b);
+}
+
+/* Bricolage Medium 44/52, -3.3px */
+.heading {
+  margin: 0;
+  color: var(--hg-heading);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-h2);
+  font-weight: 500;
+  line-height: var(--hg-lh-h2);
+  letter-spacing: var(--hg-ls-feat-head);
+}
+
+/* Onest 14/21 (the one 14px section intro in the frame) */
+.sub {
+  margin: var(--hg-feat-sub-gap) 0 0;
+  color: var(--hg-text-dark);
+  font-size: var(--hg-fs-feat-sub);
+  line-height: var(--hg-lh-feat-sub);
+}
+
+/* 339 | 20 | 291 | 26 | 326 | 6 = the 1008 content width at 1440 */
+.stage {
+  display: grid;
+  grid-template-columns: 339fr 20fr 291fr 26fr 326fr 6fr;
+  align-items: start;
+  margin-top: var(--hg-feat-stage-gap);
+}
+
+.col1,
+.col2,
+.col3 {
+  display: flex;
+  flex-direction: column;
+}
+
+/* cards start 84 below the stage top (of 339) */
+.col1 {
+  grid-column: 1;
+  gap: var(--hg-space-m);
+  margin-top: 24.8%;
+}
+
+.col2 {
+  grid-column: 3;
+}
+
+.col3 {
+  grid-column: 5;
+  margin-top: 13.2%; /* 43 of 326 */
+}
+
+/* Glass card: white 85%, 0.74 edge, r20.24, blur 25.8, soft shadow */
+.card {
+  margin: 0;
+  padding: var(--hg-feat-card-pad);
+  border: var(--hg-feat-edge-w) solid var(--hg-feat-glass-edge);
+  border-radius: var(--hg-radius-feat-card);
+  background: var(--hg-feat-glass);
+  box-shadow: var(--hg-feat-shadow);
+  -webkit-backdrop-filter: blur(var(--hg-feat-blur));
+  backdrop-filter: blur(var(--hg-feat-blur));
+}
+
+.cardLilac {
+  background: var(--hg-feat-glass-lilac);
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--hg-radius-feat-shot);
+}
+
+/* Onest 13/19 #403c49 */
+.caption {
+  padding: var(--hg-feat-caption-pad);
+  color: var(--hg-feat-caption);
+  font-size: var(--hg-fs-small);
+  line-height: var(--hg-lh-feat-caption);
+}
+
+/* Bowl: 184 wide, 145 in from the column, overlapping the card by 27
+   (all of the 291 column) */
+.bowl {
+  position: relative;
+  z-index: 1;
+  width: 63.2%;
+  height: auto;
+  margin: 0 0 -9.3% 49.8%;
+}
+
+.desk {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Hand: 156 wide, 197 in, 13 over the desk card (of 326) */
+.hand {
+  width: 47.9%;
+  height: auto;
+  margin: -4% 0 0 60.4%;
+}
+
+.note {
+  margin: var(--hg-space-sm) 0 0;
+  color: var(--hg-muted-2);
+  font-size: var(--hg-fs-small);
+  line-height: var(--hg-lh-small-2);
+}
+
+@media (max-width: 959.98px) {
+  .content {
+    padding: var(--hg-space-xl) var(--hg-space-m);
+  }
+
+  .stage {
+    grid-template-columns: minmax(0, var(--hg-feat-stack-w));
+    justify-content: center;
+    gap: var(--hg-space-m);
+    margin-top: var(--hg-space-xl);
+  }
+
+  .col1,
+  .col2,
+  .col3 {
+    grid-column: 1;
+    margin: 0;
+  }
+
+  .bowl,
+  .hand {
+    display: none;
+  }
+}

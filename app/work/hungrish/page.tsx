@@ -10,6 +10,8 @@ import { Personas } from "@/components/hungrish/Personas";
 import { Insights } from "@/components/hungrish/Insights";
 import { SupportingWork } from "@/components/hungrish/SupportingWork";
 import { HowMightWe } from "@/components/hungrish/HowMightWe";
+import { ThePauseMoved } from "@/components/hungrish/ThePauseMoved";
+import { FeatureOverview } from "@/components/hungrish/FeatureOverview";
 import { bricolageExtraBold, onest } from "@/components/hungrish/fonts";
 import tokens from "@/components/hungrish/tokens.module.css";
 
@@ -50,6 +52,8 @@ export default function HungrishCaseStudy() {
         <Insights />
         <SupportingWork />
         <HowMightWe />
+        <ThePauseMoved />
+        <FeatureOverview />
       </main>
     </div>
   );

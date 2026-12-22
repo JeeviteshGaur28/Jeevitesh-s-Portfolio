@@ -341,6 +341,62 @@
   --hg-gap-hmw-top: clamp(120px, 24.2vw, 349px); /* supporting work to the statement */
   --hg-gap-hmw-bottom: clamp(0px, 9.5vw, 137px); /* + the usual 170 = 307 to the next section */
 
+  /* the pause moved (Figma 3121:7474) */
+  --hg-pause-body: #625d6b;
+  --hg-pause-panel: #f7f5ff;
+  --hg-pause-card: #ffffff;
+  --hg-pause-ask: #f6f5f3;
+  --hg-pause-ink: #1f1b24;
+  --hg-pause-arrow: #7564d8;
+  --hg-pause-body-w: 509px;
+  --hg-pause-body-gap: 16px;
+  --hg-pause-panel-gap: 44px;
+  --hg-pause-panel-pad: 35px 26px 34px 24px;
+  --hg-pause-before-pad: 25px 24px 25px 28px;
+  --hg-pause-after-pad: 25.8px 22.1px;
+  --hg-pause-ask-pad: 19px 24px;
+  --hg-pause-label-gap: 65px;
+  --hg-pause-after-label-gap: 57px;
+  --hg-pause-after-body-gap: 23.9px;
+  --hg-pause-before-body-gap: 19px;
+  --hg-pause-phone-w-sm: 300px;
+  --hg-pause-before-h: 466px;
+  --hg-pause-after-h: 352px;
+  --hg-pause-after-body-w: 218px;
+  --hg-fs-pause-head: clamp(30px, 1rem + 2.2vw, 44px);
+  --hg-lh-pause-head: 1.136; /* 50 / 44 */
+  --hg-lh-pause-head-tight: 1; /* "Inside the delivery app." is 44/44 */
+  --hg-lh-pause-body: 27px;
+  --hg-lh-pause-ask: 26px;
+  --hg-fs-arrow-lg: 48px;
+  --hg-radius-pause-card: 23.92px;
+  --hg-radius-pause-ask: 16.56px;
+
+  /* feature overview (Figma 3022:321) */
+  --hg-feat-bg: #d9d6ea;
+  --hg-feat-veil: linear-gradient(180deg, rgba(245, 243, 249, 0.74) 0%, rgba(237, 233, 244, 0.23) 55%, rgba(160, 156, 167, 0.19) 77%, rgba(106, 103, 114, 0.17) 89%, rgba(37, 34, 46, 0.14) 100%);
+  --hg-feat-glass: rgba(255, 255, 255, 0.85);
+  --hg-feat-glass-lilac: rgba(213, 201, 232, 0.77);
+  --hg-feat-glass-edge: rgba(255, 255, 255, 0.73);
+  --hg-feat-caption: #403c49;
+  --hg-feat-shadow: 0 11px 32px rgba(40, 36, 60, 0.09);
+  --hg-feat-blur: 25.8px;
+  --hg-feat-pad: clamp(24px, 4.2vw, 60px);
+  --hg-feat-pad-b: clamp(32px, 7.4vw, 107px);
+  --hg-feat-card-pad: 14.7px;
+  --hg-feat-caption-pad: 11px 1.8px 1.8px;
+  --hg-feat-sub-gap: 10px;
+  --hg-feat-stage-gap: 27px; /* paragraph to the bowl, the stage's top item */
+  --hg-feat-stack-w: 420px;
+  --hg-ls-feat-head: -0.075em; /* -3.3px at 44 */
+  --hg-fs-feat-sub: 14px;
+  --hg-lh-feat-sub: 21px;
+  --hg-lh-feat-caption: 19px;
+  --hg-radius-feat: 27.6px;
+  --hg-radius-feat-card: 20.24px;
+  --hg-radius-feat-shot: 11.04px;
+  --hg-feat-edge-w: 0.74px;
+
   min-height: 100vh;
   background: var(--hg-bg);
   color: var(--hg-ink);
