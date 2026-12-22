@@ -13,6 +13,8 @@ import { HowMightWe } from "@/components/hungrish/HowMightWe";
 import { ThePauseMoved } from "@/components/hungrish/ThePauseMoved";
 import { FeatureOverview } from "@/components/hungrish/FeatureOverview";
 import { Decisions } from "@/components/hungrish/Decisions";
+import { Boundaries } from "@/components/hungrish/Boundaries";
+import { DesignSystem } from "@/components/hungrish/DesignSystem";
 import { bricolageExtraBold, onest } from "@/components/hungrish/fonts";
 import tokens from "@/components/hungrish/tokens.module.css";
 
@@ -56,6 +58,8 @@ export default function HungrishCaseStudy() {
         <ThePauseMoved />
         <FeatureOverview />
         <Decisions />
+        <Boundaries />
+        <DesignSystem />
       </main>
     </div>
   );

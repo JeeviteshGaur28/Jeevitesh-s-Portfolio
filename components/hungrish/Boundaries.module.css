@@ -1,0 +1,42 @@
+/* Where I drew the line (Figma 3022:474): centred 623px column. */
+
+.inner {
+  width: min(var(--hg-bound-w), 100%);
+  margin: 0 auto;
+}
+
+.title {
+  text-align: center;
+  letter-spacing: var(--hg-ls-bound-head);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each article carries a top rule only (Figma stroke on the top edge) */
+.item {
+  padding: var(--hg-bound-pad) 0;
+  border-top: var(--hg-hairline) solid var(--hg-article-rule);
+}
+
+/* Bricolage Medium 24/26, -1.4 tracking */
+.itemTitle {
+  margin: 0;
+  color: var(--hg-text-dark);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-card-title);
+  font-weight: 500;
+  line-height: var(--hg-lh-bound-title);
+  letter-spacing: var(--hg-ls-bound-title);
+}
+
+/* Onest Regular 16/23, #5b5863 */
+.body {
+  margin: var(--hg-bound-gap) 0 0;
+  color: var(--hg-muted-2);
+  font-size: var(--hg-fs-body);
+  line-height: var(--hg-lh-body-2);
+}

@@ -433,6 +433,95 @@
   --hg-lh-chip: 20px;
   --hg-radius-dec-link-disc: 13.8px;
 
+  /* Where I drew the line (Figma 3022:474) */
+  --hg-bound-w: 623px;
+  --hg-bound-pad: 20.2px;
+  --hg-bound-gap: 16.6px; /* card title -> its line */
+  --hg-ls-bound-head: -0.075em; /* -3.3px at 44 */
+  --hg-ls-bound-title: -0.058em; /* -1.4px at 24 */
+  --hg-lh-bound-title: 26px;
+
+  /* The design system (Figma 3121:7476): a bento board of tiles */
+  --hg-ds-board-gap: 102px; /* heading -> board */
+  --hg-ds-gap: 15px; /* between tiles */
+  --hg-ds-tile: #f7f5ff;
+  --hg-ds-tile-white: #ffffff;
+  --hg-ds-tile-edge: #e6e2ec;
+  --hg-ds-tile-edge-w: 0.9px;
+  --hg-ds-tile-shadow: 0 9.2px 27.6px rgba(117, 99, 217, 0.1);
+  --hg-ds-home-panel: #f6f4fe;
+  --hg-ds-label: #6e6878;
+  --hg-ds-sample: #000000;
+  --hg-ds-bar-1: #e8e2ff;
+  --hg-ds-bar-2: #d9d1ff;
+  --hg-ds-bar-3: #cbbffb;
+  --hg-ds-bar-4: #b7a9f5;
+  --hg-ds-bar-5: #a396ee;
+  --hg-ds-bar-6: #8e7eea;
+  --hg-ds-bar-7: #7f6ee0;
+  --hg-ds-bar-8: #7564d8;
+  --hg-ds-radius-edge: #b7a9f5;
+  --hg-ds-glow-from: #a596f2;
+  --hg-ds-glow-to: #8e7eea;
+  --hg-ds-glow-edge: rgba(200, 190, 255, 0.9);
+  --hg-ds-glow-shadow: 0 0 14.6px rgba(165, 150, 242, 0.75), inset 0 0.7px 2.6px rgba(255, 255, 255, 0.45);
+  --hg-ds-chip: #efebff;
+  --hg-ds-chip-on: #8e7eea;
+  --hg-ds-word-from: #9a8bf0;
+  --hg-ds-word-to: #5e49c5;
+  --hg-ds-word-shadow: 0 9.2px 30.6px rgba(117, 99, 217, 0.5);
+  --hg-ds-ink-tile: #1f1b24;
+  --hg-ds-pair-page: #f6f5f3;
+  --hg-ds-pair-action: #7564d8;
+  --hg-ds-tile-pad: 18.5px;
+  --hg-ds-type-pad: 22px;
+  --hg-ds-label-top: 19px;
+  --hg-ds-type-h: 410px;
+  --hg-ds-row-h: 294px;
+  --hg-ds-word-h: 116px;
+  --hg-ds-ink-h: 176px;
+  --hg-ds-pair-h: 271px;
+  --hg-ds-home-h: 462px;
+  --hg-ds-colour-h: 640px;
+  --hg-ds-buddy: 103px;
+  --hg-ds-buddy-top: 61px;
+  --hg-ds-buddy-gap: 18.4px;
+  --hg-ds-bar-w: 22px;
+  --hg-ds-bars-top: 44px;
+  --hg-ds-bars-h: 72px;
+  --hg-ds-radius-box-w: 45px;
+  --hg-ds-radius-box-h: 42px;
+  --hg-ds-radius-pill-w: 69px;
+  --hg-ds-btn-h: 49px;
+  --hg-ds-btn2-h: 45px;
+  --hg-ds-chip-pad: 5.1px 10.2px;
+  --hg-ds-ink-size: 78px;
+  --hg-ds-ink-radius: 18.61px;
+  --hg-ds-pair-w: 71px;
+  --hg-ds-pair-box-h: 50px;
+  --hg-ds-pair-radius: 13.24px;
+  --hg-ds-word-pad: 27px 21px 27px 27px;
+  --hg-ds-word-mascot: 61px;
+  --hg-ds-word-gap: 11.5px;
+  --hg-ds-swatch-pad: 17px;
+  --hg-ds-swatch-grow: 1.5; /* animation D: the active swatch takes ~1.5x a neighbour's height */
+  --hg-ds-swatch-ms: 420ms;
+  --hg-ds-label-ms: 320ms;
+  --hg-ds-label-shift: 14px;
+  --hg-fs-ds-type: 70px;
+  --hg-fs-ds-weight: 25px;
+  --hg-fs-ds-word: 32px;
+  --hg-fs-ds-word-sm: 26px;
+  --hg-ds-word-mascot-sm: 48px;
+  --hg-fs-ds-btn: 13.3px;
+  --hg-ls-ds-label: 0.08em;
+  --hg-ls-ds-type: -0.02em;
+  --hg-ls-ds-sample: 0.03em;
+  --hg-ls-ds-word: -0.04em; /* -1.3px at 32 */
+  --hg-lh-ds-label: 17px;
+  --hg-radius-ds-tile: 22.08px;
+  --hg-radius-ds-word: 21.43px;
+
   min-height: 100vh;
   background: var(--hg-bg);
   color: var(--hg-ink);

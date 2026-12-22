@@ -7,7 +7,7 @@ import { Bricolage_Grotesque, Onest } from "next/font/google";
 // and reused through --font-bricolage.
 export const onest = Onest({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"], // 300 for the design-system type tile
   variable: "--font-onest",
   display: "swap",
 });
