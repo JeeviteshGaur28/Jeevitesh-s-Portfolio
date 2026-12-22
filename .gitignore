@@ -30,3 +30,6 @@ tmp/
 /*.png
 /.dev-server.*.log
 /.section6-dev.*.log
+
+# Hungrish build QA screenshots (local only)
+/qa/

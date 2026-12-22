@@ -1,0 +1,48 @@
+import type { Metadata } from "next";
+import { HeroIntro } from "@/components/hungrish/HeroIntro";
+import { HeroCtas } from "@/components/hungrish/HeroCtas";
+import { Snapshot } from "@/components/hungrish/Snapshot";
+import { ProblemSolution } from "@/components/hungrish/ProblemSolution";
+import { ResearchApproach } from "@/components/hungrish/ResearchApproach";
+import { Survey } from "@/components/hungrish/Survey";
+import { Quotes } from "@/components/hungrish/Quotes";
+import { bricolageExtraBold, onest } from "@/components/hungrish/fonts";
+import tokens from "@/components/hungrish/tokens.module.css";
+
+const TITLE = "Hungrish — Case Study";
+const DESCRIPTION = "A card inside delivery apps, after 10 PM, that asks “Hungry, or something else?”";
+
+// TODO: add the 1200x630 og-image (public/images/hungrish/og-image.png) with
+// alt text as an explicit `images` entry, as ShipTurtle does.
+export const metadata: Metadata = {
+  metadataBase: new URL("https://jeevitesh-s-portfolio.vercel.app"),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/work/hungrish" },
+  openGraph: {
+    type: "article",
+    url: "/work/hungrish",
+    siteName: "Jeevitesh Gaur — Portfolio",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+};
+
+// Fluid like ShipTurtle (no ScaleStage). Sections follow the Figma frame
+// 2982:2760 top to bottom (see components/hungrish/CLAUDE.md).
+export default function HungrishCaseStudy() {
+  return (
+    <div className={`${onest.variable} ${bricolageExtraBold.variable} ${tokens.page}`}>
+      <HeroIntro />
+      <HeroCtas />
+      <main id="content">
+        <Snapshot />
+        <ProblemSolution />
+        <ResearchApproach />
+        <Survey />
+        <Quotes />
+      </main>
+    </div>
+  );
+}

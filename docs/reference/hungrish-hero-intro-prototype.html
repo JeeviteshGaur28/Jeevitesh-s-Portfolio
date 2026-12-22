@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hungrish · intro to hero morph (prototype)</title>
+<meta name="claude:search" content="Prototype of a case study page opening. On a white page a phone plays the Hungrish app intro: a purple dot falls and bounces, a circle opens to a light purple screen, a yellow character and the word hungrish appear. Then the phone fades into the large rounded hero panel of the page, which is the same purple screen; small labels and three wireframe phones dissolve in. Press R to replay, Esc to skip.">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/700.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/800.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/onest@5/500.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/onest@5/600.css" rel="stylesheet">
+<style>
+:root{--ink:#1f1b24;--muted:#6e6878;--violet:#7564d8;--s:1}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif}
+body.locked{overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
+/* phone (stage 1) */
+.pshadow{position:absolute;border-radius:calc(48px*var(--s));box-shadow:0 30px 80px -20px rgba(60,40,150,.35)}
+.phone{position:absolute;border-radius:calc(48px*var(--s));overflow:hidden;background:#f7f4ef;box-shadow:0 0 0 1px rgba(31,27,36,.06)}
+.fall{position:absolute;left:50%;top:46%;width:calc(28px*var(--s));height:calc(28px*var(--s));margin:calc(-14px*var(--s)) 0 0 calc(-14px*var(--s));border-radius:50%;background:#7865d8;opacity:0}
+.shadow{position:absolute;left:50%;top:46%;width:calc(30px*var(--s));height:7px;margin:calc(12px*var(--s)) 0 0 calc(-15px*var(--s));border-radius:50%;background:rgba(60,40,150,.16);filter:blur(3px);opacity:0}
+.status{position:absolute;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:calc(16px*var(--s));padding:0 calc(36px*var(--s));padding-top:calc(18px*var(--s))}
+.status.dark{color:var(--ink);z-index:3}.status.light{color:#fff}
+/* panel: full hero size, clipped to the phone, then grows to the hero card */
+.clipA{position:absolute;inset:0;z-index:4}
+.reveal{position:absolute;inset:0;visibility:hidden;background:linear-gradient(155deg,#d9d0ff 0%,#a896f2 50%,#7d6bdc 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:drift 12s ease-in-out infinite alternate}
+.b1{width:60%;height:45%;left:-10%;top:-10%;background:#f4f0ff}
+.b2{width:45%;height:40%;right:-8%;top:12%;background:#e1d9ff;opacity:.6;animation-duration:14s}
+.b3{width:55%;height:42%;left:5%;bottom:-12%;background:#d3c6ff;opacity:.55;animation-duration:16s}
+.b4{width:50%;height:40%;right:-10%;bottom:-14%;background:#8f7ee6;opacity:.6;animation-duration:13s}
+@keyframes drift{to{transform:translate(5%,4%) scale(1.08)}}
+.lockup{position:absolute;left:0;right:0;display:grid;justify-items:center;z-index:2;will-change:transform}
+.slot{position:relative;width:calc(402px*var(--s)*.38);aspect-ratio:1;margin-bottom:calc(402px*var(--s)*.025)}
+.glow{position:absolute;inset:-35%;border-radius:50%;background:radial-gradient(circle,rgba(255,214,102,.5),rgba(255,214,102,0) 62%);opacity:0}
+.char{position:absolute;inset:0;opacity:0;transform-origin:50% 55%}
+.char .c{position:absolute;inset:22%;border-radius:50%;background:#fdca49}
+.char svg{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.word{position:relative;font:700 calc(58px*var(--s))/1 "Bricolage Grotesque",Onest,sans-serif;letter-spacing:-.035em;color:#fff}
+.word span{display:inline-block;opacity:0}
+.word .base{display:inline-block;width:0;height:0;vertical-align:baseline}
+.idot{position:absolute;opacity:0;transform-origin:50% 100%}.idot svg{width:100%;height:100%;display:block}
+.tag{margin-top:calc(12px*var(--s));color:rgba(255,255,255,.9);font-size:calc(17px*var(--s));font-weight:500;letter-spacing:-.01em;opacity:0}
+.chips{position:absolute;left:0;right:0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;opacity:0;z-index:2;padding:0 24px;font-size:14px;font-weight:500;color:#fff}
+.chips b{background:rgba(255,255,255,.24);border-radius:999px;padding:7px 15px;font-weight:500}
+.phones{position:absolute;left:0;right:0;bottom:0;height:36%;display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2.2vw,28px);z-index:1}
+.mini{width:clamp(110px,15vw,210px);aspect-ratio:402/874;border-radius:clamp(18px,2.6vw,34px);background:#f7f4ef;box-shadow:0 30px 60px -20px rgba(60,40,150,.5);margin-bottom:-20%;opacity:0;position:relative;overflow:hidden}
+.mini i{position:absolute;left:12%;right:12%;height:7%;border-radius:999px;background:#e6e0fa}
+.mini i:nth-child(1){top:12%;height:3%;right:55%}.mini i:nth-child(2){top:20%;height:30%;border-radius:14px;background:#eee9ff}.mini i:nth-child(3){top:56%}.mini i:nth-child(4){top:66%;background:#8e7eea;height:8%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:16px;top:16px;z-index:60;font:600 14px Onest,sans-serif;color:#1f1b24;background:#fff;border:1.5px solid #d9d4e6;border-radius:999px;padding:10px 18px;cursor:pointer;opacity:0;pointer-events:none}
+.skip:focus-visible{opacity:1;pointer-events:auto;outline:2px solid #7564d8;outline-offset:3px}
+.after{height:60vh;display:grid;place-items:center;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body class="locked">
+<section class="hero" id="hero">
+ <h1 class="sr">Hungrish, kind of hungry?</h1>
+ <div class="pshadow" id="pshadow"></div>
+ <div class="phone" id="phone">
+  <div class="status dark" id="sdark"><span>9:41</span><span>●●●</span></div>
+  <div class="shadow" id="shadow"></div><div class="fall" id="fall"></div>
+ </div>
+ <div class="clipA" id="clipA">
+  <div class="reveal" id="reveal">
+   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+   <div class="status light" id="slight"><span>9:41</span><span>●●●</span></div>
+   <div class="lockup" id="lockup">
+    <div class="slot" id="slot"><div class="glow" id="glow"></div>
+     <div class="char" id="char" role="img" aria-label="Hungrish character"><div class="c"></div><svg viewBox="0 0 480 480"><use href="#hg"/></svg></div></div>
+    <div class="word" id="word" role="img" aria-label="hungrish"></div>
+    <div class="tag" id="tag">kind of hungry?</div>
+   </div>
+   <div class="chips" id="chips"><b>Mobile app</b><b>UI/UX</b><b>Interaction design</b><b>2026</b></div>
+   <div class="phones" id="phones"><div class="mini"><i></i><i></i><i></i><i></i></div><div class="mini"><i></i><i></i><i></i><i></i></div><div class="mini"><i></i><i></i><i></i><i></i></div></div>
+  </div>
+ </div>
+</section>
+<div class="after" aria-hidden="true"></div>
+<button class="skip" id="skip" type="button">Skip intro</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="hg">
+<path d="M239 78C280 78 316 85 346 103C332 111 326 129 333 143C341 160 362 166 378 155C393 182 401 217 401 252C401 345 342 403 241 403C140 403 79 348 79 255C79 155 139 78 239 78Z" fill="#FDCA49"/>
+<path d="M122 194C129 143 176 106 232 104C267 102 294 110 308 123C318 133 310 145 295 144C231 137 183 155 149 197C137 212 119 211 122 194Z" fill="#FEE094"/>
+<path d="M151 289C163.7 289 174 282.3 174 274C174 265.7 163.7 259 151 259C138.3 259 128 265.7 128 274C128 282.3 138.3 289 151 289Z" fill="#FBCABB"/>
+<path d="M329 289C341.7 289 352 282.3 352 274C352 265.7 341.7 259 329 259C316.3 259 306 265.7 306 274C306 282.3 316.3 289 329 289Z" fill="#FBCABB"/>
+<path d="M158 242C169 226 189 226 200 242C203 247 197 252 193 247C185 237 173 237 165 247C161 252 155 247 158 242Z" fill="#33241A"/>
+<path d="M280 242C291 226 311 226 322 242C325 247 319 252 315 247C307 237 295 237 287 247C283 252 277 247 280 242Z" fill="#33241A"/>
+<path d="M226 275C234 284 246 284 254 275C258 271 263 276 259 281C249 294 231 294 221 281C217 276 222 271 226 275Z" fill="#33241A"/>
+</g></defs></svg>
+<script>
+{
+ const $=id=>document.getElementById(id), sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const hero=$('hero'),phone=$('phone'),pshadow=$('pshadow'),clipA=$('clipA'),reveal=$('reveal'),fall=$('fall'),shadow=$('shadow'),
+  lockup=$('lockup'),slot=$('slot'),glow=$('glow'),char=$('char'),word=$('word'),tag=$('tag'),
+  chips=$('chips'),phones=$('phones'),sdark=$('sdark'),slight=$('slight');
+ const circ=char.querySelector('.c'),face=char.querySelector('svg');
+ word.innerHTML=['h','u','n','g','r','\u0131','s','h'].map(c=>`<span aria-hidden="true">${c}</span>`).join('')+'<i class="base"></i><i class="idot" aria-hidden="true"><svg viewBox="0 0 480 480"><use href="#hg"/></svg></i>';
+ const spans=[...word.querySelectorAll('span')],base=word.querySelector('.base'),idot=word.querySelector('.idot'),minis=[...phones.children];
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const soft='cubic-bezier(.22,1,.36,1)',calm='cubic-bezier(.65,0,.35,1)',morph='cubic-bezier(.76,0,.24,1)';
+ const go=(el,k,o)=>el.animate(k,{fill:'forwards',...o});
+ let run=0,skipped=false,G={};
+
+ // geometry: phone centred in the hero, scaled to fit. The same centre is used by the lockup.
+ function measure(){
+  const W=hero.clientWidth,H=hero.clientHeight;
+  const s=Math.min(1,(H-120)/874,(W*.84)/402);document.documentElement.style.setProperty('--s',s);
+  const pw=402*s,ph=874*s,left=(W-pw)/2,top=(H-ph)/2+24*0;
+  for(const el of [phone,pshadow])Object.assign(el.style,{left:left+'px',top:top+'px',width:pw+'px',height:ph+'px'});
+  Object.assign(sdark.style,{left:0,right:0,top:0});
+  Object.assign(slight.style,{left:left+'px',top:top+'px',width:pw+'px'});
+  const cy=top+ph*.46;
+  G={W,H,s,pw,ph,left,top,cy,rad:48*s};
+  lockup.style.top=cy+'px';lockup.style.transform='translateY(-50%)';
+  clipA.style.clipPath=`inset(${top}px ${W-left-pw}px ${H-top-ph}px ${left}px round ${G.rad}px)`;
+ }
+ // tiny character on the dotless i, measured from the real glyph (as in the approved intro)
+ function placeIdot(){
+  const fs=parseFloat(getComputedStyle(word).fontSize),Wr=word.getBoundingClientRect(),I=spans[5].getBoundingClientRect();
+  const ctx=document.createElement('canvas').getContext('2d');ctx.font=`700 ${fs}px "Bricolage Grotesque"`;
+  const xa=ctx.measureText('\u0131').actualBoundingBoxAscent||fs*.52;
+  const baseY=base.getBoundingClientRect().top-Wr.top,size=fs*.38,gap=fs*.07;
+  idot.style.width=idot.style.height=size+'px';
+  idot.style.left=(I.left-Wr.left+I.width/2-size/2)+'px';idot.style.top=(baseY-xa-gap-size)+'px';
+ }
+ function reset(){
+  [phone,pshadow,clipA,reveal,fall,shadow,lockup,glow,char,circ,face,idot,tag,chips,slight,sdark,...spans,...minis].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));
+  document.body.classList.add('locked');window.scrollTo(0,0);skipped=false;
+  reveal.style.visibility='hidden';reveal.style.clipPath='';
+  for(const el of [fall,shadow,glow,char,circ,face,tag,chips,...spans,...minis])el.style.cssText='';
+  idot.style.opacity='';phone.style.opacity=pshadow.style.opacity='';slight.style.opacity='';
+  measure();
+ }
+ function heroTarget(){
+  const {W,H,s}=G,side=W<700?12:24,top=72,bot=W<700?12:24,pH=H-top-bot;
+  const lockTarget=top+pH*(W<700?.2:.25),panelW=W-side*2,ww=word.offsetWidth||1;
+  const sc=Math.max(.9,Math.min(1.5,panelW*(W<700?.5:.17)/ww));
+  return {side,top,bot,pH,lockTarget,sc};
+ }
+ function finalState(){
+  const T=heroTarget();reveal.style.visibility='visible';
+  clipA.style.clipPath=`inset(${T.top}px ${T.side}px ${T.bot}px ${T.side}px round 40px)`;
+  phone.style.opacity=pshadow.style.opacity=0;slight.style.opacity=0;
+  lockup.style.transform=`translateY(calc(-50% + ${T.lockTarget-G.cy}px)) scale(${T.sc})`;
+  chips.style.top=(T.lockTarget+135*G.s*T.sc+22)+'px';
+  [char,face,idot,tag,glow,chips,...spans,...minis].forEach(e=>e.style.opacity=1);circ.style.opacity=0;
+  minis.forEach((m,i)=>m.style.transform=`translateY(0) rotate(${[-5,0,5][i]}deg)`);
+  document.body.classList.remove('locked');$('skip').style.display='none';
+ }
+ const stop=id=>skipped||id!==run;
+ async function play(){
+  const id=++run;reset();$('skip').style.display='';
+  await Promise.race([document.fonts.ready,sleep(1500)]);placeIdot();
+  if(reduce){finalState();return;}
+  const {W,H,s,cy,left,top,pw,ph}=G,cx=W/2,Hh=cy-top+30*s,up='cubic-bezier(.2,.6,.4,1)',down='cubic-bezier(.5,0,.75,.4)';
+  // 1. purple dot falls, bounces
+  const f=go(fall,[
+   {opacity:1,transform:`translateY(${-Hh}px) scale(.95,1.06)`,easing:down},{opacity:1,transform:'translateY(0) scale(1.22,.82)',offset:.36,easing:up},
+   {opacity:1,transform:`translateY(${-64*s}px) scale(.97,1.03)`,offset:.6,easing:down},{opacity:1,transform:'translateY(0) scale(1.1,.92)',offset:.8,easing:up},
+   {opacity:1,transform:`translateY(${-14*s}px) scale(1)`,offset:.9,easing:down},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:1500});
+  go(shadow,[{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1.05)',offset:.36},{opacity:.5,transform:'scale(.7)',offset:.6},{opacity:1,transform:'scale(1)',offset:.8},{opacity:.85,offset:.9},{opacity:1,transform:'scale(1)'}],{duration:1500});
+  await f.finished.catch(()=>{});if(stop(id))return;
+  // 2. breath in
+  go(shadow,[{opacity:1},{opacity:0}],{duration:300});
+  await go(fall,[{opacity:1,transform:'scale(1)'},{opacity:1,transform:'scale(1.3)'}],{duration:360,easing:calm}).finished.catch(()=>{});if(stop(id))return;
+  // 3. circle opens inside the phone-shaped clip
+  const R=Math.hypot(Math.max(cx-left,left+pw-cx),Math.max(cy-top,top+ph-cy))+20;
+  reveal.style.visibility='visible';
+  const ra=go(reveal,[{clipPath:`circle(${18*s}px at ${cx}px ${cy}px)`},{clipPath:`circle(${R}px at ${cx}px ${cy}px)`}],{duration:900,easing:calm});
+  ra.finished.then(()=>{reveal.style.clipPath='none';ra.cancel()}).catch(()=>{});
+  go(fall,[{opacity:1},{opacity:0}],{duration:120,delay:60});
+  await sleep(520);if(stop(id))return;
+  // 4. yellow dot grows into the character, word rises
+  const S=slot.getBoundingClientRect(),dx=cx-(S.left+S.width/2),dy=cy-(S.top+S.height/2),k=26*s/(S.width*.56);
+  const g=go(char,[{opacity:0,transform:`translate(${dx}px,${dy}px) scale(${k*.4})`},{opacity:1,transform:`translate(${dx}px,${dy}px) scale(${k})`,offset:.18},
+   {opacity:1,transform:`translate(${dx*.3}px,${dy*.3}px) scale(.7)`,offset:.6},{opacity:1,transform:'translate(0,0) scale(1.04,.97)',offset:.85},{opacity:1,transform:'none'}],{duration:1150,easing:soft});
+  go(circ,[{opacity:1},{opacity:1,offset:.42},{opacity:0,offset:.62},{opacity:0}],{duration:1150});
+  go(face,[{opacity:0},{opacity:0,offset:.42},{opacity:1,offset:.62},{opacity:1}],{duration:1150});
+  go(glow,[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)'}],{duration:1200,delay:500,easing:soft});
+  spans.forEach((sp,i)=>go(sp,[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:800,delay:620+i*45,easing:soft}));
+  await g.finished.catch(()=>{});if(stop(id))return;
+  // 5. tiny character on the i, tagline
+  go(idot,[{opacity:0,transform:'translateY(-10px) scale(.4)'},{opacity:1,transform:'translateY(0) scale(1.08,.94)',offset:.65},{opacity:1,transform:'none'}],{duration:620,delay:120,easing:soft});
+  go(tag,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:700,delay:520,easing:soft});
+  char.animate([{transform:'none'},{transform:'scale(1.025,.985)'},{transform:'none'}],{duration:3200,delay:900,iterations:Infinity,easing:'ease-in-out'});
+  await sleep(1500);if(stop(id))return;
+  // 6. MORPH: the phone grows into the hero panel
+  const T=heroTarget(),dur=1150;
+  go(slight,[{opacity:1},{opacity:0}],{duration:250});
+  go(phone,[{opacity:1},{opacity:0}],{duration:400,delay:150});go(pshadow,[{opacity:1},{opacity:0}],{duration:400,delay:150});
+  go(clipA,[{clipPath:clipA.style.clipPath},{clipPath:`inset(${T.top}px ${T.side}px ${T.bot}px ${T.side}px round 40px)`}],{duration:dur,easing:morph});
+  go(lockup,[{transform:'translateY(-50%) scale(1)'},{transform:`translateY(calc(-50% + ${T.lockTarget-cy}px)) scale(${T.sc})`}],{duration:dur,easing:morph});
+  chips.style.top=(T.lockTarget+135*s*T.sc+22)+'px';
+  go(chips,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:900,delay:700,easing:'ease-out'});
+  minis.forEach((m,i)=>go(m,[{opacity:0,transform:'translateY(40%) rotate(0deg)'},{opacity:1,transform:`translateY(0) rotate(${[-5,0,5][i]}deg)`}],{duration:1000,delay:800+i*110,easing:soft}));
+  await sleep(dur+500);if(stop(id))return;
+  // 7. unlock the page
+  document.body.classList.remove('locked');$('skip').style.display='none';
+ }
+ function skip(){skipped=true;run++;reset();finalState();}
+ $('skip').addEventListener('click',skip);
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('locked'))skip()});
+ addEventListener('resize',()=>{if(!document.body.classList.contains('locked')){measure();finalState();}});
+ window.__replay=()=>play();
+ const q=new URLSearchParams(location.search);
+ if(q.has('skip')){measure();placeIdot();finalState();}else play();
+ addEventListener('keydown',e=>{if((e.key==='r'||e.key==='R')&&!e.metaKey&&!e.ctrlKey){window.scrollTo(0,0);play()}}); // dev only
+}
+</script>
+</body>
+</html>

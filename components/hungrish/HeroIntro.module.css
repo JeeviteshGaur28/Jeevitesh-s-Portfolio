@@ -1,0 +1,652 @@
+/* Hungrish hero (Figma 3083:4319) and its opening.
+   Rules without html.hg-intro are the settled hero: what no-JS, reduced
+   motion, skip and repeat visits show, and what the intro ends on.
+   The intro (a phone playing the app splash) lives inside .art, the box
+   that holds the hands photo, so it can land exactly on the photo's screen
+   and the photo can then fade in over it. */
+
+.hero {
+  padding: var(--hg-hero-pad);
+  background: var(--hg-bg);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* 940 tall at 1440 in Figma; fills the screen below that */
+  height: calc(100svh - 2 * var(--hg-hero-pad));
+  min-height: var(--hg-hero-min);
+  max-height: 1100px;
+  overflow: hidden;
+  border-radius: var(--hg-radius-card);
+}
+
+/* background as its own layer, so the intro can start on a white page and
+   dissolve the card in around the phone */
+.cardBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--hg-hero-wash), var(--hg-hero-base);
+}
+
+/* dot grid (Figma "Dot grid": 4px white dots every 19px), fading out
+   towards the top */
+.cardBg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--hg-hero-dot) 1.5px, transparent 2px);
+  background-size: 19px 19px;
+  background-position: 9px 9px;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 45%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 45%);
+  opacity: 0.8;
+}
+
+/* ---------- nav ---------- */
+
+.nav {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 25px 23px 0;
+}
+
+.navStart {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Same recipe as the case study's own CTAs (Figma "CTA}" 3083:4330):
+   dark pill, lavender arrow chip, Onest Medium 16. Chip on the left
+   because the arrow points back. 48px tall = tap target. */
+.back {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  height: 48px;
+  padding: 0 20px 0 9px;
+  border: 0;
+  border-radius: var(--hg-radius-pill);
+  background: var(--hg-btn);
+  color: var(--hg-btn-ink);
+  font: 500 16px/1 var(--font-onest), system-ui, sans-serif;
+  cursor: pointer;
+  transition: transform 0.2s ease-out;
+}
+
+.back:hover {
+  transform: scale(1.04);
+}
+
+.back:focus-visible,
+.cta:focus-visible,
+.sections a:focus-visible {
+  outline: 2px solid var(--hg-accent);
+  outline-offset: 3px;
+}
+
+.btnChip {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--hg-radius-pill);
+  background: var(--hg-btn-chip);
+  color: var(--hg-btn-chip-ink);
+}
+
+/* "hungrish" logo: Bricolage Medium 24, buddy on a rounded tile */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--hg-hero-nav);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.logoTile {
+  display: block;
+  width: 31px;
+  height: 31px;
+  padding: 3px;
+  border-radius: var(--hg-radius-logo);
+  background: var(--hg-bg);
+}
+
+.logoTile svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* section pill: white 87%, active link is a dark pill */
+.sections {
+  display: flex;
+  gap: 3px;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  border: 0.8px solid var(--hg-pill-edge);
+  border-radius: var(--hg-radius-pill);
+  background: var(--hg-pill);
+}
+
+.sections a {
+  display: block;
+  padding: 9px 17px;
+  border-radius: var(--hg-radius-pill);
+  color: var(--hg-hero-nav);
+  font-size: 16px;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.sections a[aria-current="true"] {
+  background: var(--hg-btn);
+  color: var(--hg-btn-ink);
+}
+
+.byline {
+  justify-self: end;
+  margin: 0;
+  color: var(--hg-hero-nav);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+/* ---------- copy ---------- */
+
+.copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-top: clamp(24px, 3.5svh, 50px);
+  padding: 0 24px;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  color: var(--hg-hero-title);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: clamp(40px, 1.6rem + 3.4vw, 72px);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.sub {
+  max-width: 39em;
+  margin: 0;
+  color: var(--hg-hero-sub);
+  font-size: clamp(16px, 0.9rem + 0.35vw, 20px);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  height: 48px;
+  margin-top: 10px;
+  padding: 0 9px 0 20px;
+  border-radius: var(--hg-radius-pill);
+  background: var(--hg-btn);
+  color: var(--hg-btn-ink);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.2s ease-out;
+}
+
+.cta:hover {
+  transform: scale(1.04);
+}
+
+/* ---------- stage: faded wordmark, the hands photo, the intro ---------- */
+
+.stage {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 340px;
+  margin-top: 16px;
+}
+
+/* the photo's box (743 x 587 in Figma), bottom-anchored and centred.
+   A size container so the wordmark scales with the photo. */
+.art {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 3;
+  height: 100%;
+  max-height: 820px;
+  aspect-ratio: 743 / 587;
+  container-type: size;
+  transform: translateX(-50%);
+}
+
+.word {
+  position: absolute;
+  top: 1.9cqh; /* 11 / 587 */
+  left: 50%;
+  z-index: 1;
+  margin: 0;
+  color: var(--hg-hero-word);
+  font-family: var(--font-bricolage-800), var(--font-bricolage), system-ui, sans-serif;
+  font-size: 47.7cqh; /* 280 / 587 */
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.15em;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.photo {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* "Mobile app concept" floats left of the phone, as in Figma */
+.floatChip {
+  position: absolute;
+  top: 3.75cqh; /* (375 - 353) / 587 */
+  left: -7.4cqw; /* (278 - 333) / 743 */
+  z-index: 4;
+}
+
+.chip {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1.3px solid var(--hg-chip-edge);
+  border-radius: var(--hg-radius-pill);
+  background: var(--hg-chip);
+  color: var(--hg-chip-ink);
+  font-size: 14px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.chips {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 31px;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chipMobile {
+  display: none;
+}
+
+/* ---------- intro: the phone (inside .art, positioned by JS) ---------- */
+
+.intro {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  pointer-events: none;
+}
+
+.pshadow,
+.device {
+  position: absolute;
+  border-radius: calc(48px * var(--s, 1));
+}
+
+.pshadow {
+  box-shadow: var(--hg-shadow-phone-intro);
+}
+
+.device {
+  overflow: hidden;
+  background: var(--hg-phone-screen);
+  box-shadow: 0 0 0 1px var(--hg-phone-edge);
+  transform-origin: 0 0;
+}
+
+.fall {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: calc(28px * var(--s));
+  height: calc(28px * var(--s));
+  margin: calc(-14px * var(--s)) 0 0 calc(-14px * var(--s));
+  border-radius: 50%;
+  background: var(--hg-dot);
+  opacity: 0;
+}
+
+.dotShadow {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: calc(30px * var(--s));
+  height: 7px;
+  margin: calc(12px * var(--s)) 0 0 calc(-15px * var(--s));
+  border-radius: 50%;
+  background: var(--hg-dot-shadow);
+  filter: blur(3px);
+  opacity: 0;
+}
+
+.status {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(18px * var(--s)) calc(36px * var(--s)) 0;
+  font-size: calc(16px * var(--s));
+  font-weight: 600;
+}
+
+/* under the purple reveal (which comes later in the DOM), so the circle
+   covers the dark clock as it opens, as in the prototype */
+.statusDark {
+  z-index: 0;
+  color: var(--hg-ink);
+}
+
+.statusLight {
+  color: var(--hg-on-panel);
+}
+
+/* the purple splash; opens with its own circle() clip */
+.reveal {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  background: linear-gradient(155deg, var(--hg-panel-1) 0%, var(--hg-panel-2) 50%, var(--hg-panel-3) 100%);
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(calc(70px * var(--s)));
+  opacity: 0.75;
+  animation: drift 12s ease-in-out infinite alternate;
+}
+
+.b1 { width: 60%; height: 45%; left: -10%; top: -10%; background: var(--hg-blob-1); }
+.b2 { width: 45%; height: 40%; right: -8%; top: 12%; background: var(--hg-blob-2); opacity: 0.6; animation-duration: 14s; }
+.b3 { width: 55%; height: 42%; left: 5%; bottom: -12%; background: var(--hg-blob-3); opacity: 0.55; animation-duration: 16s; }
+.b4 { width: 50%; height: 40%; right: -10%; bottom: -14%; background: var(--hg-blob-4); opacity: 0.6; animation-duration: 13s; }
+
+@keyframes drift {
+  to { transform: translate(5%, 4%) scale(1.08); }
+}
+
+/* lockup centred at 46% of the screen, sizes from the prototype */
+.lockup {
+  position: absolute;
+  top: 46%;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  transform: translateY(-50%);
+}
+
+.slot {
+  position: relative;
+  width: calc(402px * var(--s) * 0.38);
+  aspect-ratio: 1;
+  margin-bottom: calc(402px * var(--s) * 0.025);
+}
+
+.glow {
+  position: absolute;
+  inset: -35%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--hg-glow), var(--hg-glow-0) 62%);
+  opacity: 0;
+}
+
+.char {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform-origin: 50% 55%;
+}
+
+.disc {
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  background: var(--hg-yellow);
+  opacity: 0;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.mark {
+  position: relative;
+  margin: 0;
+  color: var(--hg-on-panel);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: calc(58px * var(--s));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.mark span {
+  display: inline-block;
+  opacity: 0;
+}
+
+.base {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
+}
+
+.idot {
+  position: absolute;
+  width: 0.38em;
+  height: 0.38em;
+  opacity: 0;
+  transform-origin: 50% 100%;
+}
+
+.idot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tag {
+  margin: calc(12px * var(--s)) 0 0;
+  color: var(--hg-on-panel);
+  font-size: calc(17px * var(--s));
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  opacity: 0;
+}
+
+/* ---------- intro: starting state ----------
+   html.hg-intro is set before the first paint (inline script) or before
+   the first paint after a client navigation (layout effect): a white page
+   with the BACK button, the phone in the middle. HeroIntro.tsx dissolves
+   the hero in around it and removes the class at the end. */
+
+:global(html.hg-intro) .intro {
+  display: block;
+}
+
+:global(html.hg-intro) .cardBg,
+:global(html.hg-intro) .logo,
+:global(html.hg-intro) .sections,
+:global(html.hg-intro) .byline,
+:global(html.hg-intro) .copy > *,
+:global(html.hg-intro) .word,
+:global(html.hg-intro) .photo,
+:global(html.hg-intro) .floatChip,
+:global(html.hg-intro) .chips {
+  opacity: 0;
+}
+
+/* "Skip intro": first focusable element, shown only on keyboard focus and
+   only while the intro runs (Esc, a click or a scroll also skip). */
+.skip {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 60;
+  display: none;
+  height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid var(--hg-skip-edge);
+  border-radius: var(--hg-radius-pill);
+  background: var(--hg-bg);
+  color: var(--hg-ink);
+  font: 600 14px var(--font-onest), system-ui, sans-serif;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateX(-50%);
+}
+
+:global(html.hg-intro) .skip {
+  display: block;
+}
+
+.skip:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--hg-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1099.98px) {
+  .byline {
+    display: none;
+  }
+}
+
+/* the section pill moves to its own row */
+@media (max-width: 899.98px) {
+  .nav {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    row-gap: 14px;
+  }
+
+  .navStart {
+    justify-self: stretch;
+  }
+
+  /* The photo gets wider than the card, so the floating chip would be cut
+     off: all three chips go into one centred row at the bottom, on a more
+     opaque white so they stay readable over the hands. */
+  .floatChip {
+    display: none;
+  }
+
+  .chips {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .chips .chip {
+    background: var(--hg-chip-solid);
+  }
+
+  .chipMobile {
+    display: list-item;
+  }
+}
+
+@media (max-width: 699.98px) {
+  .nav {
+    padding: 14px 14px 0;
+  }
+
+  .navStart {
+    justify-content: space-between;
+  }
+
+  /* the section dial / sheet (SectionNav) covers navigation on phones */
+  .sections {
+    display: none;
+  }
+
+  .copy {
+    padding: 0 16px;
+  }
+
+  /* the photo is wider than the card here; the card crops the hands */
+  .art {
+    max-height: none;
+  }
+
+  .br {
+    display: none;
+  }
+
+  .chips {
+    left: 12px;
+    right: 12px;
+    bottom: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none;
+  }
+
+  .back,
+  .cta {
+    transition: none;
+  }
+}

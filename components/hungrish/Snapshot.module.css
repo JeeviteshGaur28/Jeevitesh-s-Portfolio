@@ -1,0 +1,142 @@
+/* Figma 2982:4324: an 802-wide card centred on the page, 70 below the CTA
+   row. Grey header strip with the title, two 349-wide columns below. */
+
+.wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--hg-gap-ctas-snap);
+  padding: 0 var(--hg-gutter);
+  scroll-margin-top: var(--hg-space-l);
+}
+
+.card {
+  width: min(var(--hg-snap-w), 100%);
+  overflow: hidden;
+  border: var(--hg-hairline) solid var(--hg-snap-edge);
+  border-radius: var(--hg-radius-snap);
+  background: var(--hg-snap-bg);
+  color: var(--hg-ink-2);
+}
+
+.title {
+  margin: 0;
+  padding: var(--hg-snap-head-pad);
+  border-bottom: var(--hg-hairline) solid var(--hg-snap-edge);
+  background: var(--hg-snap-head);
+  color: var(--hg-snap-title);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-card-title);
+  font-weight: 500;
+  line-height: var(--hg-lh-card-title);
+}
+
+/* Block, so the "ink" transform applies (it would be ignored on an inline span). */
+.titleText {
+  display: block;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--hg-snap-cols);
+  padding: var(--hg-snap-pad);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hg-snap-fields);
+  min-width: 0;
+  margin: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hg-space-xs);
+}
+
+.label {
+  font-size: var(--hg-fs-label);
+  font-weight: 500;
+  line-height: var(--hg-lh-label);
+  letter-spacing: 0.02em;
+}
+
+.labelBig {
+  font-size: var(--hg-fs-body);
+}
+
+.value {
+  margin: 0;
+  font-size: var(--hg-fs-body);
+  line-height: var(--hg-lh-snap);
+}
+
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hg-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Figma draws the bullet as a Bricolage "•" 7 before the text */
+.bullets li {
+  position: relative;
+  padding-left: var(--hg-space-sm);
+}
+
+.bullets li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-bullet);
+}
+
+.intentTitle {
+  display: block;
+  margin-bottom: var(--hg-space-3xs);
+  font-weight: 600;
+}
+
+.intentBody {
+  display: block;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hg-space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: var(--hg-tag-pad);
+  border-radius: var(--hg-radius-tag);
+  background: var(--hg-ink-2);
+  color: var(--hg-tag-ink);
+  font-size: var(--hg-fs-label);
+  line-height: var(--hg-lh-label);
+}
+
+@media (max-width: 959.98px) {
+  .body {
+    grid-template-columns: 1fr;
+    gap: var(--hg-snap-fields);
+  }
+}
+
+@media (max-width: 479.98px) {
+  .title {
+    padding: var(--hg-space-m);
+  }
+
+  .body {
+    padding: var(--hg-space-ml) var(--hg-space-m) var(--hg-space-l);
+  }
+}

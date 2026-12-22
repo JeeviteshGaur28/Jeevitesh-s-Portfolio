@@ -1,0 +1,77 @@
+/* Figma 3001:7605: centred row, 24 apart, 51 below the hero card.
+   Both pills are 52 tall with the same neumorphic pair of shadows. */
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--hg-space-m) var(--hg-space-l);
+  margin-top: var(--hg-gap-hero-ctas);
+  padding: 0 var(--hg-gutter);
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  height: var(--hg-pill-h);
+  border-radius: var(--hg-radius-pill);
+  box-shadow: var(--hg-shadow-neu);
+  font-size: var(--hg-fs-body);
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease-out;
+}
+
+/* dark pill: label, then the grey arrow disc 12 from the right edge */
+.primary {
+  gap: var(--hg-space-xs);
+  padding: 0 var(--hg-space-sm) 0 var(--hg-pill-pad-x);
+  background: var(--hg-neu-dark);
+  color: var(--hg-neu-dark-ink);
+}
+
+.chip {
+  display: block;
+  flex: none;
+  width: var(--hg-pill-chip);
+  height: var(--hg-pill-chip);
+}
+
+.chip circle {
+  fill: var(--hg-neu-chip);
+}
+
+.chip path {
+  fill: none;
+  stroke: var(--hg-neu-dark);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.secondary {
+  padding: 0 var(--hg-pill-pad-x);
+  background: var(--hg-neu-light);
+  color: var(--hg-neu-light-ink);
+}
+
+@media (hover: hover) {
+  .primary:hover,
+  .secondary:hover {
+    transform: scale(1.04);
+  }
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid var(--hg-accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary,
+  .secondary {
+    transition: none;
+  }
+}

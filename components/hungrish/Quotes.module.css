@@ -1,0 +1,212 @@
+/* Figma 3009:8119: a 1128 x 748 panel with a soft radial lavender wash.
+   Card centres and sizes are measured in Figma and turned into % of the
+   1128 width. The cards sit in one grid column, two per row where the
+   collage has two, nudged with margins, so they stay in the flow (rows
+   grow if a quote wraps longer). The CSS `rotate` property is used
+   rather than transform, so the reveal's inline transform composes with
+   the tilt instead of replacing it. */
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  padding: var(--hg-quotes-pad);
+  background: var(--hg-quotes-bg);
+  text-align: center;
+}
+
+/* -2.43 tracking here, tighter than the other section titles */
+.title {
+  position: relative;
+  letter-spacing: var(--hg-ls-h2-tight);
+}
+
+.arrow {
+  position: relative;
+  margin: var(--hg-space-m) 0 0;
+  color: var(--hg-arrow);
+  font-size: var(--hg-fs-arrow);
+  line-height: var(--hg-lh-arrow);
+}
+
+/* bottom-anchored, 16% of it below the panel's clipped edge */
+.people {
+  position: absolute;
+  bottom: 0;
+  left: 7.67%;
+  width: 80.75%;
+  height: auto;
+  transform: translateY(15.9%);
+  pointer-events: none;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: var(--hg-quotes-stage-gap);
+  text-align: left;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hg-space-s);
+  align-self: start;
+  justify-self: start;
+  margin: 0;
+  padding: var(--hg-quote-pad);
+  border: var(--hg-glass-edge-w) solid var(--hg-glass-edge);
+  border-radius: var(--hg-radius-quote);
+  background: var(--hg-glass);
+  box-shadow: var(--hg-shadow-quote);
+  -webkit-backdrop-filter: blur(13px);
+  backdrop-filter: blur(13px);
+  transition: rotate 0.35s ease-out;
+}
+
+.card1 {
+  grid-row: 1;
+  grid-column: 1;
+  width: 27.04%;
+  margin-left: 12.6%;
+  rotate: -4deg;
+}
+
+.card2 {
+  grid-row: 1;
+  grid-column: 1;
+  width: 27.04%;
+  margin-top: 41px;
+  margin-left: 57.47%;
+  rotate: 4deg;
+}
+
+.card3 {
+  grid-row: 2;
+  grid-column: 1;
+  width: 26.6%;
+  margin-top: 27px;
+  margin-left: 6.18%;
+  rotate: 2deg;
+}
+
+.card4 {
+  grid-row: 2;
+  grid-column: 1;
+  width: 26.6%;
+  margin-top: 43px;
+  margin-left: 67.49%;
+  rotate: -3deg;
+}
+
+.card5 {
+  grid-row: 3;
+  grid-column: 1;
+  width: 30.67%;
+  margin-top: 3px;
+  margin-left: 34.15%;
+  rotate: 1deg;
+}
+
+/* straightens under the pointer */
+@media (hover: hover) {
+  .card:hover {
+    rotate: 0deg;
+  }
+}
+
+.mark {
+  height: var(--hg-lh-quote-mark);
+  color: var(--hg-quote-mark);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-quote-mark);
+  font-weight: 500;
+  line-height: var(--hg-lh-quote-mark);
+}
+
+.quote {
+  margin: 0;
+}
+
+.quote p {
+  margin: 0;
+  color: var(--hg-quote-ink);
+  font-size: var(--hg-fs-body);
+  line-height: var(--hg-lh-quote);
+}
+
+.who {
+  color: var(--hg-quote-who);
+  font-size: var(--hg-fs-label);
+  line-height: var(--hg-lh-label);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
+
+/* ---------- below 960: a staggered stack ---------- */
+
+@media (max-width: 959.98px) {
+  .panel {
+    padding: var(--hg-quotes-pad-sm);
+  }
+
+  .stage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hg-space-m);
+    margin-top: var(--hg-space-l);
+  }
+
+  .card1,
+  .card2,
+  .card3,
+  .card4,
+  .card5 {
+    width: min(var(--hg-quote-w-sm), 100%);
+    margin: 0;
+  }
+
+  .card1,
+  .card3,
+  .card5 {
+    align-self: flex-start;
+    rotate: -1.5deg;
+  }
+
+  .card2,
+  .card4 {
+    align-self: flex-end;
+    rotate: 1.5deg;
+  }
+
+  .people {
+    left: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 559.98px) {
+  .card1,
+  .card2,
+  .card3,
+  .card4,
+  .card5 {
+    align-self: stretch;
+    width: auto;
+  }
+
+  .card1,
+  .card3,
+  .card5 {
+    rotate: -1deg;
+  }
+
+  .card2,
+  .card4 {
+    rotate: 1deg;
+  }
+}

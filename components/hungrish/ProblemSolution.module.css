@@ -1,0 +1,144 @@
+/* Figma 3126:7480 + lines 2982:4430–4433 + buddy 2982:4435, 157 below the
+   snapshot. Geometry is measured inside the 1128 content column:
+   problem at x 72 (549 wide), solution at x 500 (589 wide), the buddy on
+   the column's centre line. Percentages = Figma px / 1128, so the drawing
+   keeps its shape down to 960. The lines, buddy and glow are decorative
+   and the only absolutely positioned parts. */
+
+.section {
+  margin-top: var(--hg-gap-snap-problem);
+  padding: 0 var(--hg-gutter);
+  scroll-margin-top: var(--hg-space-l);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  width: min(var(--hg-col), 100%);
+  margin: 0 auto;
+}
+
+.problem {
+  width: 48.67%; /* 549 */
+  margin-left: 6.38%; /* 72 */
+}
+
+.solution {
+  width: 52.22%; /* 589 */
+  margin-left: 44.33%; /* 500 */
+}
+
+.heading {
+  margin: 0 0 var(--hg-heading-gap);
+  color: var(--hg-heading-purple);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-h2);
+  font-weight: 500;
+  line-height: var(--hg-lh-h2);
+  letter-spacing: var(--hg-ls-h2);
+}
+
+/* Justified as in Figma while the measure is wide enough to take it */
+.body {
+  margin: 0;
+  color: var(--hg-body);
+  font-size: var(--hg-fs-body);
+  line-height: var(--hg-lh-body);
+  text-align: justify;
+}
+
+/* The gap between the two blocks (320 in Figma) holds the drawing. */
+.band {
+  position: relative;
+  height: var(--hg-ps-band);
+}
+
+/* elbow from under the problem paragraph to the buddy's left */
+.lineIn {
+  position: absolute;
+  top: 12px;
+  left: 26.06%; /* x 294 */
+  width: 13.3%; /* to x 444 */
+  height: 92px;
+  border-bottom: var(--hg-hairline) solid var(--hg-line);
+  border-left: var(--hg-hairline) solid var(--hg-line);
+}
+
+.buddy {
+  position: absolute;
+  top: 63px;
+  left: calc(50% - 34px);
+  width: 68px;
+  height: 68px;
+}
+
+/* Figma: a 201 disc of purple at 36%, layer blur 101 (CSS blur is about half
+   Figma's radius). It sits 5 lower than the buddy, as drawn. */
+.glow {
+  position: absolute;
+  top: 5px;
+  left: -67px;
+  width: 201px;
+  height: 201px;
+  border-radius: 50%;
+  background: var(--hg-glow-purple);
+  filter: blur(50px);
+}
+
+.buddyImg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* elbow from the buddy's right down towards the solution */
+.lineOut {
+  position: absolute;
+  top: 104px;
+  left: 62.32%; /* x 703 */
+  width: 13.21%; /* to x 852 */
+  height: 112px;
+  border-top: var(--hg-hairline) solid var(--hg-line);
+  border-right: var(--hg-hairline) solid var(--hg-line);
+}
+
+@media (max-width: 959.98px) {
+  .problem,
+  .solution {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .body {
+    text-align: left;
+  }
+
+  /* stacked: a short vertical line above and below the buddy */
+  .band {
+    height: var(--hg-ps-band-stacked);
+  }
+
+  .lineIn,
+  .lineOut {
+    left: 50%;
+    width: 0;
+    border-top: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: var(--hg-hairline) solid var(--hg-line);
+  }
+
+  .lineIn {
+    top: 16px;
+    height: 40px;
+  }
+
+  .buddy {
+    top: 66px;
+  }
+
+  .lineOut {
+    top: 150px;
+    height: 34px;
+  }
+}

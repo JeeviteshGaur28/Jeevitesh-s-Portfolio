@@ -1,0 +1,398 @@
+/* Figma 3121:7472, 148 below the research approach. */
+
+.section {
+  margin-top: var(--hg-gap-research-survey);
+}
+
+/* this intro is the muted grey at 18/25 */
+.head p {
+  color: var(--hg-muted);
+  line-height: var(--hg-lh-lead);
+}
+
+/* ---------- late-night card (2982:4482) ---------- */
+
+.late {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hg-space-l);
+  margin-top: var(--hg-gap-intro-content);
+  padding: var(--hg-late-pad);
+  border-radius: var(--hg-radius-panel);
+  background: var(--hg-panel);
+}
+
+.lateText {
+  min-width: 0;
+}
+
+/* Bricolage SemiBold 80/124, -6% */
+.lateNumber {
+  margin: 0 0 var(--hg-space-s);
+  color: var(--hg-stat);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-big);
+  font-weight: 600;
+  line-height: var(--hg-lh-late-number);
+  letter-spacing: -0.06em;
+}
+
+.finding {
+  margin: 0 0 var(--hg-space-m);
+  color: var(--hg-ink);
+  font-size: var(--hg-fs-finding);
+  font-weight: 500;
+  line-height: var(--hg-lh-finding);
+}
+
+.sample {
+  margin: 0;
+  color: var(--hg-muted);
+  font-size: var(--hg-fs-body);
+  line-height: var(--hg-lh-tight);
+}
+
+.dotsWrap {
+  flex: none;
+}
+
+/* 10 x 5 dots of 24, 11 apart; 28 filled, row by row */
+.dots {
+  display: grid;
+  grid-template-columns: repeat(10, var(--hg-dot));
+  gap: var(--hg-dot-gap);
+}
+
+.dotOn,
+.dotOff {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.dotOn {
+  background: var(--hg-dot-on);
+}
+
+.dotOff {
+  background: var(--hg-dot-off);
+}
+
+/* ---------- triggers | rule | location (2982:4542) ---------- */
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, var(--hg-triggers-w)) 1fr auto 1fr minmax(0, var(--hg-places-w));
+  align-items: start;
+  margin-top: var(--hg-gap-survey-block);
+}
+
+.triggers {
+  grid-column: 1;
+}
+
+.rule {
+  grid-column: 3;
+  align-self: stretch;
+  width: var(--hg-hairline);
+  margin: var(--hg-space-2xs) 0 var(--hg-space-m);
+  background: var(--hg-rule);
+}
+
+.places {
+  grid-column: 5;
+}
+
+/* Bricolage Medium 24/31 */
+.h3 {
+  margin: 0;
+  color: var(--hg-ink);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-h3);
+  font-weight: 500;
+  line-height: var(--hg-lh-h3);
+}
+
+.note {
+  margin: var(--hg-space-s) 0 0;
+  color: var(--hg-muted);
+  font-size: var(--hg-fs-body);
+  line-height: var(--hg-lh-tight);
+}
+
+/* label 132 | track up to 350 | value, rows 38 apart */
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hg-bar-gap);
+  margin: var(--hg-heading-gap) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barRow,
+.scale {
+  display: grid;
+  grid-template-columns: var(--hg-bar-label) minmax(0, var(--hg-bar-track)) 1fr;
+  align-items: center;
+}
+
+.barLabel {
+  color: var(--hg-ink);
+  font-size: var(--hg-fs-body);
+  font-weight: 500;
+  line-height: var(--hg-lh-tight);
+}
+
+.track {
+  display: block;
+  height: var(--hg-bar-h);
+  overflow: hidden;
+  border-radius: var(--hg-radius-track);
+  background: var(--hg-cream);
+}
+
+.fillStrong,
+.fillSoft {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.fillStrong {
+  background: var(--hg-accent);
+}
+
+.fillSoft {
+  background: var(--hg-bar-soft);
+}
+
+.barValue {
+  justify-self: end;
+  color: var(--hg-ink);
+  font-size: var(--hg-fs-body);
+  font-weight: 600;
+  line-height: var(--hg-lh-tight);
+}
+
+.scale {
+  margin-top: var(--hg-space-ml);
+  color: var(--hg-muted);
+  font-size: var(--hg-fs-label);
+  line-height: var(--hg-lh-label);
+}
+
+.scaleTrack {
+  display: flex;
+  grid-column: 2;
+  justify-content: space-between;
+}
+
+.placesNote {
+  max-width: var(--hg-places-note-w);
+}
+
+.placeList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hg-place-gap);
+  margin: var(--hg-space-m) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.place {
+  display: grid;
+  grid-template-columns: var(--hg-place-value) minmax(0, 1fr);
+  align-items: center;
+}
+
+/* Bricolage SemiBold 48, -4%, deep purple */
+.placeValue {
+  color: var(--hg-purple-deep);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-pct);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.placeBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hg-space-s);
+}
+
+.placeLabel {
+  color: var(--hg-ink);
+  font-size: var(--hg-fs-lead);
+  font-weight: 500;
+  line-height: var(--hg-lh-lead);
+}
+
+.trackThin {
+  width: min(var(--hg-place-track), 100%);
+  height: var(--hg-bar-h-thin);
+  border-radius: var(--hg-radius-track-thin);
+}
+
+/* ---------- findings (3121:7471) ---------- */
+
+.findings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hg-space-ml);
+  margin-top: var(--hg-space-sm);
+}
+
+/* number + text left (508), the design response right, centred on it */
+.article {
+  display: grid;
+  grid-template-columns: minmax(0, var(--hg-stat-w)) minmax(0, 1fr);
+  column-gap: var(--hg-article-gap);
+  align-items: center;
+  padding: var(--hg-article-pad) 0;
+  border-bottom: var(--hg-hairline) solid var(--hg-article-rule);
+}
+
+/* Bricolage SemiBold 80/114, -8.9 tracking */
+.bigNumber {
+  margin: 0;
+  color: var(--hg-heading-purple);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-big);
+  font-weight: 600;
+  line-height: var(--hg-lh-big);
+  letter-spacing: -0.111em;
+}
+
+.statText {
+  margin: var(--hg-space-ml) 0 0;
+  color: var(--hg-text-dark);
+  font-size: var(--hg-fs-body);
+  line-height: var(--hg-lh-body-2);
+}
+
+.splitBarWrap {
+  margin: var(--hg-space-m) 0 var(--hg-space-sm);
+}
+
+.splitBar {
+  display: flex;
+  gap: var(--hg-split-gap);
+  height: var(--hg-split-h);
+  overflow: hidden;
+  border-radius: var(--hg-radius-split);
+}
+
+.split1,
+.split2,
+.split3,
+.split4 {
+  display: block;
+  flex-basis: 0;
+  height: 100%;
+}
+
+.split1 {
+  background: var(--hg-split-1);
+}
+
+.split2 {
+  background: var(--hg-split-2);
+}
+
+.split3 {
+  background: var(--hg-split-3);
+}
+
+.split4 {
+  background: var(--hg-split-4);
+}
+
+.response {
+  max-width: var(--hg-response-w);
+  padding-left: var(--hg-heading-gap);
+  border-left: var(--hg-hairline) solid var(--hg-response-rule);
+}
+
+/* Bricolage Medium 32/35, -1.82 tracking */
+.responseTitle {
+  margin: 0;
+  color: var(--hg-text-dark);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-h3-lg);
+  font-weight: 500;
+  line-height: var(--hg-lh-h3-lg);
+  letter-spacing: -0.057em;
+}
+
+.responseText {
+  margin: var(--hg-space-ml) 0 0;
+  color: var(--hg-muted-2);
+  font-size: var(--hg-fs-body);
+  line-height: var(--hg-lh-body-2);
+}
+
+/* ---------- below 960: everything stacks ---------- */
+
+@media (max-width: 959.98px) {
+  .late {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--hg-space-l) var(--hg-space-ml);
+  }
+
+  .dotsWrap {
+    width: 100%;
+  }
+
+  .dots {
+    grid-template-columns: repeat(10, minmax(0, var(--hg-dot)));
+    gap: var(--hg-dot-gap-sm);
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--hg-space-xl);
+  }
+
+  .triggers,
+  .rule,
+  .places {
+    grid-column: 1;
+  }
+
+  /* keep the values beside their bars instead of at the far edge */
+  .bars,
+  .scale {
+    max-width: var(--hg-triggers-w);
+  }
+
+  .rule {
+    width: 100%;
+    height: var(--hg-hairline);
+    margin: 0;
+  }
+
+  .article {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--hg-space-l);
+  }
+
+  .response {
+    max-width: none;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .barRow,
+  .scale {
+    grid-template-columns: var(--hg-bar-label-sm) minmax(0, 1fr) var(--hg-bar-value-sm);
+  }
+
+  .place {
+    grid-template-columns: var(--hg-place-value-sm) minmax(0, 1fr);
+  }
+}

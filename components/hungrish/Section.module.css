@@ -1,0 +1,55 @@
+/* Shared section scaffolding for the Hungrish case study: the 1128 content
+   column, the usual 170 gap above a section, and the centred heading +
+   intro used by most sections (Figma e.g. 2982:4448 / 2982:4450). */
+
+.section {
+  margin-top: var(--hg-gap-section);
+  padding: 0 var(--hg-gutter);
+  scroll-margin-top: var(--hg-space-l);
+}
+
+.inner {
+  width: min(var(--hg-col), 100%);
+  margin: 0 auto;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--hg-gap-title-intro);
+  text-align: center;
+}
+
+.headLeft {
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* Bricolage Medium 44/52, -0.74 tracking */
+.title {
+  margin: 0;
+  color: var(--hg-heading);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-h2);
+  font-weight: 500;
+  line-height: var(--hg-lh-h2);
+  letter-spacing: var(--hg-ls-h2);
+  text-wrap: balance;
+}
+
+/* Onest Regular 18/35, grey */
+.intro {
+  max-width: var(--hg-intro-w);
+  margin: 0;
+  color: var(--hg-intro);
+  font-size: var(--hg-fs-lead);
+  line-height: var(--hg-lh-intro);
+  text-wrap: pretty;
+}
+
+@media (max-width: 699.98px) {
+  .intro {
+    line-height: var(--hg-lh-intro-tight);
+  }
+}

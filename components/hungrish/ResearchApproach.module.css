@@ -1,0 +1,78 @@
+/* Figma 3121:7470. Stats row 44 below the intro, spread edge to edge of
+   the 1128 column; footnote 10 below it, 784 wide and centred. */
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: var(--hg-gap-intro-content) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+}
+
+/* Bricolage SemiBold 120/136, -12.25 tracking, lavender */
+.number {
+  color: var(--hg-stat);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-stat);
+  font-weight: 600;
+  line-height: var(--hg-lh-stat);
+  letter-spacing: var(--hg-ls-stat);
+}
+
+/* Dark tag butting onto the number, square on the left. In Figma its top
+   sits 52 below the number's top (about 9 lower than centred). CSS also
+   applies the negative tracking after the last digit, so the left margin
+   gives back the 10 px that Figma's text box keeps. */
+.tag {
+  margin-top: calc(var(--hg-fs-stat) * 0.16);
+  margin-left: calc(var(--hg-fs-stat) * 0.085);
+  padding: var(--hg-stat-tag-pad);
+  border-radius: var(--hg-radius-stat-tag);
+  background: var(--hg-heading);
+  color: var(--hg-tag-ink);
+  font-size: var(--hg-fs-label);
+  line-height: var(--hg-lh-stat-tag);
+  white-space: nowrap;
+}
+
+/* Onest 15/22, the "*" in Bold */
+.note {
+  max-width: var(--hg-note-w);
+  margin: var(--hg-space-sm) auto 0;
+  color: var(--hg-note);
+  font-size: var(--hg-fs-note);
+  line-height: var(--hg-lh-note);
+  text-align: justify;
+}
+
+.note strong {
+  font-weight: 700;
+}
+
+/* two by two, each pair centred in its half */
+@media (max-width: 959.98px) {
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--hg-space-l) var(--hg-space-m);
+    justify-items: center;
+  }
+
+  .note {
+    margin-top: var(--hg-space-xl);
+    text-align: left;
+  }
+}
+
+@media (max-width: 559.98px) {
+  .stats {
+    grid-template-columns: 1fr;
+    gap: var(--hg-space-s);
+  }
+}

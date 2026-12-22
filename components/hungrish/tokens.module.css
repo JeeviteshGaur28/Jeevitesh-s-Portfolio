@@ -1,0 +1,261 @@
+/* Hungrish case study tokens. Values come from the Figma frame 2982:2760
+   (hero: 3083:4319) and the approved intro prototype
+   (docs/reference/hungrish-hero-intro-prototype.html). Section modules use
+   only var(--hg-…), never a raw hex, radius or spacing value. */
+
+.page {
+  /* colour */
+  --hg-bg: #ffffff;
+  --hg-cream: #f6f5f3;
+  --hg-ink: #1f1b24;
+  --hg-muted: #6e6878;
+  --hg-accent: #7564d8;
+  --hg-yellow: #fdca49;
+  --hg-on-panel: #ffffff;
+
+  /* section copy */
+  --hg-heading-purple: #5841ad; /* section headings ("The problem" …) */
+  --hg-body: #2f2f2f; /* section body copy */
+  --hg-line: #8e8b8b; /* connector lines */
+  --hg-glow-purple: rgba(117, 99, 217, 0.36); /* glow behind the buddy */
+  --hg-heading: #23232d; /* most section headings; dark tags */
+  --hg-intro: #606561; /* grey section intros */
+  --hg-stat: #9185bd; /* big lavender numbers (3.3:1, large text only) */
+  --hg-note: #4d4754; /* footnotes */
+  --hg-text-dark: #24232b; /* survey findings */
+  --hg-muted-2: #5b5863; /* text beside a rule (design responses) */
+  --hg-purple-deep: #5e49c5; /* location percentages */
+
+  /* survey (Figma 3121:7472) */
+  --hg-panel: #ececec; /* grey panels */
+  --hg-dot-on: #c4b8ff;
+  --hg-dot-off: rgba(255, 255, 255, 0.88);
+  --hg-bar-soft: #d9d1ff;
+  --hg-rule: #e3e0e6;
+  --hg-article-rule: #dfdce5;
+  --hg-response-rule: #d8ceef;
+  --hg-split-1: #6954b0; /* satisfied */
+  --hg-split-2: #aa98d7; /* neutral */
+  --hg-split-3: #cfc3e8; /* guilty */
+  --hg-split-4: #e8e0f3; /* wanted more */
+
+  /* quotes (Figma 3009:8119) */
+  --hg-quotes-bg: radial-gradient(ellipse 75% 75% at 50% 80%, #f2eef8 0%, #ffffff 65%);
+  --hg-arrow: #8573bb;
+  --hg-glass: rgba(255, 255, 255, 0.87);
+  --hg-glass-edge: #ffffff;
+  --hg-quote-mark: #7b65b7;
+  --hg-quote-ink: #514a61;
+  --hg-quote-who: #736e7d;
+
+  /* hero card (Figma 3083:4319): cream-to-lavender base + lavender wash */
+  --hg-hero-base: linear-gradient(180deg, #f9f7f3 0%, #f5f1fb 40%, #e9e2f5 78%, #ede7f5 100%);
+  --hg-hero-wash: linear-gradient(180deg, rgba(239, 235, 255, 0.1) 0%, rgba(217, 209, 255, 0.67) 40%, rgba(183, 169, 245, 0.3) 72%, rgba(142, 126, 234, 0.35) 100%);
+  --hg-hero-dot: rgba(255, 255, 255, 0.9);
+  --hg-hero-title: #25212d;
+  --hg-hero-sub: #504a59;
+  --hg-hero-nav: #24232b;
+  --hg-hero-word: rgba(255, 255, 255, 0.35); /* faded wordmark */
+  --hg-pill: rgba(255, 255, 255, 0.87);
+  --hg-pill-edge: rgba(255, 255, 255, 0.53);
+  --hg-chip: rgba(255, 255, 255, 0.28);
+  --hg-chip-edge: rgba(255, 255, 255, 0.75);
+  --hg-chip-solid: rgba(255, 255, 255, 0.86); /* chips over the photo on small screens */
+  --hg-chip-ink: #5e49c5;
+
+  /* intro splash (the phone screen): kept light, as approved */
+  --hg-panel-1: #d9d0ff;
+  --hg-panel-2: #a896f2;
+  --hg-panel-3: #7d6bdc;
+  --hg-blob-1: #f4f0ff;
+  --hg-blob-2: #e1d9ff;
+  --hg-blob-3: #d3c6ff;
+  --hg-blob-4: #8f7ee6;
+  --hg-glow: rgba(255, 214, 102, 0.5);
+  --hg-glow-0: rgba(255, 214, 102, 0);
+  --hg-phone-screen: #f7f4ef;
+  --hg-phone-edge: rgba(31, 27, 36, 0.06);
+  --hg-dot: #7865d8; /* the falling dot in the app intro */
+  --hg-dot-shadow: rgba(60, 40, 150, 0.16);
+  --hg-skip-edge: #d9d4e6;
+
+  /* buttons (Figma "CTA}" 3083:4330: dark pill + lavender arrow chip) */
+  --hg-btn: #23232d;
+  --hg-btn-ink: #ffffff;
+  --hg-btn-chip: #dbd2f4;
+  --hg-btn-chip-ink: #392786;
+
+  /* neumorphic pills under the hero (Figma 3001:7605) */
+  --hg-neu-dark: #282631;
+  --hg-neu-dark-ink: #eff0f1;
+  --hg-neu-chip: #d9d9d9;
+  --hg-neu-light: #eff0f1;
+  --hg-neu-light-ink: #18191b;
+
+  /* Project Snapshot card (Figma 2982:4324) */
+  --hg-snap-bg: #ececec;
+  --hg-snap-head: #dfdfdf;
+  --hg-snap-edge: #8e8e8e;
+  --hg-snap-title: #23232d;
+  --hg-ink-2: #202322; /* near-ink text in the snapshot and on tags */
+  --hg-tag-ink: #ffffff;
+
+  /* layout: the content column is 1128 wide (x 156 on the 1440 frame) */
+  --hg-col: 1128px;
+  --hg-gutter: clamp(16px, 4vw, 40px); /* minimum side margin below 1208 */
+  --hg-hero-pad: 15px; /* white margin around the hero card (1410 card on 1440) */
+  --hg-hero-min: 640px;
+
+  /* spacing scale (Figma values rounded to whole px) */
+  --hg-space-3xs: 2px;
+  --hg-space-2xs: 4px;
+  --hg-space-xs: 6px;
+  --hg-space-s: 8px;
+  --hg-space-sm: 12px;
+  --hg-space-m: 16px;
+  --hg-space-ml: 20px;
+  --hg-space-l: 24px;
+  --hg-space-xl: 32px;
+  --hg-space-2xl: 48px;
+
+  /* vertical rhythm between top-level sections */
+  --hg-gap-hero-ctas: clamp(20px, 2.5vw, 36px); /* hero card -> CTA row is 51; the hero already pads 15 */
+  --hg-gap-ctas-snap: clamp(44px, 4.9vw, 70px); /* CTA row -> snapshot */
+  --hg-gap-snap-problem: clamp(72px, 10.9vw, 157px); /* snapshot -> problem */
+  --hg-gap-section: clamp(88px, 11.8vw, 170px); /* the usual gap between sections */
+  --hg-heading-gap: 26px; /* section heading -> its first paragraph */
+  --hg-gap-title-intro: 13px; /* centred heading -> grey intro */
+  --hg-gap-intro-content: clamp(32px, 3vw, 44px); /* intro -> section content */
+  --hg-intro-w: 820px;
+  --hg-note-w: 784px;
+
+  --hg-gap-research-survey: clamp(80px, 10.3vw, 148px);
+  --hg-gap-survey-block: clamp(40px, 4.6vw, 66px); /* survey card -> charts */
+
+  /* survey layout */
+  --hg-late-pad: 17px 68px 20px 36px;
+  --hg-dot: 24px;
+  --hg-dot-gap: 11px;
+  --hg-dot-gap-sm: clamp(5px, 1.6vw, 11px);
+  --hg-triggers-w: 552px;
+  --hg-places-w: 337px;
+  --hg-places-note-w: 331px;
+  --hg-bar-gap: 17px; /* rows 38 apart */
+  --hg-bar-label: 132px;
+  --hg-bar-label-sm: 116px;
+  --hg-bar-track: 350px;
+  --hg-bar-value-sm: 44px;
+  --hg-bar-h: 12px;
+  --hg-bar-h-thin: 9px;
+  --hg-place-value: 131px;
+  --hg-place-value-sm: 96px;
+  --hg-place-track: 201px;
+  --hg-place-gap: clamp(28px, 4.5vw, 65px); /* rows 112 apart: 71 minus the taller % line */
+  --hg-stat-w: 508px;
+  --hg-article-gap: clamp(32px, 4.9vw, 71px);
+  --hg-article-pad: 31px;
+  --hg-response-w: 392px;
+  --hg-split-h: 14px;
+  --hg-split-gap: 3px;
+
+  /* quotes collage */
+  --hg-quotes-pad: 22px 0 69px;
+  --hg-quotes-pad-sm: 22px 16px 150px;
+  --hg-quotes-stage-gap: 46px; /* arrow -> first card */
+  --hg-quote-pad: 16px 18px;
+  --hg-quote-w-sm: 420px;
+  --hg-glass-edge-w: 0.75px;
+
+  /* problem / solution drawing */
+  --hg-ps-band: 320px;
+  --hg-ps-band-stacked: 200px;
+
+  /* pill buttons (CTA row, "View all screens", footer) */
+  --hg-pill-h: 52px;
+  --hg-pill-pad-x: 28px;
+  --hg-pill-chip: 31px;
+
+  /* snapshot (Figma: ShipTurtle's card at 92%) */
+  --hg-snap-w: 802px;
+  --hg-snap-head-pad: 18px 29px;
+  --hg-snap-pad: 39px 29px 33px; /* 10 gap under the header + 29 */
+  --hg-snap-cols: 44px;
+  --hg-snap-fields: 22px;
+  --hg-tag-pad: 3px 6px;
+  --hg-stat-tag-pad: 9px 14px 9px 22px;
+
+  /* type */
+  --hg-fs-label: 13px; /* caps labels, tags */
+  --hg-lh-label: 17px;
+  --hg-fs-body: 16px;
+  --hg-lh-snap: 21px; /* snapshot body (16/21) */
+  --hg-fs-card-title: 24px;
+  --hg-lh-card-title: 28px;
+  --hg-fs-bullet: 15px; /* the Bricolage "•" */
+  --hg-lh-body: 25px; /* section body (16/25) */
+  --hg-fs-h2: clamp(30px, 1.5rem + 1.4vw, 44px); /* section headings, 44/52 */
+  --hg-lh-h2: 1.18;
+  --hg-ls-h2: -0.017em; /* -0.74 at 44 */
+  --hg-fs-lead: clamp(16px, 0.9rem + 0.3vw, 18px); /* intros, 18 at 1440 */
+  --hg-lh-intro: 35px;
+  --hg-lh-intro-tight: 1.6;
+  --hg-fs-stat: clamp(72px, 2.5rem + 5.6vw, 120px); /* research numbers */
+  --hg-lh-stat: 1.133; /* 136 at 120 */
+  --hg-ls-stat: -0.102em; /* -12.25 at 120 */
+  --hg-lh-stat-tag: 16px;
+  --hg-fs-note: 15px;
+  --hg-lh-lead: 25px; /* 18/25 */
+  --hg-lh-tight: 21px; /* 16/21 notes and labels */
+  --hg-lh-body-2: 23px; /* 16/23 */
+  --hg-fs-big: clamp(56px, 2rem + 3.4vw, 80px); /* survey percentages */
+  --hg-lh-late-number: 1.55; /* 124 at 80 */
+  --hg-lh-big: 1.425; /* 114 at 80 */
+  --hg-fs-finding: clamp(18px, 1rem + 0.35vw, 21px);
+  --hg-lh-finding: 1.38;
+  --hg-fs-h3: 24px;
+  --hg-lh-h3: 31px;
+  --hg-fs-pct: clamp(36px, 1.6rem + 1.6vw, 48px);
+  --hg-fs-h3-lg: clamp(24px, 1.1rem + 1vw, 32px);
+  --hg-lh-h3-lg: 1.094; /* 35 at 32 */
+  --hg-ls-h2-tight: -0.055em; /* "What students told me." (-2.43 at 44) */
+  --hg-fs-arrow: 32px;
+  --hg-lh-arrow: 50px;
+  --hg-fs-quote-mark: 30px;
+  --hg-lh-quote-mark: 24px;
+  --hg-lh-quote: 22px;
+  --hg-lh-note: 22px;
+
+  /* corners */
+  --hg-radius-card: 32px;
+  --hg-radius-snap: 15px; /* 14.72 in Figma */
+  --hg-radius-tag: 3px;
+  --hg-radius-stat-tag: 0 11px 11px 0;
+  --hg-radius-panel: 28px; /* 27.6 in Figma */
+  --hg-radius-track: 6px;
+  --hg-radius-track-thin: 5px;
+  --hg-radius-split: 8px;
+  --hg-radius-quote: 15px; /* 14.72 in Figma */
+  --hg-radius-logo: 8px;
+  --hg-radius-pill: 999px;
+
+  /* lines */
+  --hg-hairline: 1px; /* 0.92 in Figma */
+
+  /* shadows */
+  --hg-shadow-phone-intro: 0 30px 80px -20px rgba(60, 40, 150, 0.35);
+  --hg-shadow-neu: 10px 10px 20px rgba(24, 25, 27, 0.18), -10px -10px 20px rgba(255, 255, 255, 0.95);
+  --hg-shadow-quote: 0 7px 33px rgba(102, 86, 138, 0.12);
+
+  min-height: 100vh;
+  background: var(--hg-bg);
+  color: var(--hg-ink);
+  font-family: var(--font-onest), system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+@media (max-width: 699.98px) {
+  .page {
+    --hg-hero-pad: 10px;
+    --hg-radius-card: 24px;
+  }
+}
