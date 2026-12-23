@@ -522,6 +522,66 @@
   --hg-radius-ds-tile: 22.08px;
   --hg-radius-ds-word: 21.43px;
 
+  /* What I still need to test (Figma 3022:557) */
+  --hg-test-w: 828px;
+  --hg-test-text: #24232b;
+  --hg-test-card: #f6f3fa;
+  --hg-test-card-w: 736px;
+  --hg-test-card-pad: 25.8px;
+  --hg-test-card-gap: 29px;
+  --hg-test-gap: 16.6px;
+  --hg-radius-test: 20.24px;
+  --hg-fs-h3: clamp(26px, 1.2rem + 0.9vw, 32px); /* "First test plan", 32/35 */
+  --hg-lh-h3: 1.094;
+  --hg-ls-h3: -0.056em; /* -1.8px at 32 */
+  /* What I'd carry forward (Figma 3115:451) */
+  --hg-carry-w: 782px;
+  --hg-carry-gap: 22.1px;
+  --hg-lh-carry: 29px;
+  /* Thanks (Figma 3136:454) */
+  --hg-thanks-top: clamp(80px, 9vw, 130px); /* 48 below the section + 82 inside the frame */
+  --hg-thanks-ink: #24242e;
+  --hg-thanks-gap: 9px;
+  --hg-thanks-buddy: 56px;
+  --hg-fs-thanks: clamp(20px, 1rem + 0.6vw, 24px);
+  /* Footer (Figma 3137:7706) */
+  --hg-footer-top: clamp(56px, 5.8vw, 84px);
+  --hg-footer-bottom: 15px;
+  --hg-footer-h: 543px;
+  --hg-footer-bg: #eae6f3;
+  --hg-footer-ink: #ffffff;
+  --hg-footer-veil: linear-gradient(
+    180deg,
+    rgba(247, 246, 250, 0.91) 0%,
+    rgba(241, 235, 244, 0.64) 45%,
+    rgba(215, 209, 219, 0.56) 51%,
+    rgba(179, 172, 184, 0.47) 57%,
+    rgba(128, 120, 134, 0.38) 64%,
+    rgba(93, 85, 100, 0.34) 67%,
+    rgba(48, 39, 56, 0.3) 70%,
+    rgba(30, 25, 39, 0.55) 85%,
+    rgba(23, 20, 32, 0.79) 100%
+  );
+  /* Not in Figma: white text over the light veil measured 1.3-3.7:1, so a
+     soft dusk scrim sits behind the bottom-left text block only */
+  --hg-footer-scrim: radial-gradient(ellipse 72% 78% at 16% 78%, rgba(30, 25, 39, 0.7) 0%, rgba(30, 25, 39, 0.5) 45%, rgba(30, 25, 39, 0) 100%);
+  --hg-footer-scrim-sm: linear-gradient(0deg, rgba(30, 25, 39, 0.82) 0%, rgba(30, 25, 39, 0.68) 55%, rgba(30, 25, 39, 0.45) 70%, rgba(30, 25, 39, 0) 90%);
+  --hg-footer-pad: clamp(24px, 5vw, 72px);
+  --hg-footer-pad-b: clamp(32px, 7.5vw, 107px); /* links sit 107 above the bottom */
+  --hg-footer-role-gap: 3px;
+  --hg-footer-about-gap: 46px;
+  --hg-footer-links-gap: 10px;
+  --hg-footer-link-gap: 36px;
+  --hg-footer-btn: #24242e;
+  --hg-footer-btn-edge: rgba(255, 255, 255, 0.32); /* below 700, where the pill sits on the scrim */
+  --hg-footer-btn-h: 48px;
+  --hg-footer-btn-pad: 0 23px;
+  --hg-fs-footer-name: clamp(34px, 1.6rem + 1.6vw, 48px);
+  --hg-fs-footer-about: 14px;
+  --hg-lh-footer-about: 24px;
+  --hg-ls-footer-about: 0.02em;
+  --hg-radius-footer: 25.76px;
+
   min-height: 100vh;
   background: var(--hg-bg);
   color: var(--hg-ink);

@@ -20,3 +20,12 @@ export const bricolageExtraBold = Bricolage_Grotesque({
   variable: "--font-bricolage-800",
   display: "swap",
 });
+
+// "Thanks for reading till the end!" is the page's only Bricolage Light
+// (Figma 3136:483); the global Bricolage load starts at 400.
+export const bricolageLight = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: "300",
+  variable: "--font-bricolage-300",
+  display: "swap",
+});

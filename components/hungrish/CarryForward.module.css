@@ -1,0 +1,27 @@
+/* What I'd carry forward (Figma 3115:451): centred heading over a 782px
+   left-aligned column; paragraphs are separated by one blank 29px line. */
+
+.inner {
+  width: min(var(--hg-carry-w), 100%);
+  margin: 0 auto;
+}
+
+/* Figma sets this heading with 0 tracking (the other headings are tighter) */
+.title {
+  text-align: center;
+  letter-spacing: 0;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hg-lh-carry);
+  margin-top: var(--hg-carry-gap);
+  color: var(--hg-ink);
+  font-size: var(--hg-fs-lead);
+  line-height: var(--hg-lh-carry);
+}
+
+.text p {
+  margin: 0;
+}

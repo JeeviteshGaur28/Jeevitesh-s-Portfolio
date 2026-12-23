@@ -1,0 +1,183 @@
+/* Footer (Figma 3137:7706): 1128x543 card, content anchored to the bottom
+   (links end 107px above it), button on the right beside the location. */
+
+.wrap {
+  margin: var(--hg-footer-top) 0 var(--hg-footer-bottom);
+  padding: 0 var(--hg-gutter);
+}
+
+.footer {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: min(var(--hg-col), 100%);
+  min-height: var(--hg-footer-h);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: var(--hg-radius-footer);
+  background: var(--hg-footer-bg);
+  color: var(--hg-footer-ink);
+}
+
+.photo {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 30%; /* Figma crop: hills only in the bottom ~15% */
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hg-footer-scrim), var(--hg-footer-veil);
+}
+
+.content {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "id ."
+    "about cta"
+    "links .";
+  align-content: end;
+  padding: var(--hg-footer-pad);
+  padding-bottom: var(--hg-footer-pad-b);
+}
+
+.id {
+  grid-area: id;
+}
+
+/* Bricolage Medium 48 */
+.name {
+  margin: 0;
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-footer-name);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.role {
+  margin: var(--hg-footer-role-gap) 0 0;
+  font-size: var(--hg-fs-body);
+  line-height: 20px;
+}
+
+/* Onest Regular 14/24, 0.3 tracking */
+.about {
+  grid-area: about;
+  margin: var(--hg-footer-about-gap) 0 0;
+  font-size: var(--hg-fs-footer-about);
+  line-height: var(--hg-lh-footer-about);
+  letter-spacing: var(--hg-ls-footer-about);
+}
+
+.links {
+  grid-area: links;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--hg-footer-link-gap);
+  margin: var(--hg-footer-links-gap) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 16px links get a 44px tall hit area without moving the row */
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -12px 0;
+  color: inherit;
+  font-size: var(--hg-fs-body);
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.links a:focus-visible,
+.next:focus-visible {
+  outline: 2px solid var(--hg-footer-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.cta {
+  grid-area: cta;
+  align-self: end;
+  margin-top: var(--hg-footer-about-gap);
+}
+
+/* Onest SemiBold 16 on the dark pill */
+.next {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hg-space-s);
+  min-height: var(--hg-footer-btn-h);
+  padding: var(--hg-footer-btn-pad);
+  border-radius: var(--hg-radius-pill);
+  background: var(--hg-footer-btn);
+  color: var(--hg-footer-ink);
+  font-size: var(--hg-fs-body);
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.next svg {
+  transition: transform 200ms var(--hg-ease-out);
+}
+
+.next:hover svg {
+  transform: translateX(3px);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .next svg {
+    transition: none;
+  }
+}
+
+@media (max-width: 699.98px) {
+  .footer {
+    min-height: 480px;
+  }
+
+  .veil {
+    background: var(--hg-footer-scrim-sm), var(--hg-footer-veil);
+  }
+
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "id" "about" "links" "cta";
+    padding-bottom: var(--hg-footer-pad);
+  }
+
+  .about {
+    margin-top: 28px;
+  }
+
+  .cta {
+    margin-top: 24px;
+  }
+
+  .next {
+    box-shadow: inset 0 0 0 1px var(--hg-footer-btn-edge);
+  }
+}

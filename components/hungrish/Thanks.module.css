@@ -1,0 +1,26 @@
+/* Thanks (Figma 3136:454): Bricolage Light 24 with the winking buddy */
+
+.thanks {
+  margin-top: var(--hg-thanks-top);
+  padding: 0 var(--hg-gutter);
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hg-thanks-gap);
+  margin: 0;
+  color: var(--hg-thanks-ink);
+  font-family: var(--font-bricolage-300), var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-thanks);
+  font-weight: 300;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.buddy {
+  width: var(--hg-thanks-buddy);
+  height: auto;
+}

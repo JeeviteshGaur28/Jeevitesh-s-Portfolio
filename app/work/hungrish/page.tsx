@@ -15,7 +15,11 @@ import { FeatureOverview } from "@/components/hungrish/FeatureOverview";
 import { Decisions } from "@/components/hungrish/Decisions";
 import { Boundaries } from "@/components/hungrish/Boundaries";
 import { DesignSystem } from "@/components/hungrish/DesignSystem";
-import { bricolageExtraBold, onest } from "@/components/hungrish/fonts";
+import { NextTest } from "@/components/hungrish/NextTest";
+import { CarryForward } from "@/components/hungrish/CarryForward";
+import { Thanks } from "@/components/hungrish/Thanks";
+import { Footer } from "@/components/hungrish/Footer";
+import { bricolageExtraBold, bricolageLight, onest } from "@/components/hungrish/fonts";
 import tokens from "@/components/hungrish/tokens.module.css";
 
 const TITLE = "Hungrish — Case Study";
@@ -42,7 +46,7 @@ export const metadata: Metadata = {
 // 2982:2760 top to bottom (see components/hungrish/CLAUDE.md).
 export default function HungrishCaseStudy() {
   return (
-    <div className={`${onest.variable} ${bricolageExtraBold.variable} ${tokens.page}`}>
+    <div className={`${onest.variable} ${bricolageExtraBold.variable} ${bricolageLight.variable} ${tokens.page}`}>
       <HeroIntro />
       <HeroCtas />
       <main id="content">
@@ -60,7 +64,11 @@ export default function HungrishCaseStudy() {
         <Decisions />
         <Boundaries />
         <DesignSystem />
+        <NextTest />
+        <CarryForward />
+        <Thanks />
       </main>
+      <Footer />
     </div>
   );
 }

@@ -1,0 +1,39 @@
+/* What I still need to test (Figma 3022:557): centred 828 column, then a
+   736px lavender card. */
+
+.inner {
+  width: min(var(--hg-test-w), 100%);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.title {
+  letter-spacing: var(--hg-ls-bound-head);
+}
+
+/* Onest Regular 16/23 */
+.body {
+  margin: var(--hg-test-gap) 0 0;
+  color: var(--hg-test-text);
+  font-size: var(--hg-fs-body);
+  line-height: var(--hg-lh-body-2);
+}
+
+.card {
+  width: min(var(--hg-test-card-w), 100%);
+  margin: var(--hg-test-card-gap) auto 0;
+  padding: var(--hg-test-card-pad);
+  border-radius: var(--hg-radius-test);
+  background: var(--hg-test-card);
+}
+
+/* Bricolage Medium 32/35, -1.8 tracking */
+.cardTitle {
+  margin: 0;
+  color: var(--hg-heading);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-h3);
+  font-weight: 500;
+  line-height: var(--hg-lh-h3);
+  letter-spacing: var(--hg-ls-h3);
+}
