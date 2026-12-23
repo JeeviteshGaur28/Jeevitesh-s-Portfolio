@@ -30,12 +30,17 @@ import styles from "./ScreensShowcase.module.css";
     turns the ring and the page stays still; anywhere else the page scrolls
     (through Lenis) as usual. One notch = one screen; the ring glides with
     the wheel, then settles on a whole screen.
-  - Nobody gets caught by accident: the ring only takes a gesture that starts
-    after a 200ms pause in wheeling, while at least 85% of the section is in
-    view and the page is not still gliding. A gesture keeps the owner it
-    started with, so a page scroll that slides the ring under the pointer
-    keeps moving the page, and a ring gesture that reaches screen 1 or 27
-    stops there; the next gesture moves the page.
+  - The ring answers every time: a gesture that starts after a 200ms pause
+    in wheeling, with the pointer inside the oval and at least 60% of the
+    section in view where the page's glide will settle, turns it (a glide
+    heading past the ring is a fast scroll passing through). Taking it stops the page's leftover Lenis
+    glide and eases the section to the top of the window. (It used to refuse
+    a gesture while the page was still gliding, or under 85% in view, so
+    after scrolling back to it the ring often seemed dead.)
+  - A gesture keeps the owner it started with, so a fast page scroll that
+    slides the ring under the pointer keeps moving the page, and a ring
+    gesture that reaches screen 1 or 27 stops there; the next gesture moves
+    the page.
   - Scrolling is the only control: no dragging, clicking, arrows or autoplay.
 
   Touch
@@ -60,7 +65,7 @@ const SCREENS = [
   "Pick your apps",
   "Notifications",
   "All set",
-  "Home, evening",
+  "This week",
   "The pop-up",
   "The pop-up in a real app",
   "Thinking",
@@ -83,7 +88,7 @@ const src = (i: number) => `/images/hungrish/screens/${String(i + 1).padStart(2,
 const AR = 402 / 874; // the app's screen frame
 const NOTCH_PX = 100; // one wheel notch (Chrome / Edge / Firefox in px mode) = one screen
 const GESTURE_GAP_MS = 200; // a pause this long starts a new gesture
-const MIN_IN_VIEW = 0.85; // of the section, before the ring may take a gesture
+const MIN_IN_VIEW = 0.6; // of the section, before the ring may take a gesture
 const SETTLE_IDLE_MS = 140;
 const GLIDE_S = 0.5;
 const SETTLE_S = 0.45;
@@ -333,9 +338,15 @@ export function ScreensShowcase() {
           const y = yy / (yy < 0 ? G.oval.up : G.oval.down);
           return x * x + y * y <= 1;
         };
-        const inView = () => {
+        // share of the section in view once the page's Lenis glide ends: a
+        // glide that will carry the ring off screen is a scroll passing
+        // through; one settling onto the ring is not
+        const inViewWhenSettled = () => {
+          const lenis = getLenis();
+          const shift = lenis?.isScrolling ? lenis.targetScroll - window.scrollY : 0;
           const r = section.getBoundingClientRect();
-          const seen = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+          const t = r.top - shift;
+          const seen = Math.min(t + r.height, window.innerHeight) - Math.max(t, 0);
           return seen / r.height;
         };
         let owner: "ring" | "page" = "page";
@@ -354,11 +365,19 @@ export function ScreensShowcase() {
               !e.ctrlKey && // pinch zoom
               !(dir > 0 && target >= N - 1) &&
               !(dir < 0 && target <= 0) &&
-              !lenis?.isScrolling &&
-              inView() >= MIN_IN_VIEW &&
+              inViewWhenSettled() >= MIN_IN_VIEW &&
               inOval(e.clientX, e.clientY)
                 ? "ring"
                 : "page";
+            if (owner === "ring") {
+              // stop the page's leftover glide, then bring the whole ring into view
+              lenis?.reset();
+              const top = section.getBoundingClientRect().top;
+              if (Math.abs(top) > 2) {
+                if (lenis) lenis.scrollTo(window.scrollY + top, { duration: 0.5 });
+                else window.scrollTo({ top: window.scrollY + top, behavior: "smooth" });
+              }
+            }
           }
           if (owner !== "ring") return; // Lenis scrolls the page
           e.preventDefault();
