@@ -388,6 +388,13 @@
   --hg-feat-sub-gap: 10px;
   --hg-feat-stage-gap: 27px; /* paragraph to the bowl, the stage's top item */
   --hg-feat-stack-w: 420px;
+  /* below 960 the collage scales: Figma px / 1008 (the stage width) in cqw */
+  --hg-feat-pad-sm: clamp(18px, 4vw, 32px);
+  --hg-feat-card-pad-cq: 1.458cqw; /* 14.7 */
+  --hg-feat-col-gap-cq: 1.587cqw; /* 16 */
+  --hg-radius-feat-card-cq: 2.008cqw; /* 20.24 */
+  --hg-radius-feat-shot-cq: 1.095cqw; /* 11.04 */
+  --hg-feat-shadow-sm: 0 4px 12px rgba(40, 36, 60, 0.1);
   --hg-ls-feat-head: -0.075em; /* -3.3px at 44 */
   --hg-fs-feat-sub: 14px;
   --hg-lh-feat-sub: 21px;
@@ -427,7 +434,21 @@
   --hg-dec-link-top: 56px;
   --hg-dec-tile-pad-sm: 24px;
   --hg-dec-phone-w-sm: 340px;
-  --hg-fs-dec-numeral-sm: clamp(96px, 30vw, 180px);
+  --hg-fs-dec-numeral-sm: clamp(84px, 24vw, 180px);
+  /* below 960: phone beside the copy (Decisions.module.css) */
+  --hg-dec-numeral-foot-sm: -0.06em;
+  --hg-dec-phone-inset-x: 10px; /* phone to the tile's side edge and to the copy */
+  --hg-dec-phone-inset-b: 14px; /* phone bottom above the tile's bottom */
+  --hg-dec-text-pad-sm: clamp(18px, 4vw, 36px) clamp(14px, 3vw, 32px) clamp(18px, 4vw, 36px) 0;
+  --hg-dec-text-pad-sm-l: clamp(18px, 4vw, 36px) 0 clamp(18px, 4vw, 36px) clamp(14px, 3vw, 32px);
+  --hg-fs-dec-head-sm: clamp(19px, 4.6vw, 34px);
+  --hg-lh-dec-head-sm: 1.15;
+  --hg-fs-dec-body-sm: clamp(13px, 3.3vw, 17px);
+  --hg-lh-dec-body-sm: 1.45;
+  --hg-dec-pill-pad-sm: 6px 10px;
+  --hg-radius-dec-pill-sm: 14px;
+  --hg-fs-dec-pill-sm: 12px;
+  --hg-lh-dec-pill-sm: 16px;
   --hg-ls-dec: -0.02em;
   --hg-lh-dec-body: 28px;
   --hg-lh-chip: 20px;
@@ -591,6 +612,11 @@
   --hg-btt-shadow: 0 6px 18px rgba(31, 27, 36, 0.12);
   --hg-btt-hover-shadow: 0 10px 22px rgba(117, 100, 216, 0.35);
 
+  /* persona overlay (phones / tablets) */
+  --hg-sheet-top: 16px;
+  --hg-sheet-scrim: rgba(31, 27, 36, 0.55);
+  --hg-sheet-blur: 6px;
+
   min-height: 100vh;
   background: var(--hg-bg);
   color: var(--hg-ink);
@@ -598,9 +624,53 @@
   overflow-x: clip;
 }
 
+/* Design system below 960: the two-column bento (DesignSystem.module.css)
+   needs smaller tiles. Dense design-system text is 12px (root CLAUDE.md). */
+@media (max-width: 959.98px) {
+  .page {
+    --hg-ds-board-sm: 560px;
+    --hg-ds-gap: 10px;
+    --hg-ds-tile-pad: 14px;
+    --hg-ds-type-pad: 16px;
+    --hg-ds-label-top: 14px;
+    --hg-ds-buddy: 64px;
+    --hg-ds-bar-w: 12px;
+    --hg-ds-bars-top: 18px;
+    --hg-ds-bars-h: 72px;
+    --hg-ds-radius-box-w: 28px;
+    --hg-ds-radius-box-h: 26px;
+    --hg-ds-radius-pill-w: 44px;
+    --hg-ds-btn-h: 38px;
+    --hg-ds-btn2-h: 38px;
+    --hg-ds-chip-pad: 4px 9px;
+    --hg-ds-ink-size: 64px;
+    --hg-ds-ink-radius: 12px;
+    --hg-ds-pair-w: 34px;
+    --hg-ds-pair-box-h: 34px;
+    --hg-ds-pair-radius: 9px;
+    --hg-ds-word-h: 76px;
+    --hg-ds-word-pad: 16px 20px;
+    --hg-ds-word-mascot: 44px;
+    --hg-ds-colour-h: 380px;
+    --hg-ds-swatch-pad: 14px;
+    --hg-ds-illus-sm: 150px;
+    --hg-ds-home-inset-sm: calc(18.22% + 18px); /* Figma's inset + 18 */
+    --hg-ds-home-scale-sm: 1.15; /* the phone's left edge then just meets the tile's */
+    --hg-fs-ds-type: 48px;
+    --hg-fs-ds-weight: 18px;
+    --hg-fs-ds-word: 26px;
+    --hg-fs-ds-btn: 12px;
+    --hg-fs-ds-dense: 12px;
+    --hg-lh-ds-dense: 16px;
+  }
+}
+
 @media (max-width: 699.98px) {
   .page {
     --hg-hero-pad: 10px;
+    /* wider side margins on phones for every section below the hero
+       (16 before); the hero card keeps its 10 */
+    --hg-gutter: 24px;
     --hg-radius-card: 24px;
   }
 }

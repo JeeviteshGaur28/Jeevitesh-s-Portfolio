@@ -70,9 +70,28 @@
   }
 }
 
+/* One column on phones. The four rows share two grid columns (subgrid), so
+   the numbers right-align against one line and every dark tag starts on the
+   same left edge and is the same width; the block as a whole is centred. */
 @media (max-width: 559.98px) {
   .stats {
-    grid-template-columns: 1fr;
-    gap: var(--hg-space-s);
+    grid-template-columns: auto auto;
+    justify-content: center;
+    gap: var(--hg-space-s) 0;
+  }
+
+  .stat {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+  }
+
+  .number {
+    justify-self: end;
+  }
+
+  .tag {
+    justify-self: stretch;
   }
 }

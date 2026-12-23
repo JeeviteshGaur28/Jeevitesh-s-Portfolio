@@ -24,15 +24,17 @@ import styles from "./Personas.module.css";
   - The "+" is a real <button aria-expanded>. Opening with it moves focus to
     the "All personas" close pill; closing returns focus to the "+". Esc
     closes. On a strip the same button covers the whole strip.
-  - Below 960 the cards stack and the details open below the photo as an
-    accordion (one open at a time); the "+" turns into a "×".
+  - Below 960 the cards stack and the "+" opens the persona in a full-screen
+    overlay (a modal <dialog>: the same card on top, the details under it, a
+    "×" to close; Esc and a tap outside the card close it too). It replaced an
+    accordion that pushed the page down, so closing meant scrolling back up.
   - Widths are explicit (container-query units), so the details panel is laid
     out once at its final width and only fades in: no text reflow while the
     cards resize. Reduced motion: the same states, without transitions.
 
-  Content: verbatim from the Figma persona frames. The interview excerpt is a
-  placeholder in Figma too ("[Add verified line from interview notes]"); it is
-  shown as a marked placeholder until the designer adds a verified line.
+  Content: verbatim from the Figma persona frames. Figma also has an
+  interview-excerpt placeholder line; the designer asked for it to be left out
+  (2026-12-23) until there is a verified line.
 */
 
 type Signal = { pct: string; label: string };
@@ -121,6 +123,9 @@ export function Personas() {
   const plusRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const closeRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const canHover = useRef(false);
+  const [sheet, setSheet] = useState<number | null>(null);
+  const sheetRef = useRef<HTMLDialogElement>(null);
+  const sheetFrom = useRef<number | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia(HOVER_QUERY);
@@ -154,6 +159,34 @@ export function Personas() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, focusPlus]);
 
+  // Phones and tablets: show the overlay as a modal (focus stays inside,
+  // Esc closes) and stop the page behind it from scrolling.
+  useEffect(() => {
+    const dlg = sheetRef.current;
+    if (sheet === null || !dlg) return;
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+    const root = document.documentElement;
+    const prev = root.style.overflow;
+    root.style.overflow = "hidden";
+    return () => {
+      root.style.overflow = prev;
+    };
+  }, [sheet]);
+
+  const closeSheet = useCallback(() => {
+    const dlg = sheetRef.current;
+    if (dlg?.open) dlg.close();
+  }, []);
+
+  // Fires for the "×", Esc and a tap outside the card alike.
+  const onSheetClose = useCallback(() => {
+    setSheet(null);
+    const i = sheetFrom.current;
+    sheetFrom.current = null;
+    if (i !== null) focusPlus(i);
+  }, [focusPlus]);
+
   const later = useCallback((fn: () => void) => {
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(fn, INTENT_MS);
@@ -175,6 +208,11 @@ export function Personas() {
   const openFromButton = (i: number) => {
     window.clearTimeout(timer.current);
     const row = window.matchMedia(ROW_QUERY).matches;
+    if (!row) {
+      sheetFrom.current = i;
+      setSheet(i);
+      return;
+    }
     if (open === i && (pinned || !row)) {
       // Second click on the same "+" (accordion) closes it.
       setOpen(null);
@@ -245,7 +283,7 @@ export function Personas() {
                         plusRefs.current[i] = el;
                       }}
                       className={styles.plus}
-                      aria-expanded={open === i}
+                      aria-expanded={open === i || sheet === i}
                       aria-controls={detailsId}
                       aria-label={
                         open === i ? `Close ${p.name.split(",")[0]}'s profile` : `Show ${p.name.split(",")[0]}'s full profile`
@@ -280,46 +318,7 @@ export function Personas() {
                         </button>
                       </div>
 
-                      <dl className={styles.facts}>
-                        <div>
-                          <dt>Situation</dt>
-                          <dd>{p.situation}</dd>
-                        </div>
-                        <div>
-                          <dt>What they do</dt>
-                          <dd>{p.does}</dd>
-                        </div>
-                        <div>
-                          <dt>What they want</dt>
-                          <dd>{p.wants}</dd>
-                        </div>
-                        <div>
-                          <dt>What frustrates them</dt>
-                          <dd>{p.frustrates}</dd>
-                        </div>
-                      </dl>
-
-                      <div className={styles.evidence}>
-                        <p className={styles.evidenceLabel}>Research signals · all survey respondents</p>
-                        <ul className={styles.signals}>
-                          {p.signals.map((sig) => (
-                            <li key={sig.label}>
-                              <span className={styles.pct}>{sig.pct}</span>
-                              <span className={styles.sigLabel}>{sig.label}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className={styles.need}>
-                        <p className={styles.needLabel}>What Hungrish should offer</p>
-                        <p className={styles.needText}>{p.need}</p>
-                      </div>
-
-                      {/* PLACEHOLDER (also in Figma): the designer will add a verified interview line. */}
-                      <p className={styles.excerpt} data-placeholder="true">
-                        Interview excerpt · [Add verified line from interview notes]
-                      </p>
+                      <PersonaDetails p={p} />
                       </div>
                     </div>
                   </div>
@@ -328,11 +327,94 @@ export function Personas() {
             })}
           </div>
         </Reveal>
+        <dialog
+          ref={sheetRef}
+          className={styles.sheet}
+          aria-labelledby="persona-sheet-name"
+          onClose={onSheetClose}
+          onClick={(e) => {
+            // a tap on the dim area around the card (the dialog itself) closes
+            if (e.target === e.currentTarget) closeSheet();
+          }}
+        >
+          {sheet !== null && (
+            <div className={styles.sheetCard}>
+              <div className={styles.sheetHero}>
+                <Image
+                  src={PERSONAS[sheet].photo}
+                  alt={PERSONAS[sheet].alt}
+                  fill
+                  sizes="min(480px, 100vw)"
+                  className={styles.sheetImg}
+                />
+                <div className={styles.sheetSummary}>
+                  <h3 id="persona-sheet-name" className={styles.name}>
+                    {PERSONAS[sheet].name}
+                  </h3>
+                  <p className={styles.cardContext}>{PERSONAS[sheet].context}</p>
+                </div>
+              </div>
+              <div className={styles.sheetBody}>
+                <PersonaDetails p={PERSONAS[sheet]} />
+              </div>
+            </div>
+          )}
+          <button type="button" className={styles.sheetClose} onClick={closeSheet} aria-label="Close profile">
+            <svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true" focusable="false">
+              <path d="M6 6l16 16M22 6L6 22" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+          </button>
+        </dialog>
+
         <Reveal as="p" variant="fade" delay={0.45} className={styles.note}>
           Fictional profiles · Stock photos for illustration only; models are not participants. Survey figures apply
           to all 50 respondents.
         </Reveal>
       </div>
     </section>
+  );
+}
+
+/** The facts, signals and offer: shared by the desktop details
+    panel and the phone/tablet overlay. */
+function PersonaDetails({ p }: { p: Persona }) {
+  return (
+    <>
+      <dl className={styles.facts}>
+        <div>
+          <dt>Situation</dt>
+          <dd>{p.situation}</dd>
+        </div>
+        <div>
+          <dt>What they do</dt>
+          <dd>{p.does}</dd>
+        </div>
+        <div>
+          <dt>What they want</dt>
+          <dd>{p.wants}</dd>
+        </div>
+        <div>
+          <dt>What frustrates them</dt>
+          <dd>{p.frustrates}</dd>
+        </div>
+      </dl>
+
+      <div className={styles.evidence}>
+        <p className={styles.evidenceLabel}>Research signals · all survey respondents</p>
+        <ul className={styles.signals}>
+          {p.signals.map((sig) => (
+            <li key={sig.label}>
+              <span className={styles.pct}>{sig.pct}</span>
+              <span className={styles.sigLabel}>{sig.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className={styles.need}>
+        <p className={styles.needLabel}>What Hungrish should offer</p>
+        <p className={styles.needText}>{p.need}</p>
+      </div>
+    </>
   );
 }

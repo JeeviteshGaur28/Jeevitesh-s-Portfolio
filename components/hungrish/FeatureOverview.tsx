@@ -8,11 +8,14 @@ import styles from "./FeatureOverview.module.css";
   cards with crops of the prototype screens, two line illustrations and the
   desk scene. At ≥960 the stage is a 5-track grid (339 | 20 | 291 | 26 | 326
   at 1440, as fr) and every offset is a percentage of its own column, so
-  the collage keeps the Figma proportions as it scales. Below 960 the cards
-  stack and the two small illustrations are dropped.
+  the collage keeps the Figma proportions as it scales. Below 960 the same
+  collage keeps scaling like one image (its padding and corners switch to
+  container units); only the heading and intro stay at a readable size. The
+  card captions would be ~4px there, so they are visually hidden (still read
+  out by screen readers).
 
-  Added copy (content rule: AI and detection are prototype-only): a short
-  note under the panel. Flagged in the build log for the designer.
+  The prototype-only note that used to sit under the panel was removed at
+  the designer's request (2026-12-23).
 */
 
 export function FeatureOverview() {
@@ -86,10 +89,6 @@ export function FeatureOverview() {
             </div>
           </div>
         </div>
-        <p className={styles.note}>
-          Screens from the Figma prototype. The suggestion is scripted; there is no real AI or detection of
-          delivery-app use.
-        </p>
       </div>
     </section>
   );

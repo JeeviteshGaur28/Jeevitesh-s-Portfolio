@@ -317,7 +317,7 @@ export function HeroIntro() {
                     <path d="M12.5 7H1.5M1.5 7L6.5 2M1.5 7L6.5 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
-                Back
+                <span className={styles.backLabel}>Back</span>
               </button>
               <span ref={r.logo} className={styles.logo}>
                 <span className={styles.logoTile}><BuddyUse /></span>

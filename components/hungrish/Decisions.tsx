@@ -26,7 +26,15 @@ type Decision = {
   title: string;
   body: string;
   solves: string;
-  phone: { src: string; w: number; h: number; box: [number, number, number, number]; alt: string };
+  phone: {
+    src: string;
+    w: number;
+    h: number;
+    box: [number, number, number, number];
+    /** the phone itself inside the export (shadow excluded): left, top, width, height as fractions */
+    vis: [number, number, number, number];
+    alt: string;
+  };
   callout?: Callout;
 };
 
@@ -43,6 +51,7 @@ const DECISIONS: Decision[] = [
       w: 866,
       h: 1347,
       box: [-36.7, -19.4, 576.5, 897.1],
+      vis: [0.1975, 0.0802, 0.6224, 0.784],
       alt: "Prototype: over a delivery app's home screen, a Hungrish card asks “Hungry, or something else?” with “Actually hungry”, “Something else” and “Just let me order”.",
     },
   },
@@ -58,6 +67,7 @@ const DECISIONS: Decision[] = [
       w: 865,
       h: 1346,
       box: [573.2, -12, 576.4, 896.9],
+      vis: [0.1769, 0.0921, 0.6428, 0.7682],
       alt: "Prototype: the buddy says “This looks more like boredom than hunger”, listing the signals behind the guess, with “Yes, that’s it” and “Not quite, let me pick”.",
     },
     callout: { label: "You can correct it", chip: [478, 708], line: [632, 728.5, 782, 703.8] },
@@ -74,6 +84,7 @@ const DECISIONS: Decision[] = [
       w: 710,
       h: 1191,
       box: [50.6, 0, 473.4, 793.8],
+      vis: [0.0915, 0.0705, 0.7873, 0.8724],
       alt: "Prototype: a ten-minute pause timer at 07:18, “Let it pass like a wave”, with the buddy saying “You don’t have to fight it. Just notice if it gets softer.”",
     },
   },
@@ -89,6 +100,7 @@ const DECISIONS: Decision[] = [
       w: 865,
       h: 1346,
       box: [562.1, -25.8, 576.4, 896.9],
+      vis: [0.1561, 0.0743, 0.6809, 0.7897],
       alt: "Prototype: “What feels right now?” with three equal options: wait 10 minutes, take a 2-minute break, or order anyway.",
     },
     callout: { label: "Based on your check-ins", chip: [432, 708], line: [615, 727, 713, 496.8] },
@@ -105,6 +117,7 @@ const DECISIONS: Decision[] = [
       w: 1079,
       h: 1286,
       box: [-37.5, -10.9, 719, 857],
+      vis: [0.0927, 0.0264, 0.7776, 0.8694],
       alt: "Prototype: a follow-up asking “How’s the craving now?”, and the weekly view “Your week” showing seven late cravings, four of them boredom.",
     },
   },
@@ -145,13 +158,29 @@ export function Decisions() {
                   {d.n}
                 </span>
                 <div className={styles.tile} aria-hidden="true" />
-                <div className={styles.phone} style={{ marginLeft: cq(x), marginTop: cq(y), width: cq(w), marginBottom: cq(FRAME_H - y - h) }}>
+                <div
+                  className={styles.phone}
+                  style={
+                    {
+                      marginLeft: cq(x),
+                      marginTop: cq(y),
+                      width: cq(w),
+                      marginBottom: cq(FRAME_H - y - h),
+                      // below 960 the phone is sized from its visible part (Decisions.module.css)
+                      "--vl": d.phone.vis[0],
+                      "--vt": d.phone.vis[1],
+                      "--vw": d.phone.vis[2],
+                      "--vh": d.phone.vis[3],
+                      "--ar": (d.phone.w / d.phone.h).toFixed(4),
+                    } as React.CSSProperties
+                  }
+                >
                   <Image
                     src={d.phone.src}
                     alt={d.phone.alt}
                     width={d.phone.w}
                     height={d.phone.h}
-                    sizes="(max-width: 959px) 340px, 577px"
+                    sizes="(max-width: 959px) 440px, 577px"
                     className={styles.phoneImg}
                   />
                 </div>

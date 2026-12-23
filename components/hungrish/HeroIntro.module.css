@@ -607,12 +607,54 @@
 }
 
 @media (max-width: 699.98px) {
+  /* one row: back circle + logo on the left, the byline on the right */
   .nav {
+    grid-template-columns: minmax(0, 1fr) auto;
+    justify-items: stretch;
+    column-gap: 10px;
     padding: 14px 14px 0;
   }
 
+  .nav > nav {
+    display: none;
+  }
+
   .navStart {
-    justify-content: space-between;
+    gap: 10px;
+  }
+
+  /* Back becomes a 44px circle with just the arrow (the label stays as the
+     aria-label "Back to home") */
+  .back {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    gap: 0;
+  }
+
+  .backLabel {
+    display: none;
+  }
+
+  .back .btnChip {
+    background: transparent;
+    color: var(--hg-btn-chip);
+  }
+
+  .logo {
+    gap: 5px;
+    font-size: 20px;
+  }
+
+  .logoTile {
+    width: 27px;
+    height: 27px;
+  }
+
+  .byline {
+    display: block;
+    font-size: 13px;
   }
 
   /* the section dial / sheet (SectionNav) covers navigation on phones */
@@ -633,10 +675,36 @@
     display: none;
   }
 
+  /* smaller chips in one row: the first at the far left, the last at the
+     far right, the middle one centred between them */
   .chips {
     left: 12px;
     right: 12px;
     bottom: 14px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .chips .chip {
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 374.98px) {
+  .byline {
+    font-size: 12px;
+  }
+
+  .chips {
+    left: 8px;
+    right: 8px;
+  }
+
+  .chips .chip {
+    padding: 4px 7px;
+    font-size: 11px;
   }
 }
 

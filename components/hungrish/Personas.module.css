@@ -427,13 +427,6 @@
   line-height: var(--hg-lh-persona-value);
 }
 
-.excerpt {
-  margin: 0;
-  color: var(--hg-muted-2);
-  font-size: var(--hg-fs-small);
-  line-height: var(--hg-lh-small);
-}
-
 /* Qualification under the panel (from the persona frames): Onest 13/19 */
 .note {
   margin: var(--hg-space-sm) 0 0;
@@ -519,43 +512,11 @@
     display: none;
   }
 
-  /* Accordion: grid rows 0fr -> 1fr */
+  /* The details open in the overlay below (.sheet) instead of under the
+     card, so the page never grows and nothing has to be scrolled back. */
   .details,
   .card[data-state="open"] .details {
-    position: static;
-    display: grid;
-    grid-template-rows: 0fr;
-    width: auto;
-    overflow: visible;
-    border-radius: 0;
-    background: none;
-    transform: none;
-  }
-
-  .details {
-    transition:
-      grid-template-rows var(--hg-persona-ms) var(--hg-ease-out),
-      opacity var(--hg-persona-fade-ms) ease,
-      visibility 0s var(--hg-persona-ms);
-  }
-
-  .card[data-state="open"] .details {
-    grid-template-rows: 1fr;
-    transition:
-      grid-template-rows var(--hg-persona-ms) var(--hg-ease-out),
-      opacity var(--hg-persona-ms) ease,
-      visibility 0s;
-  }
-
-  .detailsInner {
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  .detailsBody {
-    margin-top: var(--hg-persona-gap);
-    border-radius: var(--hg-radius-persona-details);
-    background: var(--hg-persona-details);
+    display: none;
   }
 }
 
@@ -570,7 +531,125 @@
   }
 }
 
+/* ---- phone / tablet overlay (opened by the "+" below 960) ----
+   A modal <dialog> over a dimmed page: the persona's card as it is in the
+   list (photo + glass name), the details under it, a fixed "×" top right. */
+.sheet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--hg-sheet-top) var(--hg-gutter) var(--hg-sheet-top);
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: transparent;
+  color: var(--hg-ink);
+}
+
+.sheet::backdrop {
+  background: var(--hg-sheet-scrim);
+  -webkit-backdrop-filter: blur(var(--hg-sheet-blur));
+  backdrop-filter: blur(var(--hg-sheet-blur));
+}
+
+.sheetCard {
+  display: grid;
+  gap: var(--hg-persona-gap);
+  width: min(100%, var(--hg-persona-w-sm));
+  margin: 0 auto;
+  padding: var(--hg-persona-pad);
+  border-radius: var(--hg-radius-persona);
+  background: var(--hg-persona-panel);
+  animation: hgSheetIn var(--hg-persona-ms) var(--hg-ease-out) both;
+}
+
+.sheetHero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: var(--hg-persona-ratio-sm);
+  padding: 0 var(--hg-space-sm) var(--hg-space-m);
+  overflow: hidden;
+  border-radius: var(--hg-radius-persona);
+}
+
+.sheetImg {
+  z-index: -1;
+  object-fit: cover;
+}
+
+.sheetSummary {
+  padding: var(--hg-persona-pad);
+  border: var(--hg-hairline) solid var(--hg-persona-glass-edge);
+  border-radius: var(--hg-radius-persona-glass);
+  background: var(--hg-persona-glass);
+  -webkit-backdrop-filter: blur(var(--hg-persona-blur));
+  backdrop-filter: blur(var(--hg-persona-blur));
+}
+
+.sheetSummary p {
+  margin: var(--hg-space-2xs) 0 0;
+}
+
+.sheetBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hg-space-s);
+  padding: var(--hg-persona-details-pad);
+  border-radius: var(--hg-radius-persona-details);
+  background: var(--hg-persona-details);
+}
+
+/* fixed, so it stays reachable while the details scroll; lined up with the
+   card's top-right corner (the card is centred, at most 480 wide) */
+.sheetClose {
+  position: fixed;
+  top: calc(var(--hg-sheet-top) + var(--hg-persona-pad) + var(--hg-space-s));
+  right: calc((100% - min(100% - 2 * var(--hg-gutter), var(--hg-persona-w-sm))) / 2 + var(--hg-persona-pad) + var(--hg-space-s));
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--hg-persona-plus-sm);
+  height: var(--hg-persona-plus-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--hg-radius-pill);
+  background: var(--hg-persona-btn);
+  color: var(--hg-persona-btn-ink);
+  cursor: pointer;
+  animation: hgSheetFade var(--hg-persona-ms) ease both;
+}
+
+.sheetClose:focus-visible {
+  outline: 2px solid var(--hg-accent);
+  outline-offset: 2px;
+}
+
+@keyframes hgSheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+}
+
+@keyframes hgSheetFade {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .sheetCard,
+  .sheetClose {
+    animation: none;
+  }
+
   .card,
   .photo,
   .summary,

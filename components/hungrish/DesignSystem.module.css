@@ -678,39 +678,75 @@ ul.buddies {
   }
 }
 
-/* ---------- below 960: stack ---------- */
+/* ---------- below 960: a two-column bento ----------
+   Instead of one long stack, the tiles keep pairing up side by side, like
+   the desktop board: the text-heavy tiles (font, ink tiles, wordmark, the
+   palette) span both columns, and each half-width tile pairs with an image
+   tile (spacing | illustration, actions | home phone, contrast | navigation).
+   All the wrapper rows become display: contents so every tile is a direct
+   item of one grid. Sizes for the small tiles come from the <960 token
+   overrides in tokens.module.css. */
 
 @media (max-width: 959.98px) {
   .board {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "type type"
+      "screens screens"
+      "buddies buddies"
+      "spacing illus"
+      "actions home"
+      "ink ink"
+      "contrast nav"
+      "word word"
+      "colour colour";
     gap: var(--hg-ds-gap);
-    max-width: 560px;
+    max-width: var(--hg-ds-board-sm);
     margin-inline: auto;
   }
 
   .band1,
   .band2,
+  .left,
+  .right,
   .row2a,
   .row2b,
+  .stack,
   .row2c {
-    display: flex;
-    flex-direction: column;
-    gap: var(--hg-ds-gap);
-    min-height: 0;
-  }
-
-  .left,
-  .right {
     display: contents;
   }
 
-  .type,
-  .ink,
-  .row2c > .tile {
-    min-height: 0;
+  /* .board prefix: beats the desktop ".band1 > .type { grid-column }" rules */
+  .board .type { grid-area: type; min-height: 0; }
+  .board .screens { grid-area: screens; }
+  .board .buddies { grid-area: buddies; }
+  .board .spacing { grid-area: spacing; }
+  .board .illus { grid-area: illus; }
+  .board .actions { grid-area: actions; }
+  .board .home { grid-area: home; }
+  .board .ink { grid-area: ink; min-height: 0; }
+  .board .contrast { grid-area: contrast; }
+  .board .nav { grid-area: nav; }
+  .board .wordmark { grid-area: word; }
+  .board .colour { grid-area: colour; }
+
+  /* font: the five weights in two columns so the tile stays short */
+  .typeLabel {
+    padding-top: var(--hg-ds-label-top);
   }
 
-  .row2a > .tile {
-    min-height: var(--hg-ds-row-h);
+  .weights {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 var(--hg-space-m);
+    margin-top: var(--hg-space-s) !important;
+    padding-bottom: var(--hg-ds-label-top) !important;
+  }
+
+  .weights li {
+    min-height: 0;
+    padding: var(--hg-space-3xs) 0;
   }
 
   .screensImg {
@@ -724,32 +760,127 @@ ul.buddies {
   }
 
   .buddies li {
-    width: min(var(--hg-ds-buddy), 30%);
+    width: var(--hg-ds-buddy);
+  }
+
+  /* spacing: bars and radii shrink to the half-width tile */
+  .bars {
+    gap: var(--hg-space-3xs);
+  }
+
+  .barValue,
+  .radiusLabel,
+  .margin {
+    font-size: var(--hg-fs-ds-dense);
+  }
+
+  .radii {
+    flex-wrap: wrap;
+    gap: var(--hg-space-s);
+  }
+
+  .illus {
+    justify-content: space-between;
   }
 
   .illusImg {
-    width: min(182px, 100%);
+    width: min(100%, var(--hg-ds-illus-sm));
+    margin: auto;
+  }
+
+  /* actions: same order, labels may wrap inside the buttons */
+  .actionDemo {
+    margin-top: var(--hg-space-sm);
+  }
+
+  .secondaryBtn {
+    margin-top: var(--hg-space-s);
+    padding: var(--hg-space-3xs) var(--hg-space-s);
+    font-size: var(--hg-fs-ds-btn);
+    text-align: center;
+  }
+
+  .textLink {
+    margin-top: var(--hg-space-sm);
+    font-size: var(--hg-fs-ds-btn);
+  }
+
+  .chips {
+    gap: var(--hg-space-2xs);
+    margin-top: var(--hg-space-sm);
+  }
+
+  .chip {
+    font-size: var(--hg-fs-ds-btn);
+    white-space: normal;
+    text-align: center;
   }
 
   .home {
-    width: min(247px, 100%);
-    min-height: var(--hg-ds-home-h);
-    margin-inline: auto;
+    min-height: 0;
+  }
+
+  /* The lavender panel starts further in from the left and the hand + phone
+     is drawn bigger (a transform from its bottom-right corner, so the row
+     height and the tiles beside it don't change): the phone rises out of
+     the panel's left edge and just over its top. */
+  .homePanel {
+    margin-left: var(--hg-ds-home-inset-sm);
+  }
+
+  .homeImg {
+    transform: scale(var(--hg-ds-home-scale-sm));
+    transform-origin: right bottom;
+  }
+
+  /* ink tiles: one row of six across the full width */
+  .inkRow {
+    column-gap: var(--hg-space-2xs);
+    margin: var(--hg-space-s) 0 var(--hg-space-sm) !important;
+  }
+
+  /* contrast: swatch beside three short lines that may wrap */
+  .pairs {
+    gap: var(--hg-space-s);
+    margin-top: var(--hg-space-sm) !important;
+  }
+
+  .pairRow {
+    gap: var(--hg-space-2xs);
+  }
+
+  .pairBox {
+    font-size: var(--hg-fs-ds-btn);
+  }
+
+  .pairText {
+    font-size: var(--hg-fs-ds-dense);
+    line-height: var(--hg-lh-ds-dense);
+  }
+
+  .pairRatio {
+    font-size: var(--hg-fs-small);
+    line-height: var(--hg-lh-ds-dense);
+  }
+
+  /* centred in the tile, which is as tall as the contrast tile beside it */
+  .tabBars {
+    gap: var(--hg-space-s);
+    margin: auto 0;
   }
 
   .nav .caption {
-    margin-top: 16px;
+    margin-top: var(--hg-space-sm);
+    font-size: var(--hg-fs-ds-dense);
+    line-height: var(--hg-lh-ds-dense);
   }
 
-  .tabBars {
-    max-width: 320px;
+  .ink .caption {
+    font-size: var(--hg-fs-ds-dense);
+    line-height: var(--hg-lh-ds-dense);
   }
 
   .colour {
     min-height: var(--hg-ds-colour-h);
-  }
-
-  .wordmark {
-    order: 0;
   }
 }

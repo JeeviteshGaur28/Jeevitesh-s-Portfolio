@@ -159,8 +159,9 @@
     min-height: 480px;
   }
 
+  /* the designer's call: the plain photo on phones, no veil or scrim */
   .veil {
-    background: var(--hg-footer-scrim-sm), var(--hg-footer-veil);
+    display: none;
   }
 
   .content {

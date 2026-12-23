@@ -6,8 +6,9 @@ import styles from "./BackToTop.module.css";
 
 // Fixed back-to-top circle, bottom centre. Copied from
 // components/shipturtle/BackToTop.tsx (its anchor is hard-coded there).
-// Appears (fade + rise 8px) once "The problem" reaches the top of the
-// viewport and stays for the rest of the page.
+// Appears (fade + rise 8px) as soon as the hero has scrolled away (the
+// Snapshot reaches the top of the viewport, like ShipTurtle's first section)
+// and stays for the rest of the page.
 
 export function BackToTop() {
   const reduced = useReducedMotion();
@@ -17,7 +18,7 @@ export function BackToTop() {
     let frame = 0;
     const check = () => {
       frame = 0;
-      const about = document.getElementById("problem");
+      const about = document.getElementById("snapshot");
       setShown(!!about && about.getBoundingClientRect().top <= 0);
     };
     const onScroll = () => {

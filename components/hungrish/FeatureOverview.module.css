@@ -130,34 +130,47 @@
   margin: -4% 0 0 60.4%;
 }
 
-.note {
-  margin: var(--hg-space-sm) 0 0;
-  color: var(--hg-muted-2);
-  font-size: var(--hg-fs-small);
-  line-height: var(--hg-lh-small-2);
-}
-
+/* ---- below 960: the desktop collage, scaled like one image ----
+   The stage keeps its 5-track grid and percentage offsets; everything
+   inside it that was a fixed px size switches to container units of the
+   1008px Figma stage, so the whole collage shrinks in proportion. */
 @media (max-width: 959.98px) {
   .content {
-    padding: var(--hg-space-xl) var(--hg-space-m);
+    padding: var(--hg-feat-pad-sm);
   }
 
+  /* the desktop's 6px spare track on the right is dropped, so the collage
+     sits exactly centred in the panel */
   .stage {
-    grid-template-columns: minmax(0, var(--hg-feat-stack-w));
-    justify-content: center;
-    gap: var(--hg-space-m);
-    margin-top: var(--hg-space-xl);
+    grid-template-columns: 339fr 20fr 291fr 26fr 326fr;
+    container-type: inline-size;
+    margin-top: var(--hg-space-m);
   }
 
-  .col1,
-  .col2,
-  .col3 {
-    grid-column: 1;
-    margin: 0;
+  .col1 {
+    gap: var(--hg-feat-col-gap-cq);
   }
 
-  .bowl,
-  .hand {
-    display: none;
+  .card {
+    position: relative;
+    padding: var(--hg-feat-card-pad-cq);
+    border-radius: var(--hg-radius-feat-card-cq);
+    box-shadow: var(--hg-feat-shadow-sm);
+  }
+
+  .shot {
+    border-radius: var(--hg-radius-feat-shot-cq);
+  }
+
+  /* visually hidden at this size (~4px); still read out by screen readers */
+  .caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
   }
 }

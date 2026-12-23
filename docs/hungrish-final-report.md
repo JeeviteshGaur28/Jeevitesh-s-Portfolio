@@ -12,7 +12,7 @@ All 20 sections of Figma frame `2982:2760`, in order, plus the page chrome:
 | 2 | Snapshot | Reveal |
 | 3 | The problem → the solution | animation A (scroll scrub) |
 | 4–6 | Research approach, survey, quotes | Reveal |
-| 7 | User personas | animation B (expanding cards, accordion below 960) |
+| 7 | User personas | animation B (expanding cards ≥960; full-screen overlay below 960) |
 | 8 | Insights | Reveal |
 | 9 | Supporting work (3 cards) | static, card only (designer will add the opened view) |
 | 10 | How might we | animation C (typing) |
@@ -103,3 +103,21 @@ Plus the final commit with the OG image, this report and the CLAUDE.md update.
 ## To look at it
 Stop anything on port 3000, then `npm run dev` and open http://localhost:3000/work/hungrish (add `?intro=1` to replay
 the intro). If the dev server shows unstyled pages after the production builds, delete `.next/` first.
+
+## Mobile pass (2026-12-23, after the overnight build)
+
+At the designer's request: wider phone margins (24px), smaller hero chips pinned left and right, research
+stats aligned on one edge, persona overlay instead of the accordion, "Space to reflect" scaled like an image,
+decisions side by side, the design system in two columns, the plain footer photo on phones, and back to top
+from the Snapshot on. All of it is below 960 except back to top.
+
+Still open from it: with the plain photo, the footer's white text on phones measures about 1.8:1 at the
+lightest pixel behind it (AA needs 4.5:1, or 3:1 for the large name). Options: dark text over the sky, or
+bring back a light veil.
+
+Second mobile round (same day): back circle + logo + byline in the hero nav, bigger decision phones, the home
+phone popping out of its panel, the collage centred. Removed at the designer's request on all widths: the
+persona interview-excerpt placeholder and the "Screens from the Figma prototype…" note under "Space to reflect".
+With that note gone, "Space to reflect" no longer says the AI and detection are prototype-only (a content rule
+in components/hungrish/CLAUDE.md); the hero and the decisions still describe the AI as a suggestion.
+
