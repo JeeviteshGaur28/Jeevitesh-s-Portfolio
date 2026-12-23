@@ -94,10 +94,12 @@ the root `*.png`/`*.md` files (other than this one) are review screenshots and r
 
 ### Project cards (`components/home/FeaturedProjects.tsx`)
 - `PROJECTS` order is the order on the page **and** the "View other projects" chain on each case study
-  (`NextProject` links to the next entry, wrapping around). Current order: ShipTurtle, Vasna, Kuldhara,
-  Buried in the Crowd.
-- Only the first four entries render: the grid is two hard-coded `<ProjectRow>`s (`PROJECTS[0..3]`). A fifth
-  project needs another row (keep the count even).
+  (`NextProject` links to the next entry, wrapping around). Current order: Hungrish, ShipTurtle, Vasna,
+  Kuldhara (VR), Buried in the Crowd.
+- The skill tiles (`SKILLS`) are filter buttons. With none picked, the first four entries show; picking one
+  shows every entry whose `skills` list contains it (so Buried in the Crowd appears only under its skills,
+  e.g. Systems Design). Picking it again clears the filter. Rows of two are built from the result; an odd
+  count gets an empty cell (`data-project-empty`, hidden below 1024).
 - Each card's art is its own `<XxxImage>` component, switched in `ProjectImage` by `id`. Absolutely
   positioned collage layers need `data-*` hooks plus `<1024` rules in `home-responsive.css`; a single
   full-bleed `object-cover` image needs neither.

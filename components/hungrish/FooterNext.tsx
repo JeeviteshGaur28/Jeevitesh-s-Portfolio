@@ -5,8 +5,8 @@ import { PROJECTS } from "@/components/home/FeaturedProjects";
 import styles from "./Footer.module.css";
 
 // "View next project" (Figma 3136:489): the next readable entry in the
-// homepage's PROJECTS list, as ShipTurtle's NextProject does. Hungrish is
-// not in that list yet, so it wraps to the first project.
+// homepage's PROJECTS list, as ShipTurtle's NextProject does (Hungrish is
+// first there, so this is ShipTurtle).
 const THIS_PAGE = "/work/hungrish";
 // The page's own --hg-bg, for the covering panel of the page transition.
 const LEAVING_BG = "#FFFFFF";

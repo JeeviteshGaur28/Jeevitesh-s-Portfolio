@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { motion } from "framer-motion";
@@ -64,9 +64,13 @@ const SKILLS = [
   "User research",
   "Game Design",
   "wireframing & prototyping",
-];
+] as const;
+type Skill = (typeof SKILLS)[number];
 
-function SkillsRow() {
+// The skill tiles filter the cards. With none picked the grid shows the
+// first four PROJECTS (Buried in the Crowd only appears through its skills).
+// Clicking the picked tile again clears the filter.
+function SkillsRow({ active, onPick }: { active: Skill | null; onPick: (skill: Skill) => void }) {
   return (
     <motion.div
       data-skills-row
@@ -82,16 +86,31 @@ function SkillsRow() {
           <p className="whitespace-nowrap font-bricolage text-[15px] font-medium text-[#18191B] dark:text-[#EFF0F1]">SKILLS</p>
         </div>
         <div data-skill-tags className="flex flex-wrap items-center gap-[8px]">
-          {SKILLS.map((skill) => (
-            <div
-              key={skill}
-              className="flex shrink-0 items-center justify-center rounded-[20px] border-[0.8px] border-black bg-[#FDFDFD] px-[14px] py-[10px] dark:border-[#EFF0F1] dark:bg-[#18191B]"
-            >
-              <p className="whitespace-nowrap font-outfit text-[14px] capitalize tracking-[0.2px] text-[#050505] dark:text-[#EFF0F1]">
-                {skill}
-              </p>
-            </div>
-          ))}
+          {SKILLS.map((skill) => {
+            const on = active === skill;
+            return (
+              <button
+                key={skill}
+                type="button"
+                aria-pressed={on}
+                aria-controls="featured-project-grid"
+                onClick={() => onPick(skill)}
+                className={`flex shrink-0 items-center justify-center rounded-[20px] border-[0.8px] px-[14px] py-[10px] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FE5B2A] ${
+                  on
+                    ? "border-[#18191B] bg-[#18191B] dark:border-[#EFF0F1] dark:bg-[#EFF0F1]"
+                    : "border-black bg-[#FDFDFD] hover:bg-[#EFF0F1] dark:border-[#EFF0F1] dark:bg-[#18191B] dark:hover:bg-[#26272A]"
+                }`}
+              >
+                <p
+                  className={`whitespace-nowrap font-outfit text-[14px] capitalize tracking-[0.2px] ${
+                    on ? "text-[#EFF0F1] dark:text-[#18191B]" : "text-[#050505] dark:text-[#EFF0F1]"
+                  }`}
+                >
+                  {skill}
+                </p>
+              </button>
+            );
+          })}
         </div>
       </div>
     </motion.div>
@@ -171,6 +190,18 @@ function ShipTurtleImage() {
   return (
     <img
       src="/images/projects/shipturtle-laptop.jpg"
+      alt=""
+      className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+    />
+  );
+}
+
+// Hungrish: one full-bleed photo (two phones on stone), object-cover. The
+// 1536x1024 source is close to the 570x375 slot, so the crop is slight.
+function HungrishImage() {
+  return (
+    <img
+      src="/images/projects/hungrish-thumbnail.jpg"
       alt=""
       className="pointer-events-none absolute inset-0 h-full w-full object-cover"
     />
@@ -265,7 +296,7 @@ function BuriedImage() {
 }
 
 export type Project = {
-  id: "shipturtle" | "kuldhara" | "vasna" | "buried";
+  id: "hungrish" | "shipturtle" | "kuldhara" | "vasna" | "buried";
   title: string;
   description: string;
   tags: string[];
@@ -277,11 +308,26 @@ export type Project = {
   bgColor: string;
   // CSS background of the case study's own full-screen intro, if it has one.
   introBackground?: string;
+  // The skill tiles this project shows up under.
+  skills: Skill[];
 };
 
 // Order = order on the page (rows of two), and also the "View other
 // projects" chain on each case study (NextProject links to the next one).
+// With no skill picked, only the first four show.
 export const PROJECTS: Project[] = [
+  {
+    id: "hungrish",
+    title: "Hungrish",
+    description: "A card inside delivery apps, after 10 PM, that asks \u2018Hungry, or something else?\u2019",
+    tags: ["Mobile app", "UI/UX", "Interaction design"],
+    team: "solo",
+    cta: "read",
+    href: "/work/hungrish",
+    // The page's own --hg-bg (components/hungrish/tokens.module.css).
+    bgColor: "#FFFFFF",
+    skills: ["UI/UX design", "User research", "wireframing & prototyping"],
+  },
   {
     id: "shipturtle",
     title: "ShipTurtle Vendor Onboarding",
@@ -294,6 +340,7 @@ export const PROJECTS: Project[] = [
     // The page's own --st-bg (components/shipturtle/Hero.module.css).
     bgColor: "#ECECEC",
     introBackground: INTRO_BACKGROUND,
+    skills: ["UI/UX design", "wireframing & prototyping"],
   },
   {
     id: "vasna",
@@ -304,6 +351,7 @@ export const PROJECTS: Project[] = [
     cta: "read",
     href: "/work/vasna",
     bgColor: "#193C3C",
+    skills: ["Game Design", "User research"],
   },
   {
     id: "kuldhara",
@@ -315,6 +363,7 @@ export const PROJECTS: Project[] = [
     cta: "read",
     href: "/work/kuldhara",
     bgColor: "#FFF9F0",
+    skills: ["AR/VR design"],
   },
   {
     id: "buried",
@@ -326,6 +375,7 @@ export const PROJECTS: Project[] = [
     cta: "read",
     href: "/work/buried-in-the-crowd",
     bgColor: "#E9E4D7",
+    skills: ["Systems Design", "User research"],
   },
 ];
 
@@ -333,6 +383,7 @@ export const PROJECTS: Project[] = [
 // hover-reveal pill below so the pill's own DOM position (and therefore its
 // stacking + hover target) is unchanged.
 function ProjectImage({ id }: { id: Project["id"] }) {
+  if (id === "hungrish") return <HungrishImage />;
   if (id === "shipturtle") return <ShipTurtleImage />;
   if (id === "kuldhara") return <KuldharaImage />;
   if (id === "vasna") return <VasnaImage />;
@@ -374,7 +425,9 @@ function ProjectCard({ project, className }: { project: Project; className?: str
   );
 }
 
-function ProjectRow({ projects }: { projects: [Project, Project] }) {
+// A row of two; a filter that leaves an odd count gets an empty second cell
+// (hidden below 1024, where the cards stack).
+function ProjectRow({ projects }: { projects: Project[] }) {
   return (
     <motion.div
       data-project-row
@@ -386,7 +439,11 @@ function ProjectRow({ projects }: { projects: [Project, Project] }) {
       transition={revealTransition}
     >
       <ProjectCard project={projects[0]} className="border-[0.8px] border-[#c3c4c8]" />
-      <ProjectCard project={projects[1]} className="border-b-[0.8px] border-r-[0.8px] border-t-[0.8px] border-[#c3c4c8]" />
+      {projects[1] ? (
+        <ProjectCard project={projects[1]} className="border-b-[0.8px] border-r-[0.8px] border-t-[0.8px] border-[#c3c4c8]" />
+      ) : (
+        <div data-project-empty aria-hidden className="border-b-[0.8px] border-r-[0.8px] border-t-[0.8px] border-[#c3c4c8] bg-[#EFF0F1] dark:bg-[#18191B]" />
+      )}
     </motion.div>
   );
 }
@@ -400,16 +457,25 @@ export function FeaturedProjects() {
     PROJECTS.forEach((p) => router.prefetch(p.href));
   }, [router]);
 
+  const [skill, setSkill] = useState<Skill | null>(null);
+  const shown = skill ? PROJECTS.filter((p) => p.skills.includes(skill)) : PROJECTS.slice(0, 4);
+  const rows: Project[][] = [];
+  for (let i = 0; i < shown.length; i += 2) rows.push(shown.slice(i, i + 2));
+
   return (
     <section id="featured-projects" className="relative bg-[#EFF0F1] dark:bg-[#18191B]">
       <div data-home-frame className="relative mx-auto max-w-[1440px] px-[96px]">
         <HeadingRow />
-        <SkillsRow />
+        <SkillsRow active={skill} onPick={(s) => setSkill((cur) => (cur === s ? null : s))} />
         <PlusDivider />
-        <ProjectRow projects={[PROJECTS[0], PROJECTS[1]]} />
-        <PlusDivider />
-        <ProjectRow projects={[PROJECTS[2], PROJECTS[3]]} />
-        <PlusDivider />
+        <div id="featured-project-grid" aria-live="polite">
+          {rows.map((row) => (
+            <div key={`${skill ?? "all"}-${row.map((p) => p.id).join("-")}`}>
+              <ProjectRow projects={row} />
+              <PlusDivider />
+            </div>
+          ))}
+        </div>
         <Loadout />
       </div>
     </section>

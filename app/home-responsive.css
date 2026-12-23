@@ -206,6 +206,10 @@
     grid-template-columns: minmax(0, 1fr) !important;
   }
 
+  [data-project-empty] {
+    display: none;
+  }
+
   [data-project-row] > [data-project-card]:nth-child(2) {
     border-left-width: 0.8px !important;
     border-top-width: 0 !important;
@@ -488,7 +492,7 @@
     gap: 8px !important;
   }
 
-  [data-skill-tags] > div {
+  [data-skill-tags] > button {
     padding: 8px 11px !important;
   }
 

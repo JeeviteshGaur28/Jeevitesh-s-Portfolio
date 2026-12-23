@@ -5,8 +5,8 @@
 - **Figma:** file `bKSmzVXlqS87cEn1PQGlar`, case study frame `2982:2760` ("Hungrish Case Study", page `2901:10238`), 1440px wide, about 19,537px tall (rescanned 2026-12-23; the designer edits it live, so rescan before building). Content column is 1128px wide at x 156. Longer variant `3009:7961` is not used.
 - **App screens (export source only):** section `2836:2434` ("Hungrish", 402×874 screens). It is not the case study layout.
 - **One-line description** (metadata, landing card): "A card inside delivery apps, after 10 PM, that asks 'Hungry, or something else?'"
-- **Landing card:** title "Hungrish", tags Mobile app · UI/UX · Interaction design, team solo, card art: MP4 thumb with a still poster (see Assets).
-- **Status:** built on branch `hungrish-case-study` (2026-12-23), all 20 sections plus chrome, not merged or deployed. The build log (`docs/hungrish-build-log.md`) and final report (`docs/hungrish-final-report.md`) list what still needs the designer. All values now live in `tokens.module.css`; the token tables below are the original brief and are not kept in sync.
+- **Landing card:** title "Hungrish", tags Mobile app · UI/UX · Interaction design, team solo, card art: `public/images/projects/hungrish-thumbnail.jpg` (the designer's Thumbnail.png, two phones on stone), preview `previews/hungrish.webp`. First card on the landing page. The MP4 hover thumb was dropped.
+- **Status:** built on branch `hungrish-case-study` (2026-12-23), all 20 sections plus chrome; merged to `main` and deployed with the landing card (2026-12-23). The build log (`docs/hungrish-build-log.md`) and final report (`docs/hungrish-final-report.md`) list what still needs the designer. All values now live in `tokens.module.css`; the token tables below are the original brief and are not kept in sync.
 
 ## Scope for this work
 - Work only in `app/work/hungrish/`, `components/hungrish/` and `public/images/hungrish/`.
