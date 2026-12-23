@@ -58,7 +58,7 @@ export function FeatureOverview() {
               </div>
 
               <div className={styles.col2}>
-                <img src="/images/hungrish/ill-bowl.svg" alt="" width={184} height={184} className={styles.bowl} />
+                <img src="/images/hungrish/ill-bowl.svg" alt="" width={184} height={184} loading="lazy" className={styles.bowl} />
                 <figure className={`${styles.card} ${styles.cardLilac}`}>
                   <Image
                     src="/images/hungrish/feature-pause.webp"
@@ -78,9 +78,10 @@ export function FeatureOverview() {
                   alt="Illustration: the buddy dozing on a desk by a night window, beside a lamp, books and chai."
                   width={326}
                   height={324}
+                  loading="lazy"
                   className={styles.desk}
                 />
-                <img src="/images/hungrish/ill-hand.svg" alt="" width={157} height={157} className={styles.hand} />
+                <img src="/images/hungrish/ill-hand.svg" alt="" width={157} height={157} loading="lazy" className={styles.hand} />
               </div>
             </div>
           </div>

@@ -147,7 +147,7 @@ export function ProblemSolution() {
               className={a.live ? `${styles.buddy} ${styles.buddyLive}` : styles.buddy}
               style={a.live ? { x: a.x, y: a.y, scale: a.pop, opacity: a.pop } : undefined}
             >
-              <img src="/images/hungrish/buddy-calm.svg" alt="" width={68} height={68} className={styles.buddyImg} />
+              <img src="/images/hungrish/buddy-calm.svg" alt="" width={68} height={68} loading="lazy" className={styles.buddyImg} />
             </motion.span>
           </div>
 

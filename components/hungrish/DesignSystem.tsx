@@ -237,7 +237,7 @@ export function DesignSystem() {
             <div className={styles.right}>
               <p className={styles.wordmark}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- tiny local SVG */}
-                <img src={`${IMG}mascot.svg`} alt="" width={61} height={61} className={styles.mascot} />
+                <img src={`${IMG}mascot.svg`} alt="" width={61} height={61} loading="lazy" className={styles.mascot} />
                 hungrish
               </p>
               <div className={`${styles.tile} ${styles.tileWhite} ${styles.colour}`}>

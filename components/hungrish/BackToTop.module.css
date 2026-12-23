@@ -1,0 +1,60 @@
+/* Copied from components/shipturtle/BackToTop.module.css with --hg- colours. */
+/* Fixed, bottom 24px, horizontally centred. */
+
+.wrap {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 41;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 8px);
+  transition: opacity 250ms ease, transform 250ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 250ms;
+}
+
+.wrap[data-shown] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity 250ms ease, transform 250ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+}
+
+/* 48px white circle, soft shadow, up arrow. */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--hg-ds-tile-edge);
+  border-radius: 50%;
+  background: var(--hg-bg);
+  box-shadow: var(--hg-btt-shadow);
+  color: var(--hg-ink);
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+
+.top:focus-visible {
+  outline: 2px solid var(--hg-accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .top:hover {
+    border-color: var(--hg-accent);
+    background: var(--hg-accent);
+    box-shadow: var(--hg-btt-hover-shadow);
+    color: var(--hg-bg);
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap,
+  .wrap[data-shown],
+  .top {
+    transition: none;
+  }
+}

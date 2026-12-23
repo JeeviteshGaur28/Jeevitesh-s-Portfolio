@@ -324,11 +324,11 @@ export function HeroIntro() {
                 hungrish
               </span>
             </div>
-            <nav aria-label="Case study sections">
+            <nav aria-label="Case study">
               <ul ref={r.sections} className={styles.sections}>
-                <li><a href="#overview" aria-current="true">Overview</a></li>
+                <li><a href="#snapshot" aria-current="true">Overview</a></li>
                 <li><a href="#research">Research</a></li>
-                <li><a href="#product">Product</a></li>
+                <li><a href="#features">Product</a></li>
               </ul>
             </nav>
             <p ref={r.byline} className={styles.byline}>Jeevitesh Gaur · 2026</p>

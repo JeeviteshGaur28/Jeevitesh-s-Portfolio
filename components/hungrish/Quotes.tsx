@@ -19,7 +19,7 @@ export function Quotes() {
   return (
     <section id="quotes" className={`${s.section} ${styles.section}`} aria-labelledby="hg-quotes-title">
       <div className={`${s.inner} ${styles.panel}`}>
-        <img src="/images/hungrish/quotes-people.svg" alt="" width={911} height={497} className={styles.people} />
+        <img src="/images/hungrish/quotes-people.svg" alt="" width={911} height={497} loading="lazy" className={styles.people} />
 
         <Reveal as="h2" variant="ink" id="hg-quotes-title" className={`${s.title} ${styles.title}`}>
           What students told me.

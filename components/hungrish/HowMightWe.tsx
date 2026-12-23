@@ -96,9 +96,28 @@ export function HowMightWe() {
     );
     io.observe(el);
 
+    // A jump or fast fling can cross the heading without it ever
+    // intersecting (ratio 0 -> 0), so the observer never fires; a scroll
+    // check catches that and shows the finished sentence.
+    let sweep = 0;
+    const onScroll = () => {
+      if (started || sweep) return;
+      sweep = requestAnimationFrame(() => {
+        sweep = 0;
+        if (!started && el.getBoundingClientRect().bottom < 0) {
+          started = true;
+          io.disconnect();
+          finish();
+        }
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     return () => {
       io.disconnect();
+      window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(sweep);
       window.clearTimeout(tail);
     };
   }, []);

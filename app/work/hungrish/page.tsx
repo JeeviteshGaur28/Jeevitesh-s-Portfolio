@@ -19,6 +19,8 @@ import { NextTest } from "@/components/hungrish/NextTest";
 import { CarryForward } from "@/components/hungrish/CarryForward";
 import { Thanks } from "@/components/hungrish/Thanks";
 import { Footer } from "@/components/hungrish/Footer";
+import { BackToTop } from "@/components/hungrish/BackToTop";
+import { SectionNav } from "@/components/hungrish/SectionNav";
 import { bricolageExtraBold, bricolageLight, onest } from "@/components/hungrish/fonts";
 import tokens from "@/components/hungrish/tokens.module.css";
 
@@ -69,6 +71,8 @@ export default function HungrishCaseStudy() {
         <Thanks />
       </main>
       <Footer />
+      <BackToTop />
+      <SectionNav />
     </div>
   );
 }
