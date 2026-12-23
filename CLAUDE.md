@@ -143,7 +143,8 @@ jeeviteshgaur28@gmail.com.
 ### Top chrome, shared by every case study (`components/CaseStudyChrome.tsx`)
 One look everywhere, in landing-page colours (not a case study's tokens). Change it there, never per page.
 - `CaseStudyNav`: the "Available for work" bar (mailto link), fixed top centre (top right below 600px),
-  44px tall, frosted glass (`#EFF0F1` at 72% + 16px blur), dark "Email me !" chip (envelope only below
+  the landing nav pill's size (56px, 60 on touch, 8px padding, radii 28 / 20) and its liquid glass (shared
+  `GlassFilter` / `useLiquidGlass`), centred on the back button, dark "Email me !" chip (envelope only below
   460px). Shows after 100px of scroll, or with `revealAfter="<id>"` once that element has scrolled away
   (Hungrish: `hg-hero-end`, ShipTurtle: `st-hero`). Always mounted; hidden = transparent + `visibility: hidden`.
 - `BackCircle`: the round back button (44px, ink `#18191B`, arrow only, no glass, aria-label "Back to home").

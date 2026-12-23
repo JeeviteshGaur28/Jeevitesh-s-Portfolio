@@ -337,13 +337,74 @@
   }
 }
 
+/* ---------- Phones: a lighter top bar ----------
+   PORTFOLIO at the left and the theme switch at the right edge, both
+   smaller, with clear room between them so the row reads as a header and
+   not as part of the hero. The email / LinkedIn / Behance circles shrink
+   to 34px but keep a 44px tap area: a clear 5px border around the glass
+   still takes taps. The glass layers sit inside that border (they fill the
+   padding box), so the circle clips its own bent backdrop and the ::after
+   carries the outer shadow. 24px side margins, as in the hero. */
+
 @media (max-width: 767.98px) {
   .header {
-    padding-inline: 20px;
+    --round: 44px;
+    padding-inline: 24px;
   }
 
   .brand {
-    font-size: 23px;
+    font-size: 19px;
+  }
+
+  .actions {
+    gap: 0;
+  }
+
+  .round {
+    border: 5px solid transparent;
+    overflow: visible;
+    box-shadow: none;
+  }
+
+  .round::before {
+    clip-path: circle(50%);
+  }
+
+  .round::after {
+    box-shadow: var(--glass-rim), var(--glass-shell);
+  }
+
+  .round > svg,
+  .round > img {
+    scale: 0.85;
+  }
+
+  .round:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* The switch at 46 x 27 (0.86 of its 53.84 x 31), its tap area still
+     44px tall. */
+  .toggleSlot {
+    width: 46px;
+    height: 27px;
+    margin-left: 6px;
+  }
+
+  .toggleSlot > button {
+    transform: scale(0.86);
+  }
+
+  .toggleSlot > button::before {
+    inset: -10px -4px;
+  }
+
+  /* The switch's track and knob are drawn on 93 x 70 graphics (room for
+     their shadows) and the knob's is shifted 22px left in light mode, over
+     the Behance circle, where it took that circle's taps. Only the switch's
+     own box and its tap area above answer taps. */
+  .toggleSlot svg {
+    pointer-events: none;
   }
 }
 
@@ -355,14 +416,6 @@
 
   .link {
     padding: 0 12px;
-  }
-
-  .actions {
-    gap: 6px;
-  }
-
-  .toggleSlot {
-    margin-left: 4px;
   }
 }
 

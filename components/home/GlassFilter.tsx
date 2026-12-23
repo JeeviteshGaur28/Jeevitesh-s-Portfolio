@@ -15,7 +15,21 @@
 // backdrop reliably, so the header renders this only there; other browsers
 // keep the 3px blur, tint and rim.
 
+import { useEffect, useState } from "react";
+
 export const GLASS_FILTER_ID = "home-liquid-glass";
+
+// True in Chromium only: the browsers where the filter bends the blurred
+// backdrop reliably. Used by the landing header and the case-study bar to
+// add the filter (and render <GlassFilter />) only there.
+export function useLiquidGlass() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const ua = (navigator as Navigator & { userAgentData?: { brands?: { brand: string }[] } }).userAgentData;
+    setOn(!!ua?.brands?.some((b) => b.brand === "Chromium"));
+  }, []);
+  return on;
+}
 
 export function GlassFilter() {
   return (

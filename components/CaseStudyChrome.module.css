@@ -1,36 +1,54 @@
 /* Shared case-study chrome (CaseStudyChrome.tsx). Colours are the landing
-   page's: #EFF0F1 (light bg) for the glass, #18191B (ink) for text and the
-   dark buttons, #C3C4C8 for hairlines, #0059FF (tag blue) for focus. The bar
-   and the back button are both 44px tall and sit 17px from the top, so their
-   centres line up. */
+   page's: its liquid glass for the bar, #18191B (ink) for text and the dark
+   buttons, #0059FF (tag blue) for focus. The back button is 44px tall, 17px
+   from the top; the bar is centred on it. */
 
-/* ---------- "Available for work" bar ---------- */
+/* ---------- "Available for work" bar ----------
+   The landing nav pill's size and corners (HomeHeader.module.css): 8px
+   padding all round, 40px items, so a 56px bar; inner radius = outer radius
+   - padding (28 / 20). On touch the items grow to 44: bar 60, radii 30 / 22.
+   Its glass too: the same tint, rim, shadow and bent backdrop. */
 
 .navWrap {
+  --pad: 8px;
+  --item: 40px;
+  --bar: calc(var(--item) + 2 * var(--pad));
+  --glass-tint: rgba(255, 255, 255, 0.25);
+  --glass-rim:
+    inset 2px 2px 1px 0 rgba(255, 255, 255, 0.5),
+    inset -1px -1px 1px 1px rgba(255, 255, 255, 0.5);
+  --glass-shell: 0 6px 6px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 0, 0, 0.1);
+
   position: fixed;
-  top: 17px;
+  /* centred on the back button: 17 + 44 / 2 = 39 */
+  top: calc(39px - var(--bar) / 2);
   left: 50%;
   z-index: 60;
   width: max-content;
   transform: translateX(-50%);
 }
 
-/* Frosted glass: a slightly grey, see-through fill with a strong blur and a
-   saturation lift, so whatever scrolls underneath turns into soft smears of
-   colour. The hairline and the soft shadow keep it visible on white. */
+@media (hover: none), (pointer: coarse) {
+  .navWrap {
+    --item: 44px;
+  }
+}
+
+/* The landing glass as two layers under the content: ::before is the page
+   behind, blurred 3px and (Chromium) bent by the shared SVG filter; ::after
+   the tint and rim. overflow: hidden keeps the bent backdrop in the pill. */
 .nav {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 10px;
   box-sizing: border-box;
-  height: 44px;
-  padding: 0 4px;
-  border: 0.8px solid rgba(195, 196, 200, 0.6);
-  border-radius: 999px;
-  background: rgba(239, 240, 241, 0.72);
-  -webkit-backdrop-filter: blur(16px) saturate(170%);
-  backdrop-filter: blur(16px) saturate(170%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 24px rgba(24, 25, 27, 0.1);
+  height: var(--bar);
+  padding: var(--pad);
+  border-radius: calc(var(--bar) / 2);
+  box-shadow: var(--glass-shell);
   color: #18191b;
   font-family: var(--font-outfit), system-ui, sans-serif;
   font-size: 15px;
@@ -47,6 +65,30 @@
   transition: opacity 0.35s ease-out, visibility 0s;
 }
 
+.nav::before,
+.nav::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.nav::before {
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.navWrap[data-liquid] .nav::before {
+  filter: url(#home-liquid-glass);
+}
+
+.nav::after {
+  background: var(--glass-tint);
+  box-shadow: var(--glass-rim);
+}
+
 .nav:focus-visible {
   outline: 2px solid #0059ff;
   outline-offset: 3px;
@@ -54,8 +96,8 @@
 
 .avatar {
   flex: none;
-  width: 34px;
-  height: 34px;
+  width: var(--item);
+  height: var(--item);
   border-radius: 50%;
   object-fit: cover;
 }
@@ -77,7 +119,7 @@
   flex: none;
   align-items: center;
   gap: 7px;
-  height: 34px;
+  height: var(--item);
   padding: 0 14px 0 12px;
   border-radius: 999px;
   background: #18191b;
@@ -109,7 +151,7 @@
 @media (max-width: 459px) {
   .email {
     justify-content: center;
-    width: 34px;
+    width: var(--item);
     padding: 0;
   }
 

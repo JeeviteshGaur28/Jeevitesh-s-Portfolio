@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useState, type MouseEvent } from "react";
+import { useState, type MouseEvent } from "react";
 import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import { caveatBold } from "../shipturtle/fonts";
 // Onest is the nav's face in Figma (Hero Section 1582:1729, "Nav Bar");
 // loaded once in the Hungrish fonts file, imported here, not copied.
 import { onest } from "../hungrish/fonts";
-import { GlassFilter } from "./GlassFilter";
+// Only Chromium bends the blurred backdrop through the SVG filter reliably;
+// elsewhere the glass keeps its 3px blur, tint and rim.
+import { GlassFilter, useLiquidGlass } from "./GlassFilter";
 import { ThemeToggle } from "./ThemeToggle";
 import { scrollToSection } from "./scrollToSection";
 import styles from "./HomeHeader.module.css";
@@ -53,17 +55,6 @@ function BehanceIcon() {
       <path d="M30.364 20.0584H35.8537V21.6013H30.364V20.0584ZM24.8633 26.1632C26.0768 25.4905 26.7124 24.4672 26.7124 22.886C26.7124 19.7587 24.7037 19 22.384 19H16V34.6972H22.5629C25.0229 34.6972 27.3316 33.3264 27.3316 30.1385C27.3316 28.1684 26.5281 26.7115 24.8633 26.1632ZM18.9774 21.6778H21.7704C22.8463 21.6778 23.8121 22.0253 23.8121 23.4726C23.8121 24.8051 23.0609 25.3407 21.996 25.3407H18.9774V21.6778ZM22.1556 32.0321H18.9746V27.7093H22.2189C23.5287 27.7093 24.357 28.3437 24.357 29.9504C24.357 31.5316 23.3691 32.0321 22.1556 32.0321ZM38 29.1789C38 25.8157 36.3022 23.0136 33.2313 23.0136C30.2457 23.0136 28.2149 25.6181 28.2149 29.0323C28.2149 32.5708 30.1383 35 33.2313 35C35.573 35 37.0892 33.779 37.8184 31.1745H35.4437C35.185 32.1468 34.1338 32.6569 33.3166 32.6569C31.7371 32.6569 30.9116 31.5858 30.9116 29.7655H37.9807C37.989 29.5774 38 29.3798 38 29.1789ZM30.9116 27.7954C30.9969 26.3003 31.8582 25.3662 33.146 25.3662C34.4998 25.3662 35.1767 26.2875 35.2951 27.7954H30.9116Z" />
     </svg>
   );
-}
-
-// Only Chromium bends the blurred backdrop through the SVG filter reliably
-// (see GlassFilter.tsx); elsewhere the glass keeps its 3px blur, tint and rim.
-function useLiquidGlass() {
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    const ua = (navigator as Navigator & { userAgentData?: { brands?: { brand: string }[] } }).userAgentData;
-    setOn(!!ua?.brands?.some((b) => b.brand === "Chromium"));
-  }, []);
-  return on;
 }
 
 export function HomeHeader() {

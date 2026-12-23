@@ -4,15 +4,17 @@ import { forwardRef, useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useTheme } from "next-themes";
 import { usePageTransition } from "./PageTransition";
+// The landing header's liquid glass, so the bar matches it.
+import { GlassFilter, useLiquidGlass } from "./home/GlassFilter";
 import styles from "./CaseStudyChrome.module.css";
 
 // Fixed chrome shared by every case study, so they all look and behave the
 // same: the "Available for work" bar (the whole bar is the mailto link) and
-// the round back button. Colours come from the landing page (#EFF0F1 glass,
-// #18191B ink), not from any one case study's tokens. Render both OUTSIDE
-// ScaleStage: a transformed ancestor breaks `position: fixed`.
+// the round back button. Colours come from the landing page (its liquid
+// glass, #18191B ink), not from any one case study's tokens. Render both
+// OUTSIDE ScaleStage: a transformed ancestor breaks `position: fixed`.
 
-/** Top of the bar and of the docked back button (both 44px tall). */
+/** Top of the docked back button (44px); the bar is centred on it. */
 const DOCK_TOP = 17;
 /** Without `revealAfter`, the bar shows once the page has scrolled this far. */
 const FADE_IN_AT = 100;
@@ -77,12 +79,13 @@ type NavProps = {
 export function CaseStudyNav({ revealAfter }: NavProps = {}) {
   const past = useScrolledPast(FADE_IN_AT, revealAfter);
   const still = !!useReducedMotion();
+  const liquid = useLiquidGlass();
 
   // Always mounted (so the avatar loads with the page instead of popping in
   // on first show); hidden = transparent + visibility hidden, so it can't be
   // clicked or tabbed to. The fade is CSS (none under reduced motion).
   return (
-    <div className={styles.navWrap}>
+    <div className={styles.navWrap} data-liquid={liquid || undefined}>
       <a
         href="mailto:jeeviteshgaur28@gmail.com"
         className={styles.nav}
@@ -103,6 +106,7 @@ export function CaseStudyNav({ revealAfter }: NavProps = {}) {
           <span className={styles.emailLabel}>Email me !</span>
         </span>
       </a>
+      {liquid && <GlassFilter />}
     </div>
   );
 }

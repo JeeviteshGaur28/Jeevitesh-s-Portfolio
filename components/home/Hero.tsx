@@ -68,12 +68,34 @@ function Eyebrow() {
 // widths and picks the true widest one - not just the longest string.
 const SWAP_WORDS = ["Solves", "Builds", "Codes", "Crafts", "Shapes", "Tests", "Ships"];
 
+// Phones leave out "Shapes", the widest word, so the record player beside
+// the word gets the room to show its controls. home-responsive.css hides
+// its sizer there from the first paint; this drops it from the rotation.
+const PHONE_QUERY = "(max-width: 767.98px)";
+const PHONE_SKIP = "Shapes";
+
+function usePhone() {
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE_QUERY);
+    const update = () => setPhone(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return phone;
+}
+
 function SwappingWord() {
-  const [index, setIndex] = useState(0);
+  // A running count (the AnimatePresence key); the word is count % length,
+  // so the list can change length (phone / not) without going out of range.
+  const [count, setCount] = useState(0);
+  const phone = usePhone();
+  const words = phone ? SWAP_WORDS.filter((w) => w !== PHONE_SKIP) : SWAP_WORDS;
 
   useEffect(() => {
     const id = window.setInterval(() => {
-      setIndex((i) => (i + 1) % SWAP_WORDS.length);
+      setCount((c) => c + 1);
     }, 2000);
     return () => window.clearInterval(id);
   }, []);
@@ -81,20 +103,20 @@ function SwappingWord() {
   return (
     <span className={styles.wordSwap}>
       {SWAP_WORDS.map((word) => (
-        <span key={word} className={styles.wordSizer} aria-hidden="true">
+        <span key={word} data-swap-sizer={word} className={styles.wordSizer} aria-hidden="true">
           {word}
         </span>
       ))}
       <AnimatePresence initial={false}>
         <motion.span
-          key={index}
+          key={count}
           className={styles.wordItem}
           initial={{ y: "100%", opacity: 0 }}
           animate={{ y: "0%", opacity: 1 }}
           exit={{ y: "-100%", opacity: 0 }}
           transition={{ duration: 0.45, ease: "easeOut" }}
         >
-          <HoverLetters text={SWAP_WORDS[index]} />
+          <HoverLetters text={words[count % words.length]} />
         </motion.span>
       </AnimatePresence>
     </span>
@@ -137,7 +159,7 @@ function Headline() {
   }, []);
 
   return (
-    <div className={styles.headline} role="heading" aria-level={1}>
+    <div data-headline className={styles.headline} role="heading" aria-level={1}>
       <span data-headline-line="primary" ref={line1Ref} className={`${headlineTextClass} whitespace-nowrap`} style={headlineTextStyle}>
         <HoverLetters text="Designer Who" leadingTrim={10} />
       </span>

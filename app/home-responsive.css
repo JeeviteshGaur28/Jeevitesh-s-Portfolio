@@ -384,41 +384,42 @@
     padding: 64px 18px 28px !important;
   }
 
-  /* One column: copy (roles and chips included), then the CTA on the copy's
-     left edge, then the sketch. The sketch gets what is left of the first
-     screen (svh, so the browser's own bars count) above the nav pill at the
-     bottom, between 160 and 300px tall, so all of it shows on first load. */
+  /* Phones: one column with 24px clear on both sides, in this order: the
+     name, "Designer Who", then the record player (scaled to fit) on the left
+     with the swap word on the right (as on the 1440 canvas), the roles and chips, the
+     sketch, and the CTA centred under it. The top padding leaves 40px under
+     the fixed header (12 + 44px). The sketch gets what is left of the first
+     screen (svh, so the browser's own bars count) above the CTA and the nav
+     pill, between 150 and 300px tall. */
   [data-hero-content] {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "copy"
-      "cta"
-      "art";
-    row-gap: 28px;
-    padding: 84px 20px 112px;
+      "art"
+      "cta";
+    row-gap: 0;
+    padding: 96px 24px 112px;
   }
 
   [data-hero-copy] {
     gap: 13px !important;
   }
 
-  [data-hero-cta-row] {
-    justify-self: start;
-  }
-
   [data-hero-eyebrow] {
     gap: 6px !important;
   }
 
+  /* The handwritten lines stay narrower than "Designer Who" (the roles line
+     is 21.0 times its font size wide), so they never widen the column. */
   [data-hero-eyebrow] p,
   [data-hero-roles] {
-    font-size: clamp(15px, 4.4vw, 18px) !important;
+    font-size: min(18px, calc((100vw - 48px) / 21.6)) !important;
     letter-spacing: 0.6px !important;
   }
 
   [data-hero-meta] {
     gap: 14px !important;
-    margin-top: 4px !important;
+    margin-top: 20px !important;
   }
 
   [data-hero-chips] p {
@@ -430,24 +431,91 @@
     height: 6px !important;
   }
 
+  /* "Designer Who" fills the width between the margins: it is 6.55 times
+     its font size wide, so 1/6.6 of the space leaves a hair to spare. */
   [data-headline-line] {
-    font-size: clamp(42px, 13vw, 58px) !important;
+    font-size: min(58px, calc((100vw - 48px) / 6.6)) !important;
     line-height: 1.02 !important;
     letter-spacing: 0 !important;
   }
 
-  /* `scale` leaves the 98px layout box as it was; the negative margin gives
-     back the 16% it no longer fills. */
+  /* The "D"'s side bearing, trimmed in proportion (10px at the 100px
+     canvas size) instead of a fixed 10px that pushed it into the margin. */
+  [data-headline-line="primary"] > span:first-child {
+    margin-left: -0.1em !important;
+  }
+
+  /* The heading block is as wide as "Designer Who", so row 2 is too and the
+     swap word's right edge sits under "Who". */
+  [data-headline] {
+    align-self: flex-start;
+  }
+
+  [data-headline-second-line] {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between !important;
+    gap: 8px;
+  }
+
+  [data-headline-line="swap"] {
+    align-self: auto;
+    order: 2;
+  }
+
+  /* Phones rotate without "Shapes" (Hero.tsx), so its sizer goes too and
+     the word box is only as wide as the widest word left. */
+  [data-swap-sizer="Shapes"] {
+    display: none;
+  }
+
+  /* The whole record player (label, seek bar, times, play), scaled to fill
+     the room left of the word box. The anchor takes the scaled size so the
+     row lays out around what shows; the scale steps below follow the width. */
   [data-audio-anchor] {
-    margin-top: 18px;
-    scale: 0.84;
-    margin-bottom: -16px;
+    --player-scale: 0.59;
+    flex: none;
+    order: 1;
+    width: calc(315px * var(--player-scale));
+    height: calc(98px * var(--player-scale));
+    margin: 0;
+    scale: none;
+  }
+
+  [data-audio-player] {
+    scale: var(--player-scale);
+    transform-origin: left top;
+  }
+
+  /* Tap areas, once scaled: about 50px round the play button (more room
+     below it than above, where the seek bar is), and a taller strip over
+     the seek bar. */
+  [data-audio-player] button {
+    position: relative;
+  }
+
+  [data-audio-player] button::after {
+    content: "";
+    position: absolute;
+    inset: -24px -30px -40px;
+  }
+
+  [data-audio-player] [data-cursor="hover"]::before {
+    content: "";
+    position: absolute;
+    inset: -12px 0;
   }
 
   [data-hero-photo] {
     justify-self: center;
     width: auto !important;
-    height: clamp(160px, calc(100svh - 640px), 300px) !important;
+    height: clamp(150px, calc(100svh - 532px), 300px) !important;
+    margin-top: 36px;
+  }
+
+  [data-hero-cta-row] {
+    justify-self: center;
+    margin-top: 24px;
   }
 
   [data-skills-row] {
@@ -496,6 +564,27 @@
 
   [data-project-card] p {
     text-align: left;
+  }
+
+  /* The Read pill, smaller on phones so it sits in the card's corner
+     without covering the art: 36px tall, 13px type (52px / 15px at full
+     size), with a clear 4px rim around it that still takes taps (44px). */
+  [data-project-cta] a {
+    gap: 6px !important;
+    min-height: 36px !important;
+    padding: 9px 15px !important;
+    font-size: 13px !important;
+  }
+
+  [data-project-cta] a img {
+    width: 11px !important;
+    height: 11px !important;
+  }
+
+  [data-project-cta] a::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
   }
 
   [data-loadout] {
@@ -616,6 +705,46 @@
   [data-copyright-bar] p {
     white-space: normal !important;
     font-size: 12px !important;
+  }
+}
+
+/* Row 2 leaves the player (line 1 - widest word without "Shapes" - 10px)
+   = 3.4 x the font size - 10px: 187px from 430, 178 at 414, 166 at 390,
+   158 at 375, 151 at 360, 140 at 340, 130 at 320. Each step is the full
+   315px player scaled to fit the narrowest width it covers. */
+@media (max-width: 429.98px) {
+  [data-audio-anchor] {
+    --player-scale: 0.56;
+  }
+}
+
+@media (max-width: 413.98px) {
+  [data-audio-anchor] {
+    --player-scale: 0.52;
+  }
+}
+
+@media (max-width: 389.98px) {
+  [data-audio-anchor] {
+    --player-scale: 0.5;
+  }
+}
+
+@media (max-width: 374.98px) {
+  [data-audio-anchor] {
+    --player-scale: 0.47;
+  }
+}
+
+@media (max-width: 359.98px) {
+  [data-audio-anchor] {
+    --player-scale: 0.44;
+  }
+}
+
+@media (max-width: 339.98px) {
+  [data-audio-anchor] {
+    --player-scale: 0.4;
   }
 }
 
