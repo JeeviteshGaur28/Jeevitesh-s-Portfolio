@@ -3,6 +3,7 @@ import { Lato, JetBrains_Mono, Outfit, Gochi_Hand, Bricolage_Grotesque } from "n
 import localFont from "next/font/local";
 import { ThemeProvider } from "next-themes";
 import { PageTransitionProvider } from "@/components/PageTransition";
+import { CustomCursor } from "@/components/CustomCursor";
 import "./globals.css";
 
 // Self-hosted straight from the type foundry's own OFL source (the same
@@ -81,6 +82,8 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <PageTransitionProvider>{children}</PageTransitionProvider>
         </ThemeProvider>
+        {/* Once, here, so it outlives every page change. */}
+        <CustomCursor />
       </body>
     </html>
   );

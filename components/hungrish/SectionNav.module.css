@@ -145,15 +145,14 @@
   line-height: 1.2;
 }
 
-/* Under the needle */
+/* Under the needle: the purple and 1px larger than the rest, nothing
+   more (it used to jump to 22px). */
 .item[data-needle] .labelText {
   color: var(--hg-accent);
 }
 
 .item[data-needle] .name {
-  font-family: var(--font-bricolage), system-ui, sans-serif;
-  font-size: 22px;
-  line-height: 1.1;
+  font-size: 14px;
 }
 
 /* Compact: only the label under the needle. */

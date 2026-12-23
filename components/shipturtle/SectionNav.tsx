@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
 import styles from "./SectionNav.module.css";
 
@@ -21,8 +21,14 @@ import styles from "./SectionNav.module.css";
 //
 // Both show once the Project Snapshot has scrolled away and hide when
 // "Thank You" comes into view.
+//
+// Shared: the home page passes its own sections, anchors and a className
+// (colours come from --sn-* custom properties, which default to the
+// ShipTurtle values below).
 
-export const SECTIONS = [
+export type Section = { id: string; label: string };
+
+export const SECTIONS: readonly Section[] = [
   { id: "question", label: "The question" },
   { id: "audit", label: "The audit" },
   { id: "problems", label: "The problems" },
@@ -31,9 +37,22 @@ export const SECTIONS = [
   { id: "design-system", label: "Design system" },
   { id: "testing", label: "Testing" },
   { id: "learnings", label: "Learnings" },
-] as const;
+];
 
-const LAST = SECTIONS.length - 1;
+type SectionNavProps = {
+  sections?: readonly Section[];
+  /** Where the dial starts turning towards the first section. */
+  startAnchor?: string;
+  /** Shown once this element's top reaches the top of the viewport. */
+  showAfter?: string;
+  /** Hidden again once this element's top enters the viewport. */
+  hideAt?: string;
+  /** Accessible name of the dial and the sheet. */
+  label?: string;
+  /** Added to the dial, the pill and the sheet (for --sn-* colours). */
+  className?: string;
+};
+
 const STEP = 16; // deg between sections
 const R = 260; // 520px circle
 const C = 220; // centre this far off the left edge -> scale at x 40 at 3 o'clock
@@ -45,10 +64,13 @@ const WHEEL_PX_PER_SECTION = 120;
 
 // Scale: minor ticks every 3deg, from a little before the first section to
 // a little after the last, skipping spots where a section tick sits.
-const MINOR_TICKS: number[] = [];
-for (let a = -36; a <= LAST * STEP + 36; a += 3) {
-  if (SECTIONS.some((_, i) => Math.abs(a - i * STEP) < 1.5)) continue;
-  MINOR_TICKS.push(a);
+function minorTicks(count: number) {
+  const ticks: number[] = [];
+  for (let a = -36; a <= (count - 1) * STEP + 36; a += 3) {
+    if (Array.from({ length: count }, (_, i) => i).some((i) => Math.abs(a - i * STEP) < 1.5)) continue;
+    ticks.push(a);
+  }
+  return ticks;
 }
 
 const smoothstep = (a: number, b: number, x: number) => {
@@ -62,7 +84,17 @@ const pt = (deg: number, r: number) => {
   return [round(R + SVG_PAD + r * Math.cos(t), 2), round(R + SVG_PAD + r * Math.sin(t), 2)] as const;
 };
 
-export function SectionNav() {
+export function SectionNav({
+  sections = SECTIONS,
+  startAnchor = "about",
+  showAfter = "content",
+  hideAt = "st-thanks-title",
+  label = "Case study sections",
+  className,
+}: SectionNavProps = {}) {
+  const LAST = sections.length - 1;
+  const MINOR_TICKS = useMemo(() => minorTicks(sections.length), [sections.length]);
+  const cx = (base: string) => (className ? `${base} ${className}` : base);
   const reduced = useReducedMotion();
   const [active, setActive] = useState(-1); // section in view (-1 = before the first)
   const [needle, setNeedle] = useState(-1); // section under the needle
@@ -88,13 +120,13 @@ export function SectionNav() {
   const anchors = useRef<number[]>([]);
   const measure = useCallback(() => {
     const y = window.scrollY;
-    const about = document.getElementById("about");
-    const tops = SECTIONS.map((s) => {
+    const start = document.getElementById(startAnchor);
+    const tops = sections.map((s) => {
       const el = document.getElementById(s.id);
       return el ? el.getBoundingClientRect().top + y : Infinity;
     });
-    anchors.current = [about ? about.getBoundingClientRect().top + y : 0, ...tops];
-  }, []);
+    anchors.current = [start ? start.getBoundingClientRect().top + y : 0, ...tops];
+  }, [sections, startAnchor]);
 
   const update = useCallback(() => {
     const a = anchors.current;
@@ -118,12 +150,12 @@ export function SectionNav() {
     if (!browsing.current) target.set(p);
     setActive(Math.round(p));
 
-    const content = document.getElementById("content");
-    const thanks = document.getElementById("st-thanks-title");
+    const content = document.getElementById(showAfter);
+    const thanks = document.getElementById(hideAt);
     const past = content ? content.getBoundingClientRect().top <= 0 : false;
     const ended = thanks ? thanks.getBoundingClientRect().top < vh : false;
     setShown(past && !ended);
-  }, [target]);
+  }, [target, LAST, showAfter, hideAt]);
 
   useEffect(() => {
     let frame = 0;
@@ -185,7 +217,7 @@ export function SectionNav() {
       window.clearTimeout(snap);
       nav.removeEventListener("wheel", onWheel);
     };
-  }, [target]);
+  }, [target, LAST]);
 
   const stopBrowsing = useCallback(() => {
     browsing.current = false;
@@ -225,15 +257,15 @@ export function SectionNav() {
   };
 
   const hiddenProps = shown ? {} : { inert: "" as unknown as boolean, "aria-hidden": true };
-  const current = active >= 0 ? SECTIONS[active] : null;
+  const current = active >= 0 ? sections[active] : null;
 
   return (
     <>
       {/* ---- Dial ---- */}
       <nav
         ref={navRef}
-        className={styles.dial}
-        aria-label="Case study sections"
+        className={cx(styles.dial)}
+        aria-label={label}
         data-shown={shown || undefined}
         data-expanded={expanded || undefined}
         onMouseEnter={() => setExpanded(true)}
@@ -265,7 +297,7 @@ export function SectionNav() {
             const [x2, y2] = pt(a, R + 6);
             return <line key={a} x1={x1} y1={y1} x2={x2} y2={y2} className={styles.tickMinor} />;
           })}
-          {SECTIONS.map((s, i) => {
+          {sections.map((s, i) => {
             const on = i === needle;
             const [x1, y1] = pt(i * STEP, R);
             const [x2, y2] = pt(i * STEP, R + (on ? 18 : 12));
@@ -288,7 +320,7 @@ export function SectionNav() {
         <span className={styles.needle} aria-hidden="true" />
 
         <ol className={styles.items}>
-          {SECTIONS.map((s, i) => (
+          {sections.map((s, i) => (
             <DialItem
               key={s.id}
               index={i}
@@ -305,20 +337,20 @@ export function SectionNav() {
       </nav>
 
       {/* ---- Pill + bottom sheet ---- */}
-      <div className={styles.pillWrap} data-shown={shown || undefined} {...hiddenProps}>
+      <div className={cx(styles.pillWrap)} data-shown={shown || undefined} {...hiddenProps}>
         <button type="button" className={styles.pill} onClick={openSheet} aria-haspopup="dialog" aria-expanded={sheetOpen}>
           <span className={styles.pillArrows} aria-hidden="true">
             ↑↓
           </span>
           <span className={styles.pillText}>{current ? current.label : "Sections"}</span>
-          <span className={styles.srOnly}>, open the list of case study sections</span>
+          <span className={styles.srOnly}>, open the list of {label.toLowerCase()}</span>
         </button>
       </div>
 
       <dialog
         ref={sheetRef}
-        className={styles.sheet}
-        aria-label="Case study sections"
+        className={cx(styles.sheet)}
+        aria-label={label}
         onClose={() => setSheetOpen(false)}
         onClick={(e) => {
           if (e.target === e.currentTarget) closeSheet(); // tap on the backdrop
@@ -333,9 +365,9 @@ export function SectionNav() {
               </svg>
             </button>
           </div>
-          <nav aria-label="Case study sections">
+          <nav aria-label={label}>
             <ol className={styles.sheetList}>
-              {SECTIONS.map((s, i) => (
+              {sections.map((s, i) => (
                 <li key={s.id}>
                   <a
                     href={`#${s.id}`}

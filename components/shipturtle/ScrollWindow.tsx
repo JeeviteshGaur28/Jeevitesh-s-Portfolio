@@ -1,17 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { createPortal } from "react-dom";
-import { AnimatePresence, animate, motion, useInView, useMotionValue, useSpring, type AnimationPlaybackControls } from "framer-motion";
+import { animate, useInView, type AnimationPlaybackControls } from "framer-motion";
 import { DashboardScreen, SCREENS, type ScreenId } from "./DashboardScreens";
 import styles from "./ScrollWindow.module.css";
 
 // A framed dashboard that scrolls inside itself.
 //
 //  Mouse / trackpad (pointer: fine)
-//    custom "Scroll ↕" cursor; the wheel scrolls the image natively, and
-//    once it hits the top or bottom the page carries on (normal scroll
-//    chaining, no wheel handlers, nothing hijacked).
+//    the wheel scrolls the image natively, and once it hits the top or
+//    bottom the page carries on (normal scroll chaining, no wheel handlers,
+//    nothing hijacked). The site-wide cursor (components/CustomCursor.tsx)
+//    replaced this window's own "Scroll ↕" pill cursor.
 //  Touch (pointer: coarse)
 //    same window shape as desktop; a swipe inside it scrolls the dashboard
 //    (and the page carries on at the top / bottom). A small expand button
@@ -31,18 +31,8 @@ export function ScrollWindow({ id, ratio }: { id: ScreenId; ratio: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const hintRef = useRef<AnimationPlaybackControls | null>(null);
   const [atBottom, setAtBottom] = useState(false);
-  const [cursorOn, setCursorOn] = useState(false);
   const [viewerOpen, setViewerOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const inView = useInView(scrollRef, { once: true, amount: 0.5 });
-
-  // Custom cursor position, lightly smoothed.
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const cx = useSpring(mx, { stiffness: 900, damping: 60, mass: 0.4 });
-  const cy = useSpring(my, { stiffness: 900, damping: 60, mass: 0.4 });
-
-  useEffect(() => setMounted(true), []);
 
   const updateFade = useCallback(() => {
     const el = scrollRef.current;
@@ -75,26 +65,6 @@ export function ScrollWindow({ id, ratio }: { id: ScreenId; ratio: string }) {
     hintRef.current = null;
   };
 
-  // --- custom cursor (mouse only) ---
-  const isMouse = (e: React.PointerEvent) =>
-    e.pointerType === "mouse" && window.matchMedia("(pointer: fine)").matches;
-
-  const onPointerEnter = (e: React.PointerEvent) => {
-    if (!isMouse(e)) return;
-    mx.jump(e.clientX);
-    my.jump(e.clientY);
-    cx.jump(e.clientX);
-    cy.jump(e.clientY);
-    setCursorOn(true);
-  };
-  const onPointerMove = (e: React.PointerEvent) => {
-    if (!isMouse(e)) return;
-    mx.set(e.clientX);
-    my.set(e.clientY);
-    if (!cursorOn) setCursorOn(true);
-  };
-  const onPointerLeave = () => setCursorOn(false);
-
   // --- touch viewer ---
   const openViewer = () => {
     stopHint();
@@ -124,9 +94,6 @@ export function ScrollWindow({ id, ratio }: { id: ScreenId; ratio: string }) {
           onWheel={stopHint}
           onPointerDown={stopHint}
           onKeyDown={stopHint}
-          onPointerEnter={onPointerEnter}
-          onPointerMove={onPointerMove}
-          onPointerLeave={onPointerLeave}
         >
           <DashboardScreen id={id} />
         </div>
@@ -137,26 +104,6 @@ export function ScrollWindow({ id, ratio }: { id: ScreenId; ratio: string }) {
           </svg>
         </button>
       </div>
-
-      {mounted &&
-        createPortal(
-          <AnimatePresence>
-            {cursorOn && (
-              <motion.div
-                className={styles.cursor}
-                style={{ x: cx, y: cy }}
-                initial={{ scale: 0.4, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.4, opacity: 0 }}
-                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                aria-hidden="true"
-              >
-                Scroll ↕
-              </motion.div>
-            )}
-          </AnimatePresence>,
-          document.body
-        )}
 
       <dialog ref={dialogRef} className={styles.viewer} aria-label={meta.title} onClose={onViewerClosed}>
         <div className={styles.viewerBar}>

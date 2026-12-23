@@ -1,0 +1,117 @@
+/* Case-study status bar (StatusBar.tsx). Colours are the landing page's:
+   #EFF0F1 surface, the site's neumorphic pill shadow, #0059FF (tag blue)
+   for focus. Text colour is inherited from the page. */
+
+/* The root is a size container, so the label and the name react to the
+   bar's own width rather than to the viewport's. */
+.root {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.bar {
+  --sb-pad: 6px; /* one padding for all four sides around the inner pills */
+  --sb-pill: 44px; /* inner pill height: a full tap target */
+  --sb-text-inset: 14px; /* text at either end: 6 + 14 = 20px from the edge */
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  height: calc(var(--sb-pill) + 2 * var(--sb-pad));
+  padding: var(--sb-pad);
+  border-radius: 9999px;
+  background: #eff0f1;
+  box-shadow: 10px 10px 20px rgba(24, 25, 27, 0.18), -10px -10px 20px rgba(255, 255, 255, 0.95);
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(17px, 0.9rem + 0.6vw, 25px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.25px;
+  white-space: nowrap;
+}
+
+.group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sb-pad);
+}
+
+.end {
+  margin-left: auto;
+}
+
+/* ---------- Text ---------- */
+
+/* 44px tall like the pills, so the text's line box shares their centre
+   line; the 1px top padding moves the serif's optical centre (its
+   cap-height middle) onto it. */
+.name,
+.label {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: var(--sb-pill);
+  margin: 0;
+  padding: 1px 0 0;
+  color: inherit;
+}
+
+.name {
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+button.name {
+  cursor: pointer;
+}
+
+button.name:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid #0059ff;
+  outline-offset: 2px;
+}
+
+.name:first-child {
+  margin-left: var(--sb-text-inset);
+}
+
+/* The right padding keeps Caveat's last letter, which overhangs its own
+   advance width, from being cut by the overflow clip. */
+.nameLine {
+  overflow: hidden;
+  padding-right: 0.15em;
+  text-overflow: ellipsis;
+}
+
+/* Figma 2676:1230: Caveat Regular at the same size as the name, three
+   spaces after it. */
+.portfolio {
+  margin-left: 0.3em;
+  font-family: var(--font-caveat), "Segoe Print", cursive;
+  font-weight: 400;
+}
+
+.label {
+  margin-left: auto;
+}
+
+.label:last-child {
+  margin-right: var(--sb-text-inset);
+}
+
+/* ---------- Narrow bars ----------
+   Measured at 17px (the smallest fluid size): the name is 132px wide and
+   "UI/UX Case Study" 99px. With BACK in front (6 + 44 + 12) and 20px at
+   the end that needs a 325px bar, so below 340px (some room for the
+   fallback serif while Instrument Serif loads) the label goes. The padding
+   never shrinks; if a bar is narrower still, the name ends in an ellipsis
+   instead of pushing out of the pill. */
+@container (max-width: 339.98px) {
+  .label {
+    display: none;
+  }
+}

@@ -1,0 +1,396 @@
+/* Landing header (HomeHeader.tsx), from Figma "Header" (1582:1731).
+
+   Nested corners. A pill inside a pill looks right when both curves share
+   one centre: inner radius = outer radius - the padding between them. So the
+   padding is the same on every side (8px; Figma had 9 left, 8 top, 15 right),
+   the bar is the item height plus twice that, and every radius follows:
+     item 40 + 2 x 8  ->  bar 56,  outer radius 28,  inner radius 28 - 8 = 20
+   (= half the item height, a full round end). On touch the items grow to
+   44: bar 60, radii 30 / 22. Only --item and --pad are set; the rest is
+   worked out. */
+
+.header {
+  --pad: 8px;
+  --item: 40px;
+  --bar: calc(var(--item) + 2 * var(--pad));
+  --r-out: calc(var(--bar) / 2);
+  --r-in: calc(var(--r-out) - var(--pad));
+  --round: 40px;
+
+  --ink: #23232d;
+  --brand: #030e1a;
+  --ink-lit: #fdfdfd;
+  --lit: #23232d;
+  --hairline: rgba(35, 35, 45, 0.2);
+  --focus: #0059ff;
+
+  /* Liquid glass, from the designer's 21st.dev snippet (see .glass): a white
+     tint, a white rim lit from the top left, and a shadow under the piece. */
+  --glass-tint: rgba(255, 255, 255, 0.25);
+  --glass-rim:
+    inset 2px 2px 1px 0 rgba(255, 255, 255, 0.5),
+    inset -1px -1px 1px 1px rgba(255, 255, 255, 0.5);
+  --glass-shell: 0 6px 6px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 0, 0, 0.1);
+
+  position: fixed;
+  top: 24px;
+  right: 0;
+  left: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  /* The hero copy's left edge: 93px at 1440, then as the hero's own padding
+     below it; the right side mirrors it. */
+  padding-inline: max(48px, 6.4583vw);
+  /* Only the pieces take clicks; the gaps between them let the page through. */
+  pointer-events: none;
+  opacity: 0;
+}
+
+.header > * {
+  pointer-events: auto;
+}
+
+/* Fades in with the hero once the intro has finished. Not `forwards`: the end
+   state is set plainly and the animation lets go when it ends. While an
+   opacity animation stays applied, Chromium skips the glass distortion. */
+:global(html.site-intro-done) .header {
+  opacity: 1;
+  animation: headerIn 650ms ease-out;
+}
+
+@keyframes headerIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+:global(html.dark) .header {
+  --ink: #eff0f1;
+  --ink-lit: #18191b;
+  --lit: #eff0f1;
+  --hairline: rgba(239, 240, 241, 0.22);
+  --focus: #6095f9;
+  --brand: #eff0f1;
+  /* The snippet is light only. Dark: a smoky tint (keeps the light labels
+     readable over pale screenshots), a fainter rim, a deeper shadow. */
+  --glass-tint: rgba(24, 25, 27, 0.38);
+  --glass-rim:
+    inset 2px 2px 1px 0 rgba(255, 255, 255, 0.22),
+    inset -1px -1px 1px 1px rgba(255, 255, 255, 0.12);
+  --glass-shell: 0 6px 6px rgba(0, 0, 0, 0.35), 0 0 20px rgba(0, 0, 0, 0.25);
+}
+
+/* The snippet's three stacked layers, as two pseudo-elements under the
+   content (so the markup stays as it is):
+     ::before  the page behind, blurred 3px, then bent by GlassFilter.tsx
+     ::after   the tint and the rim light
+   overflow: hidden keeps the bent backdrop inside the rounded shape. */
+.glass {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: var(--glass-shell);
+}
+
+.glass::before,
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.glass::before {
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+/* Chromium only (see GlassFilter.tsx). */
+.header[data-liquid] .glass::before {
+  filter: url(#home-liquid-glass);
+}
+
+.glass::after {
+  background: var(--glass-tint);
+  box-shadow: var(--glass-rim);
+}
+
+/* ---------- "PORTFOLIO" ----------
+   Figma "Header": Caveat Bold 25, all caps, -0.25px tracking, #030E1A. The
+   source text stays "Portfolio" so screen readers say the word, not letters. */
+
+.brand {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.25px;
+  text-transform: uppercase;
+  color: var(--brand);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Nav pill ---------- */
+
+.nav {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--bar);
+  padding: var(--pad);
+  border-radius: var(--r-out);
+}
+
+.avatar {
+  display: block;
+  flex: none;
+  width: var(--item);
+  height: var(--item);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.divider {
+  flex: none;
+  width: 1px;
+  height: calc(var(--item) - 4px);
+  margin-inline: 12px;
+  background: var(--hairline);
+}
+
+.list {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--item);
+  padding: 0 16px;
+  border-radius: var(--r-in);
+  font-family: var(--font-onest), system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.link[data-lit] {
+  color: var(--ink-lit);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.pill {
+  position: absolute;
+  inset: 0;
+  background: var(--lit);
+}
+
+.linkText {
+  position: relative;
+}
+
+/* ---------- Email, LinkedIn, Behance, theme ---------- */
+
+.actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.round {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--round);
+  height: var(--round);
+  border-radius: 50%;
+  color: #202029;
+  text-decoration: none;
+  /* The snippet's springy hover (it overshoots, then settles), done with
+     scale instead of the snippet's growing padding, which would shift the
+     layout. */
+  transition: transform 700ms cubic-bezier(0.175, 0.885, 0.32, 2.2);
+}
+
+.round:hover {
+  transform: scale(1.08);
+}
+
+.round:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+:global(html.dark) .round {
+  color: #eff0f1;
+}
+
+.mailIcon {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+:global(html.dark) .mailIcon {
+  filter: invert(1);
+}
+
+/* The existing switch (53.84 x 31) at the Figma size, 57 x 32.8. */
+.toggleSlot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 57px;
+  height: 33px;
+  margin-left: 8px;
+}
+
+.toggleSlot > button {
+  transform: scale(1.0587);
+}
+
+/* A 44px-tall hit area around the 33px switch. */
+.toggleSlot > button::before {
+  content: "";
+  position: absolute;
+  inset: -6px -3px;
+}
+
+.toggleSlot > button:focus-visible {
+  outline: none;
+}
+
+.toggleSlot:has(button:focus-visible) {
+  border-radius: 999px;
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* ---------- Touch: 44px targets ---------- */
+
+@media (hover: none), (pointer: coarse) {
+  .header {
+    --item: 44px;
+    --round: 44px;
+  }
+}
+
+/* ---------- Below 1024: the hero's own side padding ---------- */
+
+@media (max-width: 1023.98px) {
+  .header {
+    padding-inline: clamp(32px, 5vw, 48px);
+  }
+}
+
+/* ---------- Below 900: nav pill at the bottom ----------
+   Name and buttons stay on top; the nav pill floats at the bottom of the
+   screen, in thumb reach, like a phone's tab bar. */
+
+@media (max-width: 899.98px) {
+  .header {
+    top: 12px;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .nav {
+    position: fixed;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .header {
+    padding-inline: 20px;
+  }
+
+  .brand {
+    font-size: 23px;
+  }
+}
+
+/* 360-399: a little less room inside the pill so it still fits. */
+@media (max-width: 399.98px) {
+  .divider {
+    margin-inline: 8px;
+  }
+
+  .link {
+    padding: 0 12px;
+  }
+
+  .actions {
+    gap: 6px;
+  }
+
+  .toggleSlot {
+    margin-left: 4px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .header {
+    --glass-tint: rgba(239, 240, 241, 0.94);
+  }
+
+  :global(html.dark) .header {
+    --glass-tint: rgba(24, 25, 27, 0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    opacity: 1;
+  }
+
+  :global(html.site-intro-done) .header {
+    animation: none;
+  }
+
+  .link,
+  .round {
+    transition: none;
+  }
+
+  .round:hover {
+    transform: none;
+  }
+}

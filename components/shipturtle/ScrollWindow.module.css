@@ -34,13 +34,6 @@
   outline-offset: 3px;
 }
 
-/* Mouse / trackpad: the custom pill replaces the cursor. */
-@media (pointer: fine) {
-  .scroller {
-    cursor: none;
-  }
-}
-
 /* Soft fade on the bottom edge: "there's more". Hidden at the end. */
 .fade {
   position: absolute;
@@ -125,27 +118,6 @@
 .expand:focus-visible {
   outline: 2px solid #030e1a;
   outline-offset: 3px;
-}
-
-/* ---------- Custom cursor (portalled to <body>) ---------- */
-
-.cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 1000;
-  translate: -50% -50%;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: #ff6c4c;
-  box-shadow: 0 6px 16px rgba(255, 108, 76, 0.35);
-  font-family: var(--font-bricolage), system-ui, sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1;
-  color: #fff;
-  white-space: nowrap;
-  pointer-events: none;
 }
 
 /* ---------- Full-screen viewer ---------- */

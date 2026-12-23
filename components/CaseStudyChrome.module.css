@@ -1,0 +1,186 @@
+/* Shared case-study chrome (CaseStudyChrome.tsx). Colours are the landing
+   page's: #EFF0F1 (light bg) for the glass, #18191B (ink) for text and the
+   dark buttons, #C3C4C8 for hairlines, #0059FF (tag blue) for focus. The bar
+   and the back button are both 44px tall and sit 17px from the top, so their
+   centres line up. */
+
+/* ---------- "Available for work" bar ---------- */
+
+.navWrap {
+  position: fixed;
+  top: 17px;
+  left: 50%;
+  z-index: 60;
+  width: max-content;
+  transform: translateX(-50%);
+}
+
+/* Frosted glass: a slightly grey, see-through fill with a strong blur and a
+   saturation lift, so whatever scrolls underneath turns into soft smears of
+   colour. The hairline and the soft shadow keep it visible on white. */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 4px;
+  border: 0.8px solid rgba(195, 196, 200, 0.6);
+  border-radius: 999px;
+  background: rgba(239, 240, 241, 0.72);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 24px rgba(24, 25, 27, 0.1);
+  color: #18191b;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1;
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease-out, visibility 0s linear 0.35s;
+}
+
+.nav[data-shown] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease-out, visibility 0s;
+}
+
+.nav:focus-visible {
+  outline: 2px solid #0059ff;
+  outline-offset: 3px;
+}
+
+.avatar {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 2px;
+  white-space: nowrap;
+}
+
+.dot {
+  flex: none;
+}
+
+.email {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  background: #18191b;
+  color: #eff0f1;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.nav:hover .email {
+  background: #2c2d31;
+}
+
+/* Phones: the back button holds the top left, so the bar moves to the top
+   right instead of the centre, where it would run into it. */
+@media (max-width: 599px) {
+  .navWrap {
+    right: 16px;
+    left: auto;
+    transform: none;
+  }
+
+  .nav {
+    gap: 8px;
+  }
+}
+
+/* Small phones: the chip keeps only its envelope; the words stay for screen
+   readers. */
+@media (max-width: 459px) {
+  .email {
+    justify-content: center;
+    width: 34px;
+    padding: 0;
+  }
+
+  .emailLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Back button ---------- */
+
+/* Without a hero button to take over from (Kuldhara, Vasna, Buried) it is
+   always shown, at the left edge of the 1440 canvas's content (122px in). */
+.backWrap {
+  position: fixed;
+  top: 17px;
+  left: max(16px, calc(50% - 598px));
+  z-index: 60;
+  visibility: hidden;
+}
+
+.backWrap[data-shown] {
+  visibility: visible;
+}
+
+/* No glass here, by request: a solid ink circle with a light arrow. The
+   faint inner ring keeps its edge visible on dark backgrounds too. */
+.back {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #18191b;
+  color: #eff0f1;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24), 0 6px 16px rgba(24, 25, 27, 0.22);
+  cursor: pointer;
+  transition: transform 0.2s ease-out;
+}
+
+.back:hover {
+  transform: scale(1.05);
+}
+
+.back:focus-visible {
+  outline: 2px solid #0059ff;
+  outline-offset: 3px;
+}
+
+/* While the fixed button stands in for the hero's own one, hide the hero's
+   (it is scrolling away under it). */
+:global(html[data-back-docked]) .back[data-back-slot] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .nav[data-shown],
+  .back,
+  .email {
+    transition: none;
+  }
+
+  .back:hover {
+    transform: none;
+  }
+}

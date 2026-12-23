@@ -1,0 +1,126 @@
+/* Site-wide cursor (CustomCursor.tsx). The page-hiding rules for the native
+   cursor live in app/globals.css (html.has-custom-cursor). */
+
+.root {
+  /* The landing page's orange pill colour (#FE5B2A, ReadPill / CTAs). */
+  --cursor-orange: #fe5b2a;
+  --cursor-dot: #ededed;
+  --cursor-ring: 36px;
+  --cursor-core: 20px;
+  --cursor-point: 3px;
+  /* 52px over anything clickable */
+  --cursor-grow: 1.4444;
+  --cursor-press: 0.85;
+
+  /* A 0×0 layer at the top-left; the tracks are moved with transforms.
+     It is also a manual popover (top layer), so the UA popover box styles
+     are reset here. */
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 2147483647;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  color: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.root[data-visible] {
+  opacity: 1;
+}
+
+/* Text fields show the native text cursor instead. */
+.root[data-visible][data-text] {
+  opacity: 0;
+}
+
+.root::backdrop {
+  display: none;
+}
+
+.track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* Off-screen until the first move writes a position. */
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform;
+}
+
+.ring,
+.core,
+.dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  border-radius: 50%;
+  /* Release and hover changes spring back with a small overshoot. */
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ring {
+  width: var(--cursor-ring);
+  height: var(--cursor-ring);
+  margin: calc(var(--cursor-ring) / -2) 0 0 calc(var(--cursor-ring) / -2);
+  background: var(--cursor-orange);
+  opacity: 0.45;
+}
+
+.core {
+  width: var(--cursor-core);
+  height: var(--cursor-core);
+  margin: calc(var(--cursor-core) / -2) 0 0 calc(var(--cursor-core) / -2);
+  background: var(--cursor-orange);
+}
+
+/* The click point: the pointer's exact hotspot. */
+.dot {
+  width: var(--cursor-point);
+  height: var(--cursor-point);
+  margin: calc(var(--cursor-point) / -2) 0 0 calc(var(--cursor-point) / -2);
+  background: var(--cursor-dot);
+  transition: none;
+}
+
+.root[data-hover] .ring {
+  transform: scale(var(--cursor-grow));
+}
+
+.root[data-press] .ring {
+  transform: scale(var(--cursor-press));
+}
+
+.root[data-hover][data-press] .ring {
+  transform: scale(calc(var(--cursor-grow) * var(--cursor-press)));
+}
+
+.root[data-press] .core {
+  transform: scale(var(--cursor-press));
+}
+
+/* Pressing in is quick; letting go uses the spring above. */
+.root[data-press] .ring,
+.root[data-press] .core {
+  transition: transform 110ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .core {
+    transition: none;
+  }
+
+  .root[data-hover] .ring,
+  .root[data-press] .ring,
+  .root[data-hover][data-press] .ring,
+  .root[data-press] .core {
+    transform: none;
+  }
+}

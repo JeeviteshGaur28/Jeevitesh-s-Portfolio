@@ -4,6 +4,8 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, stagger, useAnimate, type TargetAndTransition, type Variants } from "framer-motion";
 import { useTheme } from "next-themes";
 import { usePageTransition } from "../PageTransition";
+import { BackCircle } from "../CaseStudyChrome";
+import { StatusBar } from "../StatusBar";
 import { Tilt } from "./Tilt";
 import styles from "./Hero.module.css";
 
@@ -173,22 +175,14 @@ export function Hero() {
 
       <Fragment key={mode === "skip" ? "skip" : "anim"}>
         <motion.header className={styles.nav} variants={navVariants} {...motionProps} data-st-anim>
-          <div className={styles.navStart}>
-            {/* Site-wide orange BACK pill (Vasna / Kuldhara BackButton recipe),
-                sized for this nav; arrow-only on narrow phones. */}
-            <button type="button" className={styles.back} aria-label="Back to home" onClick={goHome}>
-              <span className={styles.backShine} aria-hidden="true" />
-              <img src="/images/shipturtle/cta-arrow.svg" alt="" width={14} height={14} className={styles.backArrow} />
-              <span className={styles.backLabel}>BACK</span>
-            </button>
-            <button type="button" className={styles.brand} onClick={goHome}>
-              Jeevitesh Gaur <em>Portfolio</em>
-            </button>
-          </div>
-          <p className={styles.navLabel}>UI/UX Case Study</p>
+          {/* The shared status bar: the round back button as its first inner
+              pill, then the name (also goes home), "UI/UX Case Study" at the
+              far right. The page's FixedBack takes over from the back button
+              once it reaches the top. */}
+          <StatusBar start={<BackCircle pageBg={PAGE_BG} slot />} onNameClick={goHome} label="UI/UX Case Study" />
         </motion.header>
 
-        <section className={styles.hero} aria-labelledby="st-hero-title">
+        <section id="st-hero" className={styles.hero} aria-labelledby="st-hero-title">
           <h1 id="st-hero-title" className={styles.title}>
             {HEADLINE.split(" ").map((word, i, all) => (
               <span key={i}>

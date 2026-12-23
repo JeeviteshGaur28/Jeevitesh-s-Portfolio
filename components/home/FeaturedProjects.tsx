@@ -1,12 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { motion } from "framer-motion";
 import { Loadout } from "./Loadout";
 import { usePageTransition } from "../PageTransition";
 import { INTRO_BACKGROUND } from "../shipturtle/intro";
+import home from "./HomeChrome.module.css";
+// The case studies' buttons live in ShipTurtle's Project Snapshot (no
+// shared component); reused from there, not copied.
+import caseStudy from "../shipturtle/ProjectSnapshot.module.css";
 
 // Scroll-in treatment matches the hero's own entrance (scale 92%->100% +
 // fade), but triggered per-row via whileInView instead of on page load -
@@ -144,34 +148,39 @@ function TagPill({ children }: { children: string }) {
   );
 }
 
-// Real Figma asset (the "Read" pill on card 1), reused hover-only on all
-// 4 cards per spec - Figma only draws it once, that's a file limitation
-// not the intended design. Now triggers the slip-up page transition
-// instead of a plain Link - "leaving" color is home's own current bg
-// (light/dark aware, via next-themes), "arriving" color is that specific
-// case study's real page background, so the reveal on the other side is
+// The card's "Read" link, hover-revealed on desktop (always shown on touch)
+// and styled as the case studies' primary button. A real <a href> to the
+// case study, so it can be opened in a new tab, copied or read out as a
+// link; a plain click runs the slip-up page transition instead: "leaving"
+// is home's own current bg (light/dark aware), "arriving" is that case
+// study's real page background, so the reveal on the other side is
 // seamless rather than a flat brand-orange cut.
 //
 // A case study that opens on its own intro screen (ShipTurtle) gets the
 // panel in that intro's colours instead, so the slip-up IS the intro's
 // first frame and the intro plays on straight from it.
-function ReadPill({ href, bgColor, introBackground }: { href: string; bgColor: string; introBackground?: string }) {
+function ReadLink({ project }: { project: Project }) {
   const { navigate } = usePageTransition();
   const { resolvedTheme } = useTheme();
   const homeColor = resolvedTheme === "dark" ? "#18191B" : "#EFF0F1";
 
+  const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    // new tab / window / download: leave it to the browser
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    navigate(project.href, homeColor, project.bgColor, project.introBackground);
+  };
+
   return (
-    <button
-      type="button"
-      onClick={() => navigate(href, homeColor, bgColor, introBackground)}
-      className="relative flex items-center gap-[8px] rounded-[98px] bg-[#FE5B2A] px-[28px] py-[15px] drop-shadow-[0px_20px_13.75px_rgba(26,18,10,0.3)]"
+    <a
+      href={project.href}
+      aria-label={`Read ${/^the /i.test(project.title) ? "" : "the "}${project.title} case study`}
+      onClick={onClick}
+      className={`${caseStudy.ctaPrimary} ${home.cta}`}
     >
-      <span className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0px_-5px_4px_0px_rgba(255,255,255,0.31),inset_0px_8px_6.3px_0px_rgba(0,0,0,0.25)]" />
-      <p className="relative whitespace-nowrap font-mono text-[20px] font-extrabold tracking-[-0.1px] text-[#EFF0F1]">
-        Read
-      </p>
-      <img src="/images/projects/cta-arrow.svg" alt="" className="relative h-[12px] w-[12px] rotate-180" />
-    </button>
+      <span>Read</span>
+      <img src="/images/shipturtle/cta-arrow.svg" alt="" width={14} height={14} className={caseStudy.ctaArrow} />
+    </a>
   );
 }
 
@@ -181,23 +190,22 @@ function ReadPill({ href, bgColor, introBackground }: { href: string; bgColor: s
 // full-bleed photo, since Vasna and Buried in the Crowd are genuine collages
 // there, not a single image.
 
-// ShipTurtle: Figma 2790:458 is one full-bleed image (1413x821 frame,
-// zoomed into the laptop with the ring behind it) filling the card with
-// object-cover. The JPG is that node's own crop (img w 147.49% / h 169.86%,
-// left -24.2% / top -24.88%) cut from the 2400px source, so it is 1627px
-// wide: sharper than the 1x node export and still 2x the 570px slot.
+// ShipTurtle: one full-bleed photo (the dashboard laptop on an orange
+// plinth, the designer's Thumbnail.png), object-cover. The 1536x1024 source
+// is close to the 570x375 slot, so the crop is slight.
 function ShipTurtleImage() {
   return (
     <img
-      src="/images/projects/shipturtle-laptop.jpg"
+      src="/images/projects/shipturtle-thumbnail.jpg"
       alt=""
       className="pointer-events-none absolute inset-0 h-full w-full object-cover"
     />
   );
 }
 
-// Hungrish: one full-bleed photo (two phones on stone), object-cover. The
-// 1536x1024 source is close to the 570x375 slot, so the crop is slight.
+// Hungrish: one full-bleed photo (the splash and "This week" phones on a
+// lilac plinth, the designer's Thumbnail.png), object-cover. The 1536x1024
+// source is close to the 570x375 slot, so the crop is slight.
 function HungrishImage() {
   return (
     <img
@@ -396,8 +404,12 @@ function ProjectCard({ project, className }: { project: Project; className?: str
     <div data-project-card className={`flex flex-col gap-[28px] bg-[#EFF0F1] px-[27px] py-[39px] dark:bg-[#18191B] ${className ?? ""}`}>
       <div data-project-image className="group/image relative h-[375px] w-full overflow-hidden bg-[#D9D9D9]">
         <ProjectImage id={project.id} />
-        <div data-project-cta className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-90 opacity-0 transition-all duration-300 ease-out group-hover/image:scale-100 group-hover/image:opacity-100">
-          <ReadPill href={project.href} bgColor={project.bgColor} introBackground={project.introBackground} />
+        {/* Shown on hover, and on keyboard focus so a tabbed-to link is never invisible. */}
+        <div
+          data-project-cta
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-90 opacity-0 transition-[opacity,transform] duration-300 ease-out group-focus-within/image:scale-100 group-focus-within/image:opacity-100 group-hover/image:scale-100 group-hover/image:opacity-100 motion-reduce:transition-none"
+        >
+          <ReadLink project={project} />
         </div>
       </div>
 
@@ -449,9 +461,10 @@ function ProjectRow({ projects }: { projects: Project[] }) {
 }
 
 export function FeaturedProjects() {
-  // Buttons, not <Link>s, so Next doesn't prefetch the case studies on its
-  // own. Do it here, so after a "Read" click the page is already loaded by
-  // the time the transition panel has covered the screen.
+  // The Read links are plain <a>s (their click runs the page transition),
+  // so Next doesn't prefetch the case studies on its own. Do it here, so
+  // after a "Read" click the page is already loaded by the time the
+  // transition panel has covered the screen.
   const router = useRouter();
   useEffect(() => {
     PROJECTS.forEach((p) => router.prefetch(p.href));

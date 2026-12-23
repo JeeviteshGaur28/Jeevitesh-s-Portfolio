@@ -1,6 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { caveat } from "../shipturtle/fonts";
+import home from "./HomeChrome.module.css";
+// The case studies' buttons live in ShipTurtle's Project Snapshot (no
+// shared component); reused from there, not copied.
+import caseStudy from "../shipturtle/ProjectSnapshot.module.css";
 
 // General Sans isn't available - Outfit substitutes for it throughout the
 // site (see Hero/FeaturedProjects), so it's used here too for the same
@@ -24,27 +29,18 @@ function SectionHeading({ children, gap = "10px" }: { children: string; gap?: st
   );
 }
 
-function NeomorphicPill({ children }: { children: React.ReactNode }) {
-  return (
-    <div data-neomorphic-pill className={`flex shrink-0 items-center justify-center whitespace-nowrap rounded-[98px] bg-[#EFF0F1] px-[28px] py-[16px] dark:bg-[#18191B] ${NEOMORPHIC_SHADOW}`}>
-      {children}
-    </div>
-  );
-}
-
-// Same orange-pill CTA recipe as FeaturedProjects' ReadPill - reused
-// verbatim (bg, drop shadow, inset highlight/shadow, arrow) since Figma
-// draws "Full Story" and "Resume" with the exact same component.
-function CtaPill({ label, href, external }: { label: string; href: string; external?: boolean }) {
+// "Full Story" and "Resume" are secondary actions: the case studies' "See
+// Final Screens" button (one primary per section, and View Work in the
+// hero is the page's).
+function SecondaryCta({ label, href, external }: { label: string; href: string; external?: boolean }) {
   return (
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="relative flex items-center gap-[8px] rounded-[98px] bg-[#FE5B2A] px-[28px] py-[15px] drop-shadow-[0px_20px_13.75px_rgba(26,18,10,0.3)]"
+      data-secondary
+      className={`${caseStudy.ctaSecondary} ${home.cta}`}
     >
-      <span className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0px_-5px_4px_0px_rgba(255,255,255,0.31),inset_0px_8px_6.3px_0px_rgba(0,0,0,0.25)]" />
-      <p className="relative whitespace-nowrap font-mono text-[20px] font-extrabold tracking-[-0.1px] text-[#EFF0F1]">{label}</p>
-      <img src="/images/projects/cta-arrow.svg" alt="" className="relative h-[12px] w-[12px] rotate-180" />
+      {label}
     </a>
   );
 }
@@ -57,21 +53,7 @@ function TestimonialsHeadingRow() {
   );
 }
 
-const FILTER_PILLS = ["What people say", "Feedback", "Opinions"];
-
-function FilterPillsRow() {
-  return (
-    <div data-testimonial-filters className="flex items-center gap-[43px] border-b-[0.8px] border-l-[0.8px] border-r-[0.8px] border-[#c3c4c8] pb-[49px] pl-[27px] pt-[46px]">
-      {FILTER_PILLS.map((label) => (
-        <NeomorphicPill key={label}>
-          <p className="font-bricolage text-[15px] font-medium text-[#18191B] dark:text-[#EFF0F1]" style={OPSZ}>
-            {label}
-          </p>
-        </NeomorphicPill>
-      ))}
-    </div>
-  );
-}
+const PLACEHOLDER = "Working on it, will update soon.";
 
 // Carousel-peek arrangement, static for now (no drag/click per this pass).
 // Positions and z-order pulled directly from Figma: outer cards sit behind
@@ -92,8 +74,9 @@ function TestimonialCardsRow() {
           data-testimonial-card="side"
           className={`absolute flex h-[283px] w-[273px] items-center justify-center rounded-[32px] bg-[#EFF0F1] blur-[4px] dark:bg-[#18191B] ${NEOMORPHIC_SHADOW}`}
           style={{ left, top: 170, zIndex: z }}
+          aria-hidden
         >
-          <p className="whitespace-nowrap font-mono text-[15px] font-extrabold text-[#18191B] dark:text-[#EFF0F1]">coming soon</p>
+          <p className="px-[24px] text-center font-mono text-[15px] font-extrabold leading-[1.4] text-[#18191B] dark:text-[#EFF0F1]">{PLACEHOLDER}</p>
         </div>
       ))}
       <div
@@ -101,7 +84,7 @@ function TestimonialCardsRow() {
         className={`absolute z-[3] flex h-[409px] w-[395px] items-center justify-center rounded-[31px] bg-[#EFF0F1] dark:bg-[#18191B] ${NEOMORPHIC_SHADOW}`}
         style={{ left: 407, top: 107 }}
       >
-        <p className="whitespace-nowrap font-mono text-[15px] font-extrabold text-[#18191B] dark:text-[#EFF0F1]">coming soon</p>
+        <p className="px-[32px] text-center font-mono text-[15px] font-extrabold leading-[1.4] text-[#18191B] dark:text-[#EFF0F1]">{PLACEHOLDER}</p>
       </div>
     </div>
   );
@@ -124,50 +107,28 @@ function AboutRow() {
           </p>
         </div>
         <div data-about-cta className="absolute" style={{ left: 41, top: 395 }}>
-          <CtaPill label="Full Story" href="#" />
+          <SecondaryCta label="Full Story" href="#" />
         </div>
       </div>
     </div>
   );
 }
 
+// The outline "Back To Top" pill that sat here is replaced by the shared
+// fixed BackToTop (HomeChrome.tsx); the row stays as the frame's spacer
+// between About and the footer.
 function BackToTopRow() {
-  return (
-    <div data-back-to-top-row className="relative h-[222px] border-l-[0.8px] border-r-[0.8px] border-[#c3c4c8]">
-      <button
-        type="button"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        data-back-to-top
-        className="absolute flex h-[37px] w-[130.05px] items-center justify-center gap-[6px] rounded-[20px] border-[0.8px] border-[#121212] bg-[#EFF0F1] px-[14px] py-[10px] dark:border-[#EFF0F1] dark:bg-[#18191B]"
-        style={{ left: 555.2, top: 104 }}
-      >
-        <span className="flex items-center gap-[11px]">
-          <span className="whitespace-nowrap font-outfit text-[14px] tracking-[0.2px] text-[#050505] dark:text-[#EFF0F1]">Back To Top</span>
-          <span className="flex h-[12.045px] w-[12.045px] items-center justify-center">
-            <img
-              src="/images/footer/back-to-top-arrow.svg"
-              alt=""
-              className="h-[8.517px] w-[8.517px] rotate-[135deg] dark:hidden"
-            />
-            <img
-              src="/images/footer/back-to-top-arrow-dark.svg"
-              alt=""
-              className="hidden h-[8.517px] w-[8.517px] rotate-[135deg] dark:block"
-            />
-          </span>
-        </span>
-      </button>
-    </div>
-  );
+  return <div data-back-to-top-row aria-hidden className="relative h-[222px] border-l-[0.8px] border-r-[0.8px] border-[#c3c4c8]" />;
 }
 
 function FooterLeft() {
   return (
     <div data-footer-left className="h-[432px] w-[686px] shrink-0 overflow-hidden border-b-[0.8px] border-l-[0.8px] border-r-[0.8px] border-[#c3c4c8]">
       <div data-footer-left-inner className="flex w-[531px] flex-col items-start gap-[27px] pl-[37.2px] pt-[75px]">
-        <NeomorphicPill>
-          <p className="font-mono text-[20px] font-bold tracking-[-0.1px] text-[#18191B] dark:text-[#EFF0F1]">PORTFOLIO</p>
-        </NeomorphicPill>
+        {/* Plain handwritten word, as in the status bar (no pill). */}
+        <p id="home-footer" className={`${caveat.className} text-[32px] leading-[1] text-[#18191B] dark:text-[#EFF0F1]`}>
+          Portfolio
+        </p>
         <div>
           <div className="flex items-end gap-[10px]">
             <h3 data-footer-name className="whitespace-nowrap font-bricolage text-[64px] leading-[64.34px] font-medium tracking-[-0.1px] text-black dark:text-[#EFF0F1]" style={OPSZ}>
@@ -257,7 +218,7 @@ function FooterRight() {
         </div>
 
         <div className="pt-[23px]">
-          <CtaPill
+          <SecondaryCta
             label="Resume"
             href="https://drive.google.com/drive/folders/1KePvXq61KI_JdmQmpJ1wRt8DyWNbIP2x"
             external
@@ -311,9 +272,10 @@ export function TestimonialsAboutFooter() {
   return (
     <section className="relative bg-[#EFF0F1] dark:bg-[#18191B]">
       <div data-home-frame className="relative mx-auto max-w-[1440px] px-[96px]">
-        <TestimonialsHeadingRow />
-        <FilterPillsRow />
-        <TestimonialCardsRow />
+        <div id="testimonials">
+          <TestimonialsHeadingRow />
+          <TestimonialCardsRow />
+        </div>
         <AboutRow />
         <BackToTopRow />
       </div>

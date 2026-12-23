@@ -34,7 +34,7 @@ Each page is ported from a **1440px-wide Figma canvas** in the file "The Only De
 ```
 app/
   layout.tsx            fonts, metadata, ThemeProvider, PageTransitionProvider
-  page.tsx              landing (IntroLoader + ScaleStage + home sections + fixed BottomNav);
+  page.tsx              landing (IntroLoader + fixed HomeHeader + ScaleStage + home sections + BackToTop);
                         also imports home-responsive.css, so only this route loads it
   globals.css           Tailwind directives only
   home-responsive.css   landing-only <1440px responsive layer, keyed on data-* attributes
@@ -45,7 +45,9 @@ components/
   ScaleStage.tsx        scales the 1440 canvas up on wider screens (see below)
   PageTransition.tsx    slip-up panel transition + usePageTransition()
   IntroLoader.tsx       landing splash
-  home/                 Hero, FeaturedProjects, Loadout, TestimonialsAboutFooter, BottomNav, AudioPlayer
+  CaseStudyChrome.tsx   fixed chrome on every case study: "Available for work" bar + round back button
+  home/                 HomeHeader (+ GlassFilter), Hero, FeaturedProjects, Loadout, TestimonialsAboutFooter,
+                        AudioPlayer, ThemeToggle, HomeChrome (BackToTop)
   <slug>/               one folder of section components per case study (+ its own CLAUDE.md for new ones)
 docs/case-study-template.md   copy to components/<slug>/CLAUDE.md when starting a case study
 lib/motion.ts           shared scroll-motion presets (used by shipturtle; reuse for new case studies)
@@ -64,15 +66,22 @@ the root `*.png`/`*.md` files (other than this one) are review screenshots and r
   (`w-[1440px]`, `text-[52px]`, `px-[27px]` …). Keep using exact arbitrary-value classes and don't round them off.
 - `<ScaleStage>` wraps the page `<main>`. At ≥1440px it uniformly `transform: scale()`s the canvas to fill
   the viewport (it clips only horizontal overflow, `overflow-x: clip`). Below 1440 it does nothing.
-- **Anything `position: fixed` (navs, back buttons, BottomNav) must render OUTSIDE ScaleStage.**
+- **Anything `position: fixed` (navs, back buttons, the landing header) must render OUTSIDE ScaleStage.**
   A transformed ancestor breaks fixed positioning.
 - Below 1440 the landing page is responsive through `app/home-responsive.css`. Breakpoints: `<1440`,
   `1024–1199`, `<1024`, `<768`, `(hover:none), (pointer:coarse)`. Rules target `data-*` hooks
   (`data-home-frame`, `data-project-card`, `data-hero-cta-row` …) with `!important`, so the 1440 Tailwind
   classes stay untouched. To change a layout below 1440, add a `data-*` hook and a rule there; don't edit
   the 1440 classes. Check at 1440, 1024, 768, 390 and 360, and on touch.
-- BottomNav: hover (real mouse only) expands it; on touch a tap toggles it, a tap outside closes it, and picking
-  a section closes it.
+- Header (`HomeHeader.tsx`, Figma "Header" 1582:1731): fixed at the top the whole way down. "PORTFOLIO" (Caveat Bold),
+  a glass nav pill (avatar, Home / Work / About; Home is lit, hover or focus slides the dark pill onto an item),
+  then glass email / LinkedIn / Behance circles and the theme switch. Nested corners: inner radius = outer radius
+  − padding (8px all round: bar 56, radii 28 / 20; 60, 30 / 22 on touch). Glass = the designer's 21st.dev
+  liquid-glass snippet as `.glass::before` (backdrop blur 3px, bent by the SVG filter in `GlassFilter.tsx`,
+  Chromium only) + `::after` (tint and rim). The header's fade-in must not use `forwards`: a lingering opacity
+  animation stops Chromium drawing the distortion. Below 900 the nav pill sits
+  at the bottom of the screen and BackToTop is hidden. Jumps go through `scrollToSection.ts` (heading lands 26px
+  under the header). The email address comes from `lib/contact.ts`. No section dial on the landing page.
 
 ### Landing design system
 **Colours** (hard-coded hex, no tokens):
@@ -86,8 +95,8 @@ the root `*.png`/`*.md` files (other than this one) are review screenshots and r
 `font-gochi` (handwritten accents).
 
 **Patterns**
-- Orange pill CTA: `rounded-[98px] bg-[#fe5b2a]` + inset highlight span + drop shadow (`ReadPill` in
-  FeaturedProjects).
+- Orange pill CTA: the case studies' `.ctaPrimary` (ShipTurtle `ProjectSnapshot.module.css`), used by the
+  hero's "See what I made" and the cards' Read links.
 - Neumorphic chips: soft dual box-shadows (SKILLS label, testimonial pills).
 - Scroll reveals: `whileInView`, `viewport={{ once: true, amount: 0.2 }}`, opacity 0→1, scale 0.92→1,
   duration 0.5, ease `[0.65, 0, 0.35, 1]`.
@@ -128,8 +137,21 @@ jeeviteshgaur28@gmail.com.
   `var(--font-lato)`), JetBrains Mono (CTA labels such as BACK: `var(--font-jetbrains-mono)`). Don't add
   other families.
 - **Responsive rules, motion system, accessibility and metadata:** as ShipTurtle does them (below).
-- **Chrome:** a BACK pill in the top nav, `NextProject`, `BackToTop` and `SectionNav`, styled with the case
-  study's own tokens.
+- **Chrome:** the shared top chrome from `components/CaseStudyChrome.tsx` (same on every case study, see
+  below), plus `NextProject`, `BackToTop` and `SectionNav`, styled with the case study's own tokens.
+
+### Top chrome, shared by every case study (`components/CaseStudyChrome.tsx`)
+One look everywhere, in landing-page colours (not a case study's tokens). Change it there, never per page.
+- `CaseStudyNav`: the "Available for work" bar (mailto link), fixed top centre (top right below 600px),
+  44px tall, frosted glass (`#EFF0F1` at 72% + 16px blur), dark "Email me !" chip (envelope only below
+  460px). Shows after 100px of scroll, or with `revealAfter="<id>"` once that element has scrolled away
+  (Hungrish: `hg-hero-end`, ShipTurtle: `st-hero`). Always mounted; hidden = transparent + `visibility: hidden`.
+- `BackCircle`: the round back button (44px, ink `#18191B`, arrow only, no glass, aria-label "Back to home").
+  A responsive hero puts `<BackCircle pageBg slot />` under its name/logo.
+- `FixedBack`: the back button that stays at the top left (17px, level with the bar). With `dock` it takes
+  over exactly when the hero's `slot` button reaches that line, at the same x, so the button seems to stick;
+  without it (the older canvases) it is always shown.
+- Render all three outside ScaleStage. z-index 60; the page transition panel (9999) covers them.
 
 ### Different per case study (lives in `components/<slug>/CLAUDE.md`)
 - **Colours, spacing scale, corner radii, shadows and type sizes:** declared once as CSS custom properties on
@@ -140,8 +162,8 @@ jeeviteshgaur28@gmail.com.
 ### Older case studies (Kuldhara, Vasna, Buried in the Crowd)
 Fixed 1440 canvases inside ScaleStage, **not responsive**. Page backgrounds: Kuldhara `#FFF9F0`,
 Vasna `#193C3C`, Buried `#E9E4D7`. Kuldhara also uses `font-fraunces` (self-hosted on purpose for the correct
-`&` glyph, so don't switch it to next/font/google). Each has its own `CaseStudyNav`, `BackButton` and
-footer. Don't use them as templates for new work.
+`&` glyph, so don't switch it to next/font/google). Each has its own footer; the top chrome is the shared
+one (`<FixedBack pageBg />` + `<CaseStudyNav />`). Don't use them as templates for new work.
 
 ### ShipTurtle (`/work/shipturtle`): the responsive template for new case studies
 Fully responsive and NOT wrapped in ScaleStage. Page background `#ECECEC` (`--st-bg`).
@@ -155,9 +177,12 @@ Fully responsive and NOT wrapped in ScaleStage. Page background `#ECECEC` (`--st
 - Intro (`Hero.tsx`): an orange splash (logo + wordmark resolve, shrink, then lift like a curtain), ~2.8s.
   It plays on **every** visit (no session flag), skips on click or Escape, and is off under reduced motion.
   Its gradient is mirrored in `intro.ts` for the page transition.
-- Top nav: orange BACK pill (`.back` in `Hero.module.css`; arrow-only at ≤480px) + "Jeevitesh Gaur
-  *Portfolio*" (also links home) on the left, "UI/UX Case Study" on the right.
-- Fixed chrome rendered after `<main>`: `<BackToTop/>`, `<SectionNav/>`.
+- Top nav: "Jeevitesh Gaur *Portfolio*" (also links home) at the far left, "UI/UX Case Study" at the far
+  right, the shared round back button (`BackCircle slot`) under the name. From 900px the nav gives the
+  button's height back (`margin-bottom: -34px`) so the headline keeps its place; the nav has `z-index: 2`
+  so the hero pulled up under it can't swallow the button's clicks.
+- Chrome: `<CaseStudyNav revealAfter="st-hero" />` first in the page root; after `<main>`:
+  `<FixedBack pageBg="#ECECEC" dock />`, `<BackToTop/>`, `<SectionNav/>`.
 
 **Motion system** (`lib/motion.ts` + `components/shipturtle/Reveal.tsx`; import these, don't copy them)
 - Kinds: `ink` (headings, pale→ink with blur), `body` (+250ms), `card`, `row`, `bar`, `pop`, `fade`,
@@ -197,7 +222,9 @@ Fully responsive and NOT wrapped in ScaleStage. Page background `#ECECEC` (`--st
    `<div className={`${instrumentSerif.variable} ${tokens.page}`}>`, sections, then the fixed chrome.
 4. `components/<slug>/`: one PascalCase file + CSS Module per Figma section, named exports,
    `"use client"` only where hooks or motion are used.
-5. BACK pill and other "go home" links → `navigate("/", "<page bg>", resolvedTheme === "dark" ? "#18191B" : "#EFF0F1")`.
+5. Top chrome: `<CaseStudyNav revealAfter="<hero id>" />`, `<BackCircle pageBg="<page bg>" slot />` in the
+   hero and `<FixedBack pageBg="<page bg>" dock />` (see "Top chrome"). Other "go home" links →
+   `navigate("/", "<page bg>", resolvedTheme === "dark" ? "#18191B" : "#EFF0F1")`.
 6. Images → `public/images/<slug>/`, referenced as `/images/<slug>/file.ext` from plain `<img>`.
 7. Linking a case study from home: add or edit a `PROJECTS` entry with `id`, `title`, `description`,
    `tags`, `team`, `cta: "read"`, `href: "/work/<slug>"`, `bgColor: "<page bg>"` (+ `introBackground` if it

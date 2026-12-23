@@ -1,163 +1,16 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { useTheme } from "next-themes";
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
+import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import styles from "./Hero.module.css";
+import home from "./HomeChrome.module.css";
+// The case studies' buttons live in ShipTurtle's Project Snapshot (no
+// shared component); reused from there, not copied.
+import caseStudy from "../shipturtle/ProjectSnapshot.module.css";
+import { caveat } from "../shipturtle/fonts";
 import { AudioPlayer } from "./AudioPlayer";
-
-const pillClass =
-  "flex shrink-0 items-center justify-center rounded-[98px] bg-[#EFF0F1] px-[28px] py-[16px] shadow-[10px_10px_20px_0px_rgba(24,25,27,0.18),-10px_-10px_20px_0px_rgba(255,255,255,0.95)] dark:bg-[#18191B] dark:shadow-[5px_5px_10px_0px_rgba(0,0,0,0.7),-5px_-5px_10px_0px_rgba(82,87,94,0.55)]";
-
-function PortfolioBadge() {
-  return (
-    <div data-hero-portfolio-badge className={pillClass}>
-      <p className="whitespace-nowrap font-mono text-[18px] font-bold tracking-[-0.1px] text-[#18191B] dark:text-[#EFF0F1]">
-        PORTFOLIO
-      </p>
-    </div>
-  );
-}
-
-// Item 5: split the flat Figma toggle export into an independently
-// animatable track + thumb. Track keeps the original gradients/filters;
-// the thumb is a separate full-size SVG layer that slides via
-// `transform: translateX()`. Wired to next-themes: "on" (thumb right,
-// moon visible) = dark mode; "off" (thumb left) = light mode, which is
-// also the default for every new visitor.
-const TOGGLE_ON_X = 0;
-const TOGGLE_OFF_X = -21.76;
-
-function ThemeToggle() {
-  // `theme` is undefined on the very first client render (next-themes
-  // hasn't read localStorage into React state yet, even though the actual
-  // <html> class is already correct via its blocking inline script) - the
-  // `mounted` guard keeps this component's own visual state matching the
-  // real default (light / "off") until that first effect runs, so there's
-  // no mismatched flash of the thumb jumping position after hydration.
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  const isOn = mounted && resolvedTheme === "dark";
-
-  return (
-    <button
-      type="button"
-      aria-label="Toggle dark mode"
-      aria-pressed={isOn}
-      onClick={() => setTheme(isOn ? "light" : "dark")}
-      data-theme-toggle
-      className="relative h-[31px] w-[53.842px] shrink-0 cursor-pointer border-none bg-transparent p-0"
-    >
-      <span
-        className="absolute block"
-        style={{ top: "-37.42%", right: "-36.4%", bottom: "-89.03%", left: "-36.4%" }}
-      >
-        <svg
-          width="93.0421"
-          height="70.2"
-          viewBox="0 0 93.0421 70.2"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="absolute inset-0"
-        >
-          <g filter="url(#toggle-shadow)">
-            <rect x="19.6" y="11.6" width="53.8421" height="31" rx="15.5" fill="url(#toggle-rim)" />
-            <g filter="url(#toggle-inner-shadow)">
-              <rect x="20.6859" y="12.6879" width="51.6667" height="28.8246" rx="14.4123" fill="#FE5B2A" />
-            </g>
-          </g>
-          <defs>
-            <filter id="toggle-shadow" x="0" y="0" width="93.0421" height="70.2" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
-              <feFlood floodOpacity="0" result="BackgroundImageFix" />
-              <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
-              <feOffset dy="8" />
-              <feGaussianBlur stdDeviation="9.8" />
-              <feComposite in2="hardAlpha" operator="out" />
-              <feColorMatrix type="matrix" values="0 0 0 0 0.101961 0 0 0 0 0.0705882 0 0 0 0 0.0392157 0 0 0 0.4 0" />
-              <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow" />
-              <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape" />
-            </filter>
-            <filter id="toggle-inner-shadow" x="20.6859" y="12.6879" width="51.6667" height="33.8246" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
-              <feFlood floodOpacity="0" result="BackgroundImageFix" />
-              <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
-              <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
-              <feMorphology radius="2" operator="erode" in="SourceAlpha" result="effect1_innerShadow" />
-              <feOffset dy="5" />
-              <feGaussianBlur stdDeviation="3.3" />
-              <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
-              <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.56 0" />
-              <feBlend mode="normal" in2="shape" result="effect1_innerShadow" />
-            </filter>
-            <linearGradient id="toggle-rim" x1="46.2491" y1="42.6" x2="46.2491" y2="11.6" gradientUnits="userSpaceOnUse">
-              <stop stopColor="white" />
-              <stop offset="1" stopColor="#737373" stopOpacity="0.55" />
-            </linearGradient>
-          </defs>
-        </svg>
-
-        <svg
-          width="93.0421"
-          height="70.2"
-          viewBox="0 0 93.0421 70.2"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="absolute inset-0"
-          style={{
-            transform: `translateX(${isOn ? TOGGLE_ON_X : TOGGLE_OFF_X}px)`,
-            transition: "transform 280ms ease",
-          }}
-        >
-          <circle cx="57.4011" cy="27.0984" r="13.3246" fill="url(#toggle-thumb-rim)" />
-          <circle cx="57.3993" cy="27.1005" r="12.2368" fill="url(#toggle-thumb-texture)" />
-          {isOn && (
-            <path
-              d="M57.8727 21.6909H59.4182V20.1455H60.9636V18.6H56.3273V20.1455H57.8727V21.6909ZM50.1455 32.5091H51.6909V30.9636H50.1455V32.5091ZM51.6909 34.0545H53.2364V32.5091H51.6909V34.0545ZM48.6 30.9636H50.1455V29.4182H51.6909V27.8727H50.1455V26.3273H48.6V30.9636ZM53.2364 35.6H60.9636V34.0545H53.2364V35.6ZM51.6909 30.9636H57.8727V29.4182H51.6909V30.9636ZM60.9636 34.0545H62.5091V32.5091H60.9636V34.0545ZM57.8727 29.4182H59.4182V27.8727H57.8727V29.4182ZM62.5091 32.5091H64.0545V30.9636H62.5091V32.5091ZM59.4182 27.8727H60.9636V21.6909H59.4182V27.8727ZM64.0545 30.9636H65.6V23.2364H64.0545V30.9636ZM60.9636 21.6909H62.5091V20.1455H60.9636V21.6909ZM62.5091 23.2364H64.0545V21.6909H62.5091V23.2364Z"
-              fill="#18191B"
-            />
-          )}
-          <defs>
-            <linearGradient id="toggle-thumb-rim" x1="57.1292" y1="13.7738" x2="57.4011" y2="40.423" gradientUnits="userSpaceOnUse">
-              <stop offset="0.503066" stopColor="white" />
-              <stop offset="1" stopColor="#9D9D9D" />
-            </linearGradient>
-            {/* Restored from the original Figma export: a real pinwheel
-                texture, not a "missing image" artifact as I'd first assumed. */}
-            <pattern
-              id="toggle-thumb-texture"
-              patternUnits="userSpaceOnUse"
-              patternTransform="matrix(2.9 0 0 2.9 55.9493 25.6505)"
-              preserveAspectRatio="none"
-              viewBox="0 0 29 29"
-              width="1"
-              height="1"
-            >
-              <rect width="14.5" height="14.5" fill="#F4F3F3" />
-              <path d="M0 0H14.5L7.07738 7.07738L0 14.5V0Z" fill="#BBB8B8" />
-              <rect x="14.5" width="14.5" height="14.5" fill="#D9D9D9" />
-              <rect y="14.5" width="14.5" height="14.5" fill="#D9D9D9" />
-              <path d="M14.5 14.5H29V29H14.5V14.5Z" fill="#F4F3F3" />
-              <path d="M14.5 14.5H29L21.5774 21.5774L14.5 29V14.5Z" fill="#BBB8B8" />
-            </pattern>
-          </defs>
-        </svg>
-        {!isOn && (
-          <img
-            src="/images/hero/theme-toggle-sun.svg"
-            alt=""
-            className="pointer-events-none absolute h-[19px] w-[19px]"
-            style={{
-              left: "47.9px",
-              top: "17.6px",
-              transform: `translateX(${TOGGLE_OFF_X}px)`,
-              transition: "transform 280ms ease",
-            }}
-          />
-        )}
-      </span>
-    </button>
-  );
-}
+import { scrollToSection } from "./scrollToSection";
 
 // Item 4: splits text into individually-hoverable letters. Hovering "D"
 // tilts and recolors only "D" (see .letter:hover in Hero.module.css) -
@@ -194,13 +47,16 @@ function HoverLetters({ text, leadingTrim }: { text: string; leadingTrim?: numbe
   );
 }
 
+// The two handwritten lines (eyebrow and roles): Figma Caveat Regular 20,
+// uppercase, 1px tracking. The Figma text spaces its words out with runs of
+// spaces; word-spacing gives the same air with ordinary text.
+const handClass = `${caveat.className} whitespace-nowrap text-[20px] uppercase leading-[normal] tracking-[1px] [word-spacing:0.15em] text-[#18191B] dark:text-[#EFF0F1]`;
+
 function Eyebrow() {
   return (
     <div data-hero-eyebrow className="flex items-baseline gap-[8px]">
       <span className="h-[8px] w-[8px] shrink-0 bg-[#FE5B2A] opacity-80" />
-      <p className="whitespace-nowrap font-outfit text-[20px] uppercase tracking-[1px] text-[#18191B] dark:text-[#EFF0F1]">
-        Hi ! I&rsquo;m Jeevitesh Gaur. A&mdash;
-      </p>
+      <p className={handClass}>Hi I&rsquo;m Jeevitesh Gaur. A-</p>
     </div>
   );
 }
@@ -300,75 +156,72 @@ function Headline() {
   );
 }
 
-function LocationPill() {
+// Under the headline (Figma 3252:12356 and the two "Container" chips): the
+// roles in the eyebrow's hand, then the landing's blue tags (#0059FF on
+// rgba(0,89,255,0.11), Bricolage Medium 16 on a 12px line, 6 / 8px padding,
+// 4px corners). Information, not controls: no hover. The chips sit on the
+// copy's left edge with a 12px gap (Figma had them 3px in and 45px apart).
+// At 1440 x 900 the roles start at y 557 and the chips at y 611, as in Figma.
+function HeroMeta() {
+  const chipClass =
+    "rounded-[4px] bg-[rgba(0,89,255,0.11)] px-[8px] py-[6px] font-bricolage text-[16px] font-medium capitalize leading-[12px] tracking-[-0.2px] whitespace-nowrap text-[#0059FF] dark:bg-[rgba(96,149,249,0.16)] dark:text-[#8DB2FF]";
   return (
-    <div data-hero-info-pill className={pillClass}>
-      <p className="whitespace-nowrap font-mono text-[15px] tracking-[-0.1px] text-[#18191B] dark:text-[#EFF0F1]">
-        Ahmedabad, Gujarat
+    <div data-hero-meta className="mt-[57px] flex flex-col items-start gap-[29px]">
+      <p data-hero-roles className={handClass}>
+        Interaction Designer
+        <span aria-hidden="true" className="mx-[0.75em]">\</span>
+        <span className="sr-only">and </span>
+        Product Designer
       </p>
+      <div data-hero-chips className="flex flex-wrap gap-[12px]">
+        <p className={chipClass} style={headlineTextStyle}>
+          Ahmedabad, India
+        </p>
+        <p className={chipClass} style={headlineTextStyle}>
+          Graduating 2027
+        </p>
+      </div>
     </div>
   );
 }
 
-function GradYearPill() {
-  return (
-    <div data-hero-info-pill className={pillClass}>
-      <p className="whitespace-nowrap font-mono text-[15px] tracking-[-0.1px] text-[#18191B] dark:text-[#EFF0F1]">
-        Graduating 2027
-      </p>
-    </div>
-  );
-}
-
-// Scrolls to the Featured Projects section on the same page - that's the
-// site's actual "work" destination, there's no separate work index route.
-//
-// Hover sequence:
-// 1. A darker orange fill starts squeezed to a zero-height horizontal
-//    line at the vertical center (scaleY(0)) and grows outward to both
-//    edges at once (scaleY(1)) - a curtain pushing from the middle
-//    toward the top and bottom simultaneously, not a top-down wipe.
-// 2. The text/arrow react on a short delay, timed to when the fill has
-//    mostly covered the button, not from the very first frame.
-// 3. The arrow rotates from its resting up-right point to point toward
-//    the bottom.
+// The hero's one primary button, in the case studies' "Read Case Study"
+// style. A real link to Featured Projects (the site's "work" destination);
+// the click scrolls there smoothly, or instantly under reduced motion.
 function ViewWorkCta() {
+  const reduced = useReducedMotion();
+  const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!scrollToSection("featured-projects", !!reduced)) return;
+    e.preventDefault();
+    history.replaceState(null, "", "#featured-projects");
+  };
+
   return (
-    <button
-      type="button"
-      data-view-work
-      onClick={() => document.getElementById("featured-projects")?.scrollIntoView({ behavior: "smooth" })}
-      className="group relative flex shrink-0 items-center gap-[10px] overflow-hidden rounded-[98px] bg-[#FE5B2A] px-[28px] py-[16px] shadow-[0px_20px_20px_0px_rgba(26,18,10,0.42)]"
-    >
-      <span
-        aria-hidden
-        className="absolute inset-0 z-[1] origin-center scale-y-0 bg-[#E75326] transition-transform duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:scale-y-100"
-      />
-      <span className="absolute inset-0 z-[2] rounded-[inherit] shadow-[inset_0px_-5px_4px_0px_rgba(255,255,255,0.31),inset_0px_8px_6.3px_0px_rgba(0,0,0,0.25)]" />
-      <p className="relative z-[3] whitespace-nowrap font-mono text-[15px] font-extrabold tracking-[-0.1px] text-[#EFF0F1] transition-transform delay-150 duration-200 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:scale-110">
-        View Work
-      </p>
-      <img
-        src="/images/hero/cta-arrow.svg"
-        alt=""
-        className="relative z-[3] h-[12px] w-[12px] -rotate-90 transition-transform delay-150 duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:-rotate-45"
-      />
-    </button>
+    <a href="#featured-projects" data-view-work className={`${caseStudy.ctaPrimary} ${home.cta}`} onClick={onClick}>
+      <span>See what I made</span>
+      <img src="/images/shipturtle/cta-arrow.svg" alt="" width={14} height={14} className={caseStudy.ctaArrow} />
+    </a>
   );
 }
 
-// The uploaded photo already has its rounded frame + light stroke baked
-// in, so this is just the image sized in place with the Figma drop
-// shadow - no extra card/border wrapper on top of it. Right edge matches
-// the header's own right inset (93px) so it lines up with the toggle,
-// rather than Figma's literal (and slightly different) photo offset.
-function HeroPhoto() {
+// The designer's sketch (Figma 1582:1729, layer "image 86": 354 x 531, dark
+// lines on a transparent background), mirrored as in Figma so he faces the
+// copy. Figma box: x 958, y 209, so 128px in from the right edge with its
+// centre 474.5 / 900 = 52.72% down the hero. Dark mode turns the lines
+// light with a filter (invert, then hue-rotate to keep their blue-grey
+// tint) rather than a second file.
+function HeroIllustration() {
   return (
-    <img
-      src="/images/hero-photo.jpg"
-      alt="Jeevitesh Gaur"
+    <Image
+      src="/images/hero/hero-illustration.webp"
+      alt="Illustration of Jeevitesh Gaur at his desk"
+      width={354}
+      height={531}
+      priority
+      sizes="(max-width: 1023px) 260px, 25vw"
       data-hero-photo
-      className="absolute right-[93px] top-[25.22%] h-[408px] w-[297px] object-cover object-bottom shadow-[0px_20px_40px_0px_rgba(26,18,10,0.42)]"
+      className="absolute right-[128px] top-[calc(52.72%_-_265.5px)] h-[531px] w-[354px] -scale-x-100 select-none dark:hue-rotate-180 dark:invert"
     />
   );
 }
@@ -377,15 +230,16 @@ function HeroPhoto() {
 // converted to percentages of the section's height so the whole canvas
 // scales to fit any viewport - see Hero.module.css: section is `h-screen`
 // instead of a fixed 900px, which is what makes it fit without scrolling.
+// The fixed header above it lives in HomeHeader.tsx (outside ScaleStage).
 //
-//   Header   x=93  y=19  h=56           -> top 19/900  = 2.11%
 //   Eyebrow  x=96  y=~240 (Frame 491)   -> top 240/900 = 26.67%
-//   Photo    x=1012 y=227 w=297 h=408   -> top 227/900 = 25.22%, right 1440-1012-297=131px
-//   CTA row  x=103 y=594 w=642 h=55     -> top 594/900 = 66%
-//   Nav bar  x=598 y=793 w=244 h=78     -> bottom (900-871)/900 = 3.22%, centered
+//   Roles    y=557, chips y=611 (in the copy column, under the headline)
+//   Sketch   354x531 at (958, 209), mirrored -> right 128px, top 52.72% - 265.5px
+//   CTA      centred on the page, y=724      -> top 724/900 = 80.44%
+// Below 1440 the hero is a grid in normal flow (home-responsive.css).
 export function Hero() {
   return (
-    <section data-hero-section className="relative h-screen overflow-visible bg-[#EFF0F1] dark:bg-[#18191B]">
+    <section id="home-hero" data-hero-section className="relative h-screen overflow-visible bg-[#EFF0F1] dark:bg-[#18191B]">
       <span
         aria-hidden
         className="pointer-events-none absolute bottom-[-0.8px] left-0 z-10 h-[0.8px] w-full bg-[#C3C4C8]"
@@ -411,21 +265,15 @@ export function Hero() {
       {/* Item 2: this whole block scales up from 92% and fades in together,
           the instant IntroLoader's exit panel finishes (see Hero.module.css). */}
       <div data-hero-content className={`absolute inset-0 mx-auto max-w-[1440px] ${styles.content}`}>
-        <header data-hero-header className="absolute left-[93px] right-[93px] top-[2.11%] flex items-center justify-between">
-          <PortfolioBadge />
-          <ThemeToggle />
-        </header>
-
         <div data-hero-copy className="absolute left-[93px] top-[26.67%] flex flex-col gap-[16px]">
           <Eyebrow />
           <Headline />
+          <HeroMeta />
         </div>
 
-        <HeroPhoto />
+        <HeroIllustration />
 
-        <div data-hero-cta-row className="absolute left-[103px] top-[66%] flex translate-y-[3px] items-center gap-[32px]">
-          <LocationPill />
-          <GradYearPill />
+        <div data-hero-cta-row className="absolute left-1/2 top-[80.44%] flex -translate-x-1/2 items-center">
           <ViewWorkCta />
         </div>
       </div>

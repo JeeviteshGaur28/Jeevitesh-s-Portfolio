@@ -7,7 +7,11 @@
 
 /* ---------- static row ---------- */
 
+/* isolation: the ring sets z-index up to 100 on its cards; this keeps that
+   stacking inside the section, so the fixed bar, back button and section
+   dial (z-index 40-60) stay on top of the big centre screen. */
 .section {
+  isolation: isolate;
   margin-top: var(--hg-shots-gap-top);
   padding: var(--hg-shots-row-pad) 0;
   background: var(--hg-bg);

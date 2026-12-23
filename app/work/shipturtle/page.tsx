@@ -14,6 +14,7 @@ import { PerformSection } from "@/components/shipturtle/PerformSection";
 import { CarryForwardSection, ThankYouFooter } from "@/components/shipturtle/ClosingSections";
 import { SectionNav } from "@/components/shipturtle/SectionNav";
 import { BackToTop } from "@/components/shipturtle/BackToTop";
+import { CaseStudyNav, FixedBack } from "@/components/CaseStudyChrome";
 import { instrumentSerif } from "@/components/shipturtle/fonts";
 import styles from "@/components/shipturtle/Hero.module.css";
 
@@ -56,6 +57,8 @@ export const metadata: Metadata = {
 export default function ShipTurtleCaseStudy() {
   return (
     <div className={`${instrumentSerif.variable} ${styles.page}`}>
+      {/* shared chrome: the bar shows once the hero has scrolled away */}
+      <CaseStudyNav revealAfter="st-hero" />
       <div className={styles.heroBand}>
         <Hero />
         <ProjectSnapshot />
@@ -74,10 +77,11 @@ export default function ShipTurtleCaseStudy() {
         <CarryForwardSection />
       </main>
       <ThankYouFooter />
+      {/* takes over from the hero's back button when it reaches the top */}
+      <FixedBack pageBg="#ECECEC" dock />
       <BackToTop />
       {/* fixed section index: dial on wide screens, pill + sheet elsewhere */}
       <SectionNav />
-      
     </div>
   );
 }

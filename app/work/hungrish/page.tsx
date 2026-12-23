@@ -4,7 +4,7 @@ import { HeroCtas } from "@/components/hungrish/HeroCtas";
 import { Snapshot } from "@/components/hungrish/Snapshot";
 import { ScreensShowcase } from "@/components/hungrish/ScreensShowcase";
 import { SmoothScroll } from "@/components/hungrish/SmoothScroll";
-import { CaseStudyNav, type CaseStudyNavTheme } from "@/components/kuldhara/CaseStudyNav";
+import { CaseStudyNav, FixedBack } from "@/components/CaseStudyChrome";
 import { ProblemSolution } from "@/components/hungrish/ProblemSolution";
 import { ResearchApproach } from "@/components/hungrish/ResearchApproach";
 import { Survey } from "@/components/hungrish/Survey";
@@ -55,26 +55,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [OG_IMAGE] },
 };
 
-// The "Available for work" bar from Kuldhara (components/kuldhara/
-// CaseStudyNav.tsx), dressed in the colours and font of the hero's old
-// section pill (white 87% fill, white 53% hairline, ink text, the dark pill
-// for the call to action, Onest). The dot stays blue and blinking.
-const NAV_THEME: CaseStudyNavTheme = {
-  background: "var(--hg-pill)",
-  frost: "transparent",
-  edge: "var(--hg-pill-edge)",
-  text: "var(--hg-hero-nav)",
-  chip: "var(--hg-btn)",
-  chipText: "var(--hg-btn-ink)",
-  font: "var(--font-onest), system-ui, sans-serif",
-};
-
 // Fluid like ShipTurtle (no ScaleStage). Sections follow the Figma frame
 // 2982:2760 top to bottom (see components/hungrish/CLAUDE.md).
 export default function HungrishCaseStudy() {
   return (
     <div className={`${onest.variable} ${bricolageExtraBold.variable} ${bricolageLight.variable} ${tokens.page}`}>
-      <CaseStudyNav theme={NAV_THEME} revealAfter="hg-hero-end" respectReducedMotion />
+      {/* shared chrome: the bar shows once the hero's button row has gone */}
+      <CaseStudyNav revealAfter="hg-hero-end" />
       <HeroIntro />
       <HeroCtas />
       <main id="content">
@@ -98,6 +85,8 @@ export default function HungrishCaseStudy() {
         <Thanks />
       </main>
       <Footer />
+      {/* takes over from the hero's back button when it reaches the top */}
+      <FixedBack pageBg="#FFFFFF" dock />
       <BackToTop />
       <SectionNav />
       <SmoothScroll />

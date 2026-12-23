@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ScaleStage } from "@/components/ScaleStage";
-import { BackButton } from "@/components/vasna/BackButton";
-import { CaseStudyNav } from "@/components/vasna/CaseStudyNav";
+import { CaseStudyNav, FixedBack } from "@/components/CaseStudyChrome";
 import { Hero } from "@/components/vasna/Hero";
 import { AboutProject } from "@/components/vasna/AboutProject";
 import { ResearchQuestion } from "@/components/vasna/ResearchQuestion";
@@ -35,7 +34,7 @@ export default function VasnaCaseStudy() {
           descendants, which would break these (see home page's Hero/
           BottomNav for the same pattern). They render at their own
           real, unscaled size, glued to the actual browser edges. */}
-      <BackButton />
+      <FixedBack pageBg="#193C3C" />
       <CaseStudyNav />
 
       <ScaleStage>

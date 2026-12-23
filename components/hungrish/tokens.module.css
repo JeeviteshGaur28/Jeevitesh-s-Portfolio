@@ -56,8 +56,6 @@
   --hg-hero-sub: #504a59;
   --hg-hero-nav: #24232b;
   --hg-hero-word: rgba(255, 255, 255, 0.35); /* faded wordmark */
-  --hg-pill: rgba(255, 255, 255, 0.87);
-  --hg-pill-edge: rgba(255, 255, 255, 0.53);
   --hg-chip: rgba(255, 255, 255, 0.28);
   --hg-chip-edge: rgba(255, 255, 255, 0.75);
   --hg-chip-solid: rgba(255, 255, 255, 0.86); /* chips over the photo on small screens */

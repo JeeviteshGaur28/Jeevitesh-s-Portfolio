@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 
 // Dark mode uses genuinely different icon assets (monochrome light glyphs
@@ -78,10 +78,22 @@ function Marquee() {
     return () => cancelAnimationFrame(raf);
   }, []);
 
+  // The ends fade by masking the marquee itself (no overlays painted on top
+  // of the edge tiles), so the icons dissolve into whatever is behind them
+  // in either theme. The mask clips at the box's edge, so the box is 12px
+  // taller on each side than before (negative margins keep the layout as
+  // it was) and the tiles' shadows aren't cut at the top and bottom.
   return (
     <div
       data-loadout-marquee
-      className="relative h-[76px] w-full overflow-hidden"
+      className="relative -my-[12px] h-[100px] w-full overflow-hidden"
+      style={
+        {
+          "--fade": "clamp(48px, 12vw, 180px)",
+          WebkitMaskImage: "linear-gradient(90deg, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%)",
+          maskImage: "linear-gradient(90deg, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%)",
+        } as CSSProperties
+      }
       onMouseEnter={() => {
         speedRef.current = SLOW_SPEED;
       }}
@@ -89,14 +101,11 @@ function Marquee() {
         speedRef.current = NORMAL_SPEED;
       }}
     >
-      <div data-loadout-track ref={trackRef} className="absolute left-0 top-0 flex items-center gap-[30px]" style={{ willChange: "transform" }}>
+      <div data-loadout-track ref={trackRef} className="absolute left-0 top-[12px] flex items-center gap-[30px]" style={{ willChange: "transform" }}>
         {[...TOOLS, ...TOOLS].map((tool, i) => (
           <ToolCard key={`${tool.name}-${i}`} name={tool.name} src={tool.src} darkSrc={tool.darkSrc} />
         ))}
       </div>
-      {/* Fade masks - left/right, exactly as Figma has them */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-[90px] bg-gradient-to-r from-[#EFF0F1] to-[rgba(239,240,241,0.62)] dark:from-[#18191B] dark:to-[rgba(24,25,27,0.62)]" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-[90px] bg-gradient-to-l from-[#EFF0F1] to-[rgba(239,240,241,0.6)] dark:from-[#18191B] dark:to-[rgba(24,25,27,0.6)]" />
     </div>
   );
 }
@@ -110,6 +119,7 @@ const revealTransition = { duration: 0.5, ease: [0.65, 0, 0.35, 1] as const };
 export function Loadout() {
   return (
     <motion.div
+      id="loadout"
       data-loadout
       className="border-[0.8px] border-[#c3c4c8] py-[40px]"
       variants={revealVariants}

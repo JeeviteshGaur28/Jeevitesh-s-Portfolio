@@ -74,36 +74,15 @@
 
 @media (min-width: 900px) {
   .nav {
-    /* the nav is 36 (logo) + 16 + 48 (back) tall; the copy keeps the spot
+    /* the nav is 36 (logo) + 16 + 44 (back) tall; the copy keeps the spot
        it had under the old 48px nav row */
-    margin-bottom: -52px;
+    margin-bottom: -48px;
   }
 }
 
-/* Same recipe as the case study's own CTAs (Figma "CTA}" 3083:4330):
-   dark pill, lavender arrow chip, Onest Medium 16. Chip on the left
-   because the arrow points back. 48px tall = tap target. */
-.back {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 14px;
-  height: 48px;
-  padding: 0 20px 0 9px;
-  border: 0;
-  border-radius: var(--hg-radius-pill);
-  background: var(--hg-btn);
-  color: var(--hg-btn-ink);
-  font: 500 16px/1 var(--font-onest), system-ui, sans-serif;
-  cursor: pointer;
-  transition: transform 0.2s ease-out;
-}
+/* The back button is the shared round one (components/CaseStudyChrome);
+   .back is only the hook the intro uses to hide it until the logo lands. */
 
-.back:hover {
-  transform: scale(1.04);
-}
-
-.back:focus-visible,
 .cta:focus-visible {
   outline: 2px solid var(--hg-accent);
   outline-offset: 3px;
@@ -592,25 +571,6 @@
     gap: 12px;
   }
 
-  /* Back becomes a 44px circle with just the arrow (the label stays as the
-     aria-label "Back to home") */
-  .back {
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    gap: 0;
-  }
-
-  .backLabel {
-    display: none;
-  }
-
-  .back .btnChip {
-    background: transparent;
-    color: var(--hg-btn-chip);
-  }
-
   .logo {
     gap: 5px;
     font-size: 20px;
@@ -678,7 +638,6 @@
     animation: none;
   }
 
-  .back,
   .cta {
     transition: none;
   }

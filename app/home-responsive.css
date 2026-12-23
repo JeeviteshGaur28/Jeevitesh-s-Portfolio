@@ -1,6 +1,15 @@
 /* Landing-page-only responsive layer.
    Every rule is scoped to data attributes used exclusively by app/page.tsx
-   and starts below 1440px, keeping the approved 1440px canvas untouched. */
+   and starts below 1440px, keeping the approved 1440px canvas untouched
+   (the one exception is just below). */
+
+/* Hash jumps (the footer's links, a shared /#about link) stop clear of the
+   fixed header instead of under it. The header's own links and the hero
+   CTA work the exact spot out in scrollToSection.ts. */
+#featured-projects,
+#about {
+  scroll-margin-top: 40px;
+}
 
 @media (max-width: 1439.98px) {
   [data-home-main] {
@@ -22,29 +31,92 @@
     padding-top: clamp(72px, 7.29vw, 105px) !important;
   }
 
-  [data-hero-header] {
-    left: clamp(48px, 6.46vw, 93px) !important;
-    right: clamp(48px, 6.46vw, 93px) !important;
+  /* Hero. Below 1440 it leaves the canvas's absolute positions and becomes
+     a grid in normal flow: the copy (with the roles and chips) on the left,
+     the sketch on the right, the CTA centred under both as in Figma (one
+     column below 768). Under the 1440 widths the audio player can't sit
+     beside the swap word with room to spare ("Shapes" is 54% of "Designer
+     Who"), so it goes under the word, which stays right-aligned under
+     "Who". From 1024 the hero still fills the first screen, content
+     centred; the top padding clears the fixed header (24 + 56px). */
+  [data-hero-section] {
+    height: auto !important;
   }
 
+  [data-hero-content] {
+    position: relative !important;
+    inset: auto !important;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "copy art"
+      "cta cta";
+    align-content: center;
+    align-items: center;
+    column-gap: 40px;
+    row-gap: 40px;
+    min-height: 100svh;
+    padding: 124px clamp(48px, 6.46vw, 93px) 72px;
+  }
+
+  /* As wide as "Designer Who", so the swap word lines up under "Who".
+     Copy hugs the CTA row (end / start) so the pair stays together when
+     the sketch is the taller side. */
   [data-hero-copy] {
-    left: clamp(48px, 6.46vw, 93px) !important;
+    position: static !important;
+    grid-area: copy;
+    align-self: end;
+    justify-self: start;
   }
 
   [data-headline-line] {
     font-size: clamp(72px, 6.944vw, 100px) !important;
   }
 
-  [data-hero-photo] {
-    right: clamp(48px, 6.46vw, 93px) !important;
-    width: clamp(238px, 20.625vw, 297px) !important;
-    height: auto !important;
-    aspect-ratio: 297 / 408;
+  [data-headline-second-line] {
+    width: 100% !important;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start !important;
+  }
+
+  [data-headline-line="swap"] {
+    align-self: flex-end;
+    order: 1;
+  }
+
+  /* 40px clear of the word above. margin-bottom: `scale` leaves the 98px
+     layout box as it was, so give back the 10% it no longer fills. */
+  [data-audio-anchor] {
+    position: static !important;
+    order: 2;
+    margin-top: 40px;
+    margin-bottom: -10px;
+    scale: 0.9;
+    transform: none !important;
+    transform-origin: left top;
+  }
+
+  [data-hero-meta] {
+    gap: clamp(18px, 2vw, 29px) !important;
+    margin-top: clamp(28px, 3.96vw, 57px) !important;
   }
 
   [data-hero-cta-row] {
-    left: clamp(52px, 7.15vw, 103px) !important;
-    gap: clamp(16px, 2.22vw, 32px) !important;
+    position: static !important;
+    grid-area: cta;
+    align-self: start;
+    justify-self: center;
+    transform: none !important;
+  }
+
+  /* The sketch: 354px wide at 1440, shrinking with the width. */
+  [data-hero-photo] {
+    position: static !important;
+    grid-area: art;
+    width: clamp(252px, 24.58vw, 354px) !important;
+    height: auto !important;
+    aspect-ratio: 2 / 3;
   }
 
   [data-project-card] {
@@ -94,23 +166,6 @@
     font-size: clamp(70px, 6.5vw, 78px) !important;
   }
 
-  [data-audio-anchor] {
-    scale: 0.88;
-    transform-origin: left center;
-  }
-
-  [data-hero-photo] {
-    width: 232px !important;
-  }
-
-  [data-hero-info-pill],
-  [data-view-work] {
-    padding: 14px 21px !important;
-  }
-
-  [data-hero-cta-row] {
-    top: 68% !important;
-  }
 
   [data-footer-right-inner] {
     padding-left: 34px !important;
@@ -137,69 +192,18 @@
     padding-inline: clamp(28px, 5vw, 48px) !important;
   }
 
-  [data-hero-section] {
-    height: 1100px !important;
-    min-height: 100svh;
-  }
-
+  /* Tablets: as tall as the content, not the screen. */
   [data-hero-content] {
-    position: relative !important;
-    inset: auto !important;
-    width: 100%;
-    height: 100%;
-  }
-
-  [data-hero-header] {
-    top: 24px !important;
-    left: clamp(32px, 5vw, 48px) !important;
-    right: clamp(32px, 5vw, 48px) !important;
-  }
-
-  [data-hero-copy] {
-    top: 160px !important;
-    left: clamp(32px, 5vw, 48px) !important;
-    right: clamp(32px, 5vw, 48px);
+    min-height: 0;
+    padding: 124px clamp(32px, 5vw, 48px) 72px;
   }
 
   [data-headline-line] {
     font-size: clamp(62px, 8vw, 76px) !important;
   }
 
-  [data-headline-second-line] {
-    width: 100% !important;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start !important;
-  }
-
-  [data-headline-line="swap"] {
-    align-self: flex-end;
-    order: 1;
-  }
-
-  [data-audio-anchor] {
-    position: static !important;
-    order: 2;
-    margin-top: 18px;
-    scale: 0.9;
-    transform: none !important;
-    transform-origin: left top;
-  }
-
-  [data-hero-cta-row] {
-    top: 520px !important;
-    left: clamp(32px, 5vw, 48px) !important;
-    right: clamp(32px, 5vw, 48px);
-    flex-wrap: wrap;
-    row-gap: 16px !important;
-  }
-
   [data-hero-photo] {
-    top: 660px !important;
-    right: auto !important;
-    left: 50%;
-    width: 270px !important;
-    transform: translateX(-50%);
+    width: clamp(200px, 27vw, 260px) !important;
   }
 
   [data-project-row] {
@@ -261,11 +265,6 @@
 
   [data-loadout-heading] {
     padding-bottom: 48px !important;
-  }
-
-  [data-testimonial-filters] {
-    flex-wrap: wrap;
-    gap: 24px !important;
   }
 
   [data-testimonial-cards] {
@@ -338,12 +337,6 @@
     height: 170px !important;
   }
 
-  [data-back-to-top] {
-    left: 50% !important;
-    top: 70px !important;
-    transform: translateX(-50%);
-  }
-
   [data-footer-row] {
     flex-direction: column;
   }
@@ -368,15 +361,12 @@
     row-gap: 16px !important;
   }
 
+  /* The bottom padding keeps the copyright lines clear of the fixed
+     back-to-top button (48px, 24px from the bottom). */
   [data-copyright-bar] {
-    height: 150px !important;
-    padding: 24px 38px 86px !important;
-  }
-
-  [data-bottom-nav-shell] {
-    bottom: 20px !important;
-    scale: 0.9;
-    transform-origin: bottom center;
+    height: auto !important;
+    min-height: 150px;
+    padding: 24px 38px 88px !important;
   }
 }
 
@@ -394,34 +384,45 @@
     padding: 64px 18px 28px !important;
   }
 
-  [data-hero-header] {
-    top: 16px !important;
-    left: 18px !important;
-    right: 18px !important;
-  }
-
-  [data-hero-portfolio-badge] {
-    padding: 13px 19px !important;
-  }
-
-  [data-hero-portfolio-badge] p {
-    font-size: 14px !important;
+  /* One column: copy (roles and chips included), then the CTA on the copy's
+     left edge, then the sketch. The sketch gets what is left of the first
+     screen (svh, so the browser's own bars count) above the nav pill at the
+     bottom, between 160 and 300px tall, so all of it shows on first load. */
+  [data-hero-content] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "copy"
+      "cta"
+      "art";
+    row-gap: 28px;
+    padding: 84px 20px 112px;
   }
 
   [data-hero-copy] {
-    top: 126px !important;
-    left: 20px !important;
-    right: 20px !important;
     gap: 13px !important;
+  }
+
+  [data-hero-cta-row] {
+    justify-self: start;
   }
 
   [data-hero-eyebrow] {
     gap: 6px !important;
   }
 
-  [data-hero-eyebrow] p {
-    font-size: clamp(12px, 3.5vw, 15px) !important;
-    letter-spacing: 0.65px !important;
+  [data-hero-eyebrow] p,
+  [data-hero-roles] {
+    font-size: clamp(15px, 4.4vw, 18px) !important;
+    letter-spacing: 0.6px !important;
+  }
+
+  [data-hero-meta] {
+    gap: 14px !important;
+    margin-top: 4px !important;
+  }
+
+  [data-hero-chips] p {
+    font-size: 14px !important;
   }
 
   [data-hero-eyebrow] > span {
@@ -435,43 +436,18 @@
     letter-spacing: 0 !important;
   }
 
+  /* `scale` leaves the 98px layout box as it was; the negative margin gives
+     back the 16% it no longer fills. */
   [data-audio-anchor] {
+    margin-top: 18px;
     scale: 0.84;
-  }
-
-  [data-hero-cta-row] {
-    top: 540px !important;
-    left: 20px !important;
-    right: 20px !important;
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px !important;
-    row-gap: 12px !important;
-  }
-
-  [data-hero-info-pill] {
-    width: 100%;
-    justify-content: center;
-  }
-
-  [data-view-work] {
-    grid-column: 1 / -1;
-    justify-self: center;
-  }
-
-  [data-hero-info-pill],
-  [data-view-work] {
-    padding: 13px 16px !important;
-  }
-
-  [data-hero-info-pill] p,
-  [data-view-work] p {
-    font-size: 12px !important;
+    margin-bottom: -16px;
   }
 
   [data-hero-photo] {
-    top: 790px !important;
-    width: 195px !important;
+    justify-self: center;
+    width: auto !important;
+    height: clamp(160px, calc(100svh - 640px), 300px) !important;
   }
 
   [data-skills-row] {
@@ -530,8 +506,9 @@
     padding: 0 18px 36px !important;
   }
 
+  /* 62px row + the 12px mask room above and below (Loadout.tsx). */
   [data-loadout-marquee] {
-    height: 62px !important;
+    height: 86px !important;
   }
 
   [data-loadout-track] {
@@ -541,19 +518,6 @@
   [data-tool-card] {
     width: 54px !important;
     height: 54px !important;
-  }
-
-  [data-testimonial-filters] {
-    gap: 14px !important;
-    padding: 30px 18px 36px !important;
-  }
-
-  [data-neomorphic-pill] {
-    padding: 13px 18px !important;
-  }
-
-  [data-testimonial-filters] [data-neomorphic-pill] p {
-    font-size: 13px !important;
   }
 
   [data-testimonial-cards] {
@@ -615,10 +579,6 @@
     height: 140px !important;
   }
 
-  [data-back-to-top] {
-    top: 52px !important;
-  }
-
   [data-footer-left],
   [data-footer-right] {
     min-height: 0;
@@ -650,20 +610,17 @@
     align-items: flex-start !important;
     justify-content: center !important;
     gap: 7px;
-    padding: 20px 22px 98px !important;
+    padding: 20px 22px 88px !important;
   }
 
   [data-copyright-bar] p {
     white-space: normal !important;
     font-size: 12px !important;
   }
-
-  [data-bottom-nav-shell] {
-    bottom: 14px !important;
-    scale: 0.82;
-  }
 }
 
+/* Touch has no hover to reveal the Read link, so it sits in the card's
+   bottom-right corner, always visible. */
 @media (hover: none), (pointer: coarse) {
   [data-project-cta] {
     left: auto !important;
@@ -672,14 +629,5 @@
     bottom: 14px !important;
     opacity: 1 !important;
     transform: none !important;
-  }
-
-  [data-project-cta] button,
-  [data-project-cta] > div {
-    padding: 11px 18px !important;
-  }
-
-  [data-project-cta] p {
-    font-size: 15px !important;
   }
 }

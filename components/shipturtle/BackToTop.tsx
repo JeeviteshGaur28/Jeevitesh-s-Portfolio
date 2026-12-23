@@ -7,8 +7,17 @@ import styles from "./BackToTop.module.css";
 // Fixed back-to-top circle, bottom centre. Appears (fade + rise 8px) once
 // "About the Company" reaches the top of the viewport and stays for the
 // rest of the page, Thank You band included.
+//
+// Shared: the home page passes `className` for its colours (--btt-*
+// custom properties, which default to the ShipTurtle values).
 
-export function BackToTop() {
+type BackToTopProps = {
+  /** Shown once this element's top reaches the top of the viewport. */
+  showAfter?: string;
+  className?: string;
+};
+
+export function BackToTop({ showAfter = "about", className }: BackToTopProps = {}) {
   const reduced = useReducedMotion();
   const [shown, setShown] = useState(false);
 
@@ -16,8 +25,8 @@ export function BackToTop() {
     let frame = 0;
     const check = () => {
       frame = 0;
-      const about = document.getElementById("about");
-      setShown(!!about && about.getBoundingClientRect().top <= 0);
+      const anchor = document.getElementById(showAfter);
+      setShown(!!anchor && anchor.getBoundingClientRect().top <= 0);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(check);
@@ -30,10 +39,14 @@ export function BackToTop() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [showAfter]);
 
   return (
-    <div className={styles.wrap} data-shown={shown || undefined} {...(shown ? {} : { inert: "" as unknown as boolean, "aria-hidden": true })}>
+    <div
+      className={className ? `${styles.wrap} ${className}` : styles.wrap}
+      data-shown={shown || undefined}
+      {...(shown ? {} : { inert: "" as unknown as boolean, "aria-hidden": true })}
+    >
       <button
         type="button"
         className={styles.top}

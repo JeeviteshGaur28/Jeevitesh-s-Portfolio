@@ -264,6 +264,7 @@ export function AudioPlayer() {
         <div className="relative h-[9px] w-[120px]">
           <div
             ref={trackRef}
+            data-cursor="hover"
             className="absolute inset-0 cursor-pointer touch-none rounded-full bg-[#737373] shadow-[0px_1.5px_0.5px_0px_#ededed]"
             onPointerDown={handleTrackPointerDown}
           >

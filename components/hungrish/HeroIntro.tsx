@@ -1,8 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { useTheme } from "next-themes";
-import { usePageTransition } from "@/components/PageTransition";
+import { BackCircle } from "@/components/CaseStudyChrome";
 import styles from "./HeroIntro.module.css";
 
 // Hungrish hero (Figma 3083:4319) and its opening.
@@ -232,9 +231,6 @@ const BuddyUse = ({ className }: { className?: string }) => (
 );
 
 export function HeroIntro() {
-  const { navigate } = usePageTransition();
-  const { resolvedTheme } = useTheme();
-  const goHome = () => navigate("/", PAGE_BG, resolvedTheme === "dark" ? "#18191B" : "#EFF0F1");
 
   const r = {
     card: useRef<HTMLDivElement>(null), cardBg: useRef<HTMLDivElement>(null), art: useRef<HTMLDivElement>(null),
@@ -319,14 +315,9 @@ export function HeroIntro() {
                 <span className={styles.logoTile}><BuddyUse /></span>
                 hungrish
               </span>
-              <button ref={r.back} type="button" className={styles.back} onClick={goHome} aria-label="Back to home">
-                <span className={styles.btnChip} aria-hidden="true">
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                    <path d="M12.5 7H1.5M1.5 7L6.5 2M1.5 7L6.5 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-                <span className={styles.backLabel}>Back</span>
-              </button>
+              {/* The shared round back button (CaseStudyChrome). Once it
+                  reaches the top, the page's FixedBack takes over in place. */}
+              <BackCircle ref={r.back} pageBg={PAGE_BG} className={styles.back} slot />
             </div>
             <p ref={r.byline} className={styles.byline}>Jeevitesh Gaur · 2026</p>
           </header>

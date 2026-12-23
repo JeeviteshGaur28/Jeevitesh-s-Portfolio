@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ScaleStage } from "@/components/ScaleStage";
 import { BuriedInTheCrowd } from "@/components/buried-in-the-crowd/BuriedInTheCrowd";
-import { CaseStudyChrome } from "@/components/buried-in-the-crowd/CaseStudyChrome";
+import { CaseStudyNav, FixedBack } from "@/components/CaseStudyChrome";
 import canvasStyles from "@/components/buried-in-the-crowd/CanvasFix.module.css";
 
 export const metadata: Metadata = {
@@ -12,7 +12,9 @@ export const metadata: Metadata = {
 export default function BuriedInTheCrowdPage() {
   return (
     <>
-      <CaseStudyChrome />
+      {/* shared chrome (fixed, outside ScaleStage): bar after 100px, back always */}
+      <FixedBack pageBg="#E9E4D7" />
+      <CaseStudyNav />
       <div className={canvasStyles.canvas}>
         <ScaleStage>
           <BuriedInTheCrowd />

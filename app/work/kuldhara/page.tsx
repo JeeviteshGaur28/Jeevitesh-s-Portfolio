@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { FirstSection } from "@/components/kuldhara/FirstSection";
-import { CaseStudyNav } from "@/components/kuldhara/CaseStudyNav";
+import { CaseStudyNav, FixedBack } from "@/components/CaseStudyChrome";
 import { HeroImage } from "@/components/kuldhara/HeroImage";
 import { OverviewSection } from "@/components/kuldhara/OverviewSection";
 import { StoryBehindIdea } from "@/components/kuldhara/StoryBehindIdea";
@@ -20,7 +20,9 @@ export const metadata: Metadata = {
 export default function KuldharaCaseStudy() {
   return (
     <>
+      {/* shared chrome (fixed): bar after 100px of scroll, back always */}
       <CaseStudyNav />
+      <FixedBack pageBg="#FFF9F0" />
 
       <main className="min-w-[1440px] bg-[#FFF9F0]">
         <FirstSection />

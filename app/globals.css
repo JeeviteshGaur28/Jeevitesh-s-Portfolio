@@ -5,3 +5,23 @@
 html {
   background-color: #eff0f1;
 }
+
+/* The site-wide custom cursor (components/CustomCursor.tsx) adds this class
+   after the first mouse move, only on (hover: hover) and (pointer: fine).
+   It hides the native cursor everywhere, which also covers every
+   cursor: pointer / grab in the pages, so those stay as the fallback if the
+   script never runs. Text fields keep the native text cursor. */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+html.has-custom-cursor
+  :is(
+    textarea,
+    input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="image"], [type="hidden"])
+  ),
+html.has-custom-cursor [contenteditable]:not([contenteditable="false"]),
+html.has-custom-cursor [contenteditable]:not([contenteditable="false"]) * {
+  cursor: text !important;
+}

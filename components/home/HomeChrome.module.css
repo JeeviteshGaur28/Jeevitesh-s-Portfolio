@@ -1,0 +1,54 @@
+/* The home page's dressing of the shared case-study pieces it reuses
+   (back-to-top, the "Read Case Study" button classes). The header has its
+   own module, HomeHeader.module.css. Landing colours: #EFF0F1 / #18191B,
+   orange #FE5B2A, hairline #C3C4C8. */
+
+/* ---------- Back to top ---------- */
+
+.top {
+  --btt-bg: #eff0f1;
+  --btt-border: #c3c4c8;
+  --btt-ink: #18191b;
+  --btt-shadow: rgba(24, 25, 27, 0.16);
+  --btt-accent: #fe5b2a;
+  --btt-accent-shadow: rgba(254, 91, 42, 0.35);
+  --btt-focus: #0059ff;
+}
+
+:global(html.dark) .top {
+  --btt-bg: #18191b;
+  --btt-border: #3a3b40;
+  --btt-ink: #eff0f1;
+  --btt-shadow: rgba(0, 0, 0, 0.5);
+  --btt-focus: #6095f9;
+}
+
+/* Below 900 the nav pill sits at the bottom centre, where this button
+   would be; its Home item does the same job there. */
+@media (max-width: 899.98px) {
+  .top {
+    display: none;
+  }
+}
+
+/* ---------- Case-study buttons and tag, on the home page ----------
+   ShipTurtle's .ctaPrimary / .ctaSecondary / .tag inherit the case
+   study's Bricolage from its page root; the home page sets it here. */
+
+.cta {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-variation-settings: "opsz" 14, "wdth" 100;
+  white-space: nowrap;
+}
+
+/* Secondary (Full Story, Resume) in dark mode: the dark neumorphic pill. */
+:global(html.dark) .cta[data-secondary] {
+  background: #18191b;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.7), -5px -5px 10px rgba(82, 87, 94, 0.55);
+  color: #eff0f1;
+}
+
+:global(html.dark) .cta:focus-visible {
+  outline-color: #eff0f1;
+}
+
