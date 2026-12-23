@@ -123,7 +123,6 @@ Figma node ids are the top-level nodes in `2982:2760`, by y position (rescan 202
 |---|---|---|---|---|
 | 1 | `Hero` | `3083:4319` (y 15) + CTA row `3001:7605` (y 1006) | `top` | "Hungry, or just 1 AM?", own nav (Overview · Research · Product), "Explore the concept", hero image. Add the BACK button (Decision 4). CTA row: "View final screens", "Read full case study" |
 | 2 | `Snapshot` | `2982:4324` (y 1128) | `snapshot` | Project type, summary, contribution, design intent, project, platform, tags, status |
-| 2b | `ScreensShowcase` | not in Figma (hungrish-screens-showcase-prompt.md) | `screens` | Pinned ring of 15 app screens (GSAP ScrollTrigger + page-scoped Lenis in `SmoothScroll.tsx`); "View final screens" links here. See the build log |
 | 3 | `ProblemSolution` | `3126:7480` (y 1902) + lines `2982:4430`–`4433` + buddy `2982:4435` | `problem` | "The problem" / "The solution", joined by connector lines to the Calm buddy (decorative) |
 | 4 | `ResearchApproach` | `3121:7470` (y 2672) | `research` | 4 interviews, 5 apps, 50 surveyed, 66 review signals; Boswell & Kober footnote |
 | 5 | `Survey` | `3121:7472` (y 3177) | `survey` | 56% late night; triggers bars; where it happens; 50% / 30% principle cards |
@@ -136,6 +135,7 @@ Figma node ids are the top-level nodes in `2982:2760`, by y position (rescan 202
 | 12 | `FeatureOverview` | `3022:321` (y 9774) | `features` | 3 screens on the meadow photo |
 | 13 | `Decisions` | `3121:7475` (y 10815, flow strip + Decision 1), `3073:438` / `447` / `456` / `465` (Decisions 2–5), D5 phone `3079:427` | `decisions` | "Five design decisions." |
 | 14 | `ScreensLink` | `3077:3772` (y 15663) | — | built inside `Decisions.tsx`; "View all screens" is a non-navigating placeholder (target TBD, Decision 5) |
+| 13b | `ScreensShowcase` | not in Figma (hungrish-screens-ring-fix-prompt.md; reference `docs/reference/hungrish-screens-ring-reference.html`) | `screens` | Pinned ring of all 27 app screens (GSAP ScrollTrigger + the page's Lenis in `SmoothScroll.tsx`); "View final screens" links here. See the build log |
 | 15 | `Boundaries` | `3022:474` (y 15877) | `boundaries` | "Where I drew the line." |
 | 16 | `DesignSystem` | `3121:7476` (y 16420) | `design-system` | Fonts, colours, spacing, contrast, actions, navigation |
 | 17 | `NextTest` | `3022:557` (y 17940) | `next-test` | "What I still need to test." + first test plan |

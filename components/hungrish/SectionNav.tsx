@@ -29,7 +29,6 @@ import styles from "./SectionNav.module.css";
 // "Thank You" comes into view.
 
 export const SECTIONS = [
-  { id: "screens", label: "Screens" },
   { id: "problem", label: "The problem" },
   { id: "research", label: "Research" },
   { id: "personas", label: "Personas" },
@@ -37,6 +36,7 @@ export const SECTIONS = [
   { id: "hmw", label: "How might we" },
   { id: "the-pause-moved", label: "The pause moved" },
   { id: "decisions", label: "Decisions" },
+  { id: "screens", label: "Screens" },
   { id: "design-system", label: "Design system" },
   { id: "next-test", label: "Next test" },
   { id: "carry-forward", label: "Learnings" },
@@ -134,7 +134,11 @@ export function SectionNav() {
     // thanks line passes mid-screen (ShipTurtle hides as it enters), which
     // keeps "Learnings" readable at the needle.
     const ended = thanks ? thanks.getBoundingClientRect().top < vh * 0.5 : false;
-    setShown(past && !ended);
+    // Steps aside while the screens ring is pinned: the ring fills the
+    // window and its counter sits where the pill does on phones.
+    const ring = document.querySelector<HTMLElement>('#screens[data-mode="ring"]')?.getBoundingClientRect();
+    const pinned = !!ring && ring.top <= 1 && ring.bottom >= vh - 1;
+    setShown(past && !ended && !pinned);
   }, [target]);
 
   useEffect(() => {

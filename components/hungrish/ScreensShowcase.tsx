@@ -4,68 +4,180 @@ import Image from "next/image";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { scrollToY } from "./SmoothScroll";
+import { getLenis, scrollToY } from "./SmoothScroll";
 import styles from "./ScreensShowcase.module.css";
 
 /*
-  Screens showcase: a pinned, scroll-driven ring of the real app screens
-  (after the reference video docs/reference/screens-ring-reference.mp4,
-  but with the active screen centred and big).
+  Screens ring: every app screen, pinned between "Five design decisions" and
+  "Where I drew the line". Ported from the designer's tested reference,
+  docs/reference/hungrish-screens-ring-reference.html (its numbers win).
 
-  - One ScrollTrigger (pin, scrub 0.6) drives a progress
-    value p from 0 to n - 1. Every card is placed from its signed distance to
-    the active slot, d = index - p, through place(): the same function both
-    ways, so the ring never jumps. Only transform and opacity change.
-  - Ring geometry: each step out the card is 0.76x smaller, tucked behind
-    the one in front with a sliver showing, rising slightly and tilting
-    along the arc (the reference's ring turned so the active card sits at
-    the bottom centre). Seen screens fan out to the left, upcoming ones to
-    the right. Desktop shows 4 on each side, phones 1.
-  - Once scrolling rests inside the pin it settles on the nearest screen
-    (420ms, power2.inOut, through Lenis).
-  - Below the cards: "03 / 15" and the caption, also read out (aria-live).
-  - Keyboard: the stage is focusable; left / right arrows (also while the
-    stage is pinned) move one screen. Clicking a visible neighbour goes to it.
-  - Without JS or with reduced motion there is no pin: the same list shows
-    as a horizontally scrollable row with a caption under each screen.
-
-  The You screen is left out: it shows a gmail-style address that may be
-  real (see docs/hungrish-build-log.md).
+  - One big screen in the middle (sharp, full opacity, soft purple shadow).
+    The rest sit small on a full ellipse around it, evenly spaced along the
+    arc: nearest at the bottom left / right, up both sides, meeting at the
+    back above the main screen. 7 a side on desktop, 5 below 700px. They
+    shrink (38% -> 21% of the main height), fade (.78 -> .5) and blur
+    (.8 -> 1.5px) towards the back.
+  - Closed loop: distances wrap round, so the ring is full on the first and
+    last screen too.
+  - One ScrollTrigger (pin + scrub .6) turns progress p from 0 to n - 1 over
+    35vh of scroll per screen; render(p) places every card from its signed
+    distance to p, so forwards and backwards are the same move.
+  - Snap goes through the page's Lenis (SmoothScroll.tsx), not ScrollTrigger's
+    snap (the two fight: a notch bounced back, a fling jumped to the end).
+    110ms after scrolling rests it finishes the move in the direction of
+    travel.
+  - Only transform, opacity and filter change per frame (the main screen's
+    shadow is a layer whose opacity changes).
+  - Without JS or with reduced motion: no pin, no blur, no Lenis; a row
+    that scrolls sideways with a caption under each screen.
 */
 
 const SCREENS = [
-  { slug: "splash", caption: "Splash" },
-  { slug: "welcome", caption: "Welcome" },
-  { slug: "pick-your-buddy", caption: "Pick your buddy" },
-  { slug: "pick-your-apps", caption: "Pick your apps" },
-  { slug: "pop-up", caption: "The pop-up" },
-  { slug: "thinking", caption: "Thinking" },
-  { slug: "the-guess", caption: "The guess" },
-  { slug: "choose", caption: "Choose" },
-  { slug: "the-pause", caption: "The pause" },
-  { slug: "check-in", caption: "Check-in" },
-  { slug: "your-week", caption: "Your week" },
-  { slug: "home", caption: "Home" },
-  { slug: "toolkit", caption: "Toolkit" },
-  { slug: "reset-with-water", caption: "Reset with water" },
-  { slug: "put-it-into-words", caption: "Put it into words" },
+  "Splash",
+  "Welcome",
+  "You’re not alone",
+  "Your name",
+  "When cravings hit",
+  "What comes before",
+  "Pick your buddy",
+  "Your plan",
+  "Our promise",
+  "Pick your apps",
+  "Notifications",
+  "All set",
+  "Home, evening",
+  "The pop-up",
+  "The pop-up in a real app",
+  "Thinking",
+  "The guess",
+  "Choose",
+  "The pause",
+  "Check-in",
+  "Your week",
+  "You",
+  "Toolkit",
+  "Reset with water",
+  "Put it into words",
+  "Home, illustrated",
+  "Home",
 ];
 
 const N = SCREENS.length;
-const pad = (i: number) => String(i).padStart(2, "0");
+const src = (i: number) => `/images/hungrish/screens/${String(i + 1).padStart(2, "0")}.webp`;
 
-/** Ring shape per layout. peek = the sliver of each tucked card, as a share of its own width. */
-const RING = {
-  wide: { visible: 4, peek: 0.3, rise: 0.05, tilt: 6 },
-  narrow: { visible: 1, peek: 0.2, rise: 0.04, tilt: 4 },
+const AR = 402 / 874; // the app's screen frame
+const SCROLL_PER_SCREEN = 0.35; // of the viewport height
+const SNAP_IDLE = 110; // ms without scrolling before the ring settles
+const SNAP_S = 0.45;
+const CLEAR = 8; // px kept between a settled ring screen and the main screen
+const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+const smooth = (t: number) => t * t * (3 - 2 * t);
+
+type Geo = {
+  h: number; // main screen height
+  front: number; // nearest ring screen height
+  back: number; // farthest
+  cx: number;
+  cy: number;
+  Rx: number;
+  Ry: number;
+  floor: number; // lowest centre a ring screen may have
+  side: number;
+  arc: (u: number) => number; // ring slot (1 .. side + .5) -> angle (0 front, PI back)
 };
-const STEP = 0.76; // scale per step out: 1, .76, .58, .44, .33
-const MIN_SCALE = 0.34;
-const FADE = 0.6; // steps over which a card fades beyond the visible ones
-const SCROLL_PER_SCREEN = 0.7; // of the viewport height
-const SNAP_IDLE = 110; // ms without scrolling before the ring settles on a screen
-const SNAP_MS = 420;
-const power2InOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+/** Reference measure() for a given main height h and centre shift dy:
+    ellipse, and even spacing along the arc. */
+function layout(W: number, H: number, h: number, dy: number): Geo {
+  const mob = W < 700;
+  const side = mob ? 5 : 7;
+  const front = (mob ? 0.3 : 0.38) * h;
+  const back = (mob ? 0.17 : 0.21) * h;
+  const cy = (mob ? 0.445 : 0.475) * H + dy;
+  const Ry = cy - back / 2 - 14;
+  const Rx = Math.min(W / 2 - (mob ? 0.12 : 0.17) * h * AR - (mob ? 22 : 10), 0.62 * H);
+  const floor = H - front / 2 - (mob ? 64 : 10);
+
+  // arc length along the half ellipse, sampled
+  const M = 400;
+  const pts = [0];
+  for (let k = 1; k <= M; k++) {
+    const a = ((k - 0.5) / M) * Math.PI;
+    pts.push(pts[k - 1] + (Math.hypot(Rx * Math.cos(a), Ry * Math.sin(a)) * Math.PI) / M);
+  }
+  // the first ring slot clears the main screen: beside it on desktop, below it on phones
+  const need = (h * AR) / 2 + (front * AR) / 2 + Math.max(10, 0.02 * W);
+  const a1 = mob ? Math.acos(clamp((h / 2 + front / 2 + 10) / Ry, 0, 0.95)) : Math.asin(clamp(need / Rx, 0, 0.98));
+  const L = pts[M];
+  const s1 = pts[Math.round((a1 / Math.PI) * M)];
+  const arc = (u: number) => {
+    const s = lerp(s1, L, (u - 1) / (side + 0.5 - 1));
+    let lo = 0;
+    let hi = M;
+    while (hi - lo > 1) {
+      const m = (lo + hi) >> 1;
+      if (pts[m] < s) lo = m;
+      else hi = m;
+    }
+    return ((lo + (s - pts[lo]) / (pts[hi] - pts[lo] || 1)) / M) * Math.PI;
+  };
+  return { h, front, back, cx: W / 2, cy, Rx, Ry, floor, side, arc };
+}
+
+/** How far the settled ring screens reach into the main screen (+ CLEAR px):
+    from above (the back of the ring) and from the sides. */
+function overlap(G: Geo) {
+  const mw = G.h * AR;
+  const m = { l: G.cx - mw / 2 - CLEAR, r: G.cx + mw / 2 + CLEAR, t: G.cy - G.h / 2 - CLEAR, b: G.cy + G.h / 2 + CLEAR };
+  let top = 0;
+  let side = 0;
+  for (let u = 1; u <= G.side; u++) {
+    const q = ringPose(G, u, 1); // symmetric: one side is enough
+    const w = q.h * AR;
+    const ox = Math.min(q.x + w / 2, m.r) - Math.max(q.x - w / 2, m.l);
+    const oy = Math.min(q.y + q.h / 2, m.b) - Math.max(q.y - q.h / 2, m.t);
+    if (ox > 0 && oy > 0) {
+      if (q.y < m.t) top = Math.max(top, oy);
+      else side = Math.max(side, ox);
+    }
+  }
+  return { top, side };
+}
+
+/** The reference's sizes, then one change from it: every settled ring screen
+    stays fully visible. In the reference the two back screens tuck ~14px
+    under the main screen's top (desktop) and, on portrait tablets, side
+    screens slip behind it. Screens reaching in from above move the centre
+    down (desktop: 23px); from the side, the main screen shrinks 3% a step. */
+function measure(W: number, H: number): Geo {
+  const mob = W < 700;
+  let h = Math.min(mob ? 0.54 * H : 0.66 * H, ((mob ? 0.5 : 0.42) * W) / AR, 780);
+  let dy = 0;
+  let G = layout(W, H, h, dy);
+  for (let i = 0; i < 12; i++) {
+    const o = overlap(G);
+    if (!o.top && !o.side) break;
+    if (o.side) h *= 0.97;
+    else dy += Math.ceil(o.top);
+    G = layout(W, H, h, dy);
+  }
+  return G;
+}
+
+function ringPose(G: Geo, u: number, sg: number) {
+  const a = G.arc(u);
+  const depth = (1 - Math.cos(a)) / 2; // 0 front, 1 back
+  return {
+    x: G.cx + sg * G.Rx * Math.sin(a),
+    y: Math.min(G.cy + G.Ry * Math.cos(a), G.floor),
+    h: lerp(G.front, G.back, depth),
+    o: lerp(0.78, 0.5, depth),
+    b: lerp(0.8, 1.5, depth),
+  };
+}
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -73,6 +185,7 @@ export function ScreensShowcase() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const glowRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const stRef = useRef<ScrollTrigger | null>(null);
   const activeRef = useRef(0);
   const [active, setActive] = useState(0);
@@ -86,64 +199,81 @@ export function ScreensShowcase() {
 
     const mm = gsap.matchMedia();
     mm.add(
-      {
-        wide: "(min-width: 700px) and (prefers-reduced-motion: no-preference)",
-        narrow: "(max-width: 699.98px) and (prefers-reduced-motion: no-preference)",
-      },
-      (ctx) => {
-        const ring = ctx.conditions?.wide ? RING.wide : RING.narrow;
-        const k = Math.log(1 / STEP);
-        const spread = 0.5 + ring.peek / k; // x of a card = spread * (1 - STEP^s) card widths
+      "(prefers-reduced-motion: no-preference)",
+      () => {
         const cards = cardRefs.current.filter((c): c is HTMLLIElement => !!c);
-        const set = cards.map((el) => ({
-          el,
-          x: gsap.quickSetter(el, "xPercent"),
-          y: gsap.quickSetter(el, "yPercent"),
-          // the "scale" alias does nothing in a quickSetter: set both axes
-          sx: gsap.quickSetter(el, "scaleX"),
-          sy: gsap.quickSetter(el, "scaleY"),
-          r: gsap.quickSetter(el, "rotation", "deg"),
-          o: gsap.quickSetter(el, "opacity"),
-          shown: true,
-        }));
+        const glows = glowRefs.current;
+        const shown = cards.map(() => true);
+        section.dataset.mode = "ring";
 
-        const place = (p: number) => {
-          set.forEach((c, i) => {
-            const d = i - p;
-            const s = Math.abs(d);
-            const dir = Math.sign(d);
-            const fall = 1 - Math.pow(STEP, s); // 0 at the active slot, -> 1 far out
-            const opacity = s <= ring.visible ? 1 : Math.max(0, 1 - (s - ring.visible) / FADE);
-            c.x(-50 + dir * 100 * spread * fall);
-            c.y(-50 - 100 * ring.rise * fall);
-            const sc = Math.max(MIN_SCALE, Math.pow(STEP, s));
-            c.sx(sc);
-            c.sy(sc);
-            c.r(-dir * ring.tilt * fall);
-            c.o(opacity);
-            c.el.style.zIndex = String(1000 - Math.round(s * 100));
-            const shown = opacity > 0;
-            if (shown !== c.shown) {
-              c.shown = shown;
-              c.el.style.visibility = shown ? "visible" : "hidden";
-              c.el.style.willChange = shown ? "transform, opacity" : "auto";
-            }
+        let G = measure(stage.clientWidth, stage.clientHeight);
+        const size = () => {
+          G = measure(stage.clientWidth, stage.clientHeight);
+          stage.style.setProperty("--ring-radius", `${G.h * 0.055}px`);
+          cards.forEach((c) => {
+            c.style.width = `${G.h * AR}px`;
+            c.style.height = `${G.h}px`;
           });
-          const a = Math.min(N - 1, Math.max(0, Math.round(p)));
+        };
+
+        const state = { p: 0 };
+        const render = (p: number) => {
+          for (let i = 0; i < N; i++) {
+            const c = cards[i];
+            let d = i - p;
+            d = ((((d + N / 2) % N) + N) % N) - N / 2; // closed loop: the ring is always full
+            const u = Math.abs(d);
+            const sg = d < 0 ? -1 : 1;
+            if (u >= G.side + 0.5) {
+              if (shown[i]) {
+                shown[i] = false;
+                c.style.visibility = "hidden";
+              }
+              continue;
+            }
+            let q;
+            if (u >= 1) q = ringPose(G, u, sg);
+            else {
+              const r = ringPose(G, 1, sg);
+              const t = smooth(u);
+              const k = Math.pow(u, 1.7);
+              q = {
+                x: lerp(G.cx, r.x, t),
+                y: lerp(G.cy, r.y, k),
+                h: lerp(G.h, r.h, k),
+                o: lerp(1, r.o, clamp((t - 0.25) / 0.75, 0, 1)),
+                b: r.b * clamp((t - 0.35) / 0.65, 0, 1),
+              };
+            }
+            const o = q.o * clamp((G.side + 0.5 - u) / 0.5, 0, 1);
+            const s = q.h / G.h;
+            const w = G.h * AR * s;
+            if (!shown[i]) {
+              shown[i] = true;
+              c.style.visibility = "visible";
+            }
+            c.style.opacity = String(o);
+            c.style.zIndex = String(100 - Math.round(u * 10));
+            c.style.transform = `translate3d(${q.x - w / 2}px, ${q.y - q.h / 2}px, 0) scale(${s})`;
+            // divided by s: the blur is applied before the scale
+            c.style.filter = q.b > 0.05 ? `blur(${((q.b / s) * 0.8).toFixed(2)}px)` : "none";
+            const g = glows[i];
+            if (g) g.style.opacity = String(u < 0.5 ? 1 - u * 2 : 0);
+          }
+          const a = clamp(Math.round(p), 0, N - 1);
           if (a !== activeRef.current) {
             activeRef.current = a;
             setActive(a);
           }
         };
 
-        section.dataset.mode = "ring";
-        place(0);
+        size();
+        render(0);
 
-        const proxy = { p: 0 };
-        const tween = gsap.to(proxy, {
+        const tween = gsap.to(state, {
           p: N - 1,
           ease: "none",
-          onUpdate: () => place(proxy.p),
+          onUpdate: () => render(state.p),
           scrollTrigger: {
             trigger: section,
             pin: stage,
@@ -157,22 +287,31 @@ export function ScreensShowcase() {
         const st = tween.scrollTrigger ?? null;
         stRef.current = st;
 
-        // Snap to the nearest screen once scrolling rests. Not ScrollTrigger's
-        // own snap: it projects the scroll velocity (a fling or a jump lands
-        // screens away) and its scroll tween fights Lenis. This goes through
-        // Lenis (scrollToY), so the two never pull against each other.
+        const onRefresh = () => {
+          size();
+          render(state.p);
+        };
+        ScrollTrigger.addEventListener("refresh", onRefresh);
+
+        // Snap through Lenis once scrolling rests, finishing the move in the
+        // direction of travel (reference): a notch forward lands one screen
+        // on, a notch back one screen back, a fling stops on a whole screen.
+        let last = 0;
         let idle = 0;
-        let snapping = false;
         const settle = () => {
-          if (!st || snapping) return;
-          const y = window.scrollY;
-          if (y <= st.start + 1 || y >= st.end - 1) return;
-          const per = (st.end - st.start) / (N - 1);
-          const target = st.start + Math.round((y - st.start) / per) * per;
-          if (Math.abs(target - y) < 2) return;
-          snapping = true;
-          scrollToY(target, false, { duration: SNAP_MS / 1000, easing: power2InOut });
-          window.setTimeout(() => (snapping = false), SNAP_MS + 60);
+          if (!st) return;
+          const lenis = getLenis();
+          const y = lenis ? lenis.scroll : window.scrollY;
+          if (y <= st.start || y >= st.end) return;
+          const f = ((y - st.start) / (st.end - st.start)) * (N - 1);
+          const m = f - last;
+          if (Math.abs(f - Math.round(f)) < 0.01) {
+            last = Math.round(f);
+            return;
+          }
+          const k = clamp(Math.abs(m) < 0.12 ? last : m > 0 ? Math.ceil(f - 0.12) : Math.floor(f + 0.12), 0, N - 1);
+          last = k;
+          scrollToY(st.start + ((st.end - st.start) * k) / (N - 1), false, { duration: SNAP_S, easing: easeOutCubic });
         };
         const onScroll = () => {
           window.clearTimeout(idle);
@@ -186,11 +325,14 @@ export function ScreensShowcase() {
         return () => {
           window.clearTimeout(idle);
           window.removeEventListener("scroll", onScroll);
+          ScrollTrigger.removeEventListener("refresh", onRefresh);
           stRef.current = null;
           delete section.dataset.mode;
-          // quickSetter values are not reverted by the context: clear them
-          // so the static row (reduced motion) starts from clean styles
-          gsap.set(cards, { clearProps: "transform,opacity,zIndex,visibility,willChange" });
+          stage.style.removeProperty("--ring-radius");
+          cards.forEach((c) => {
+            for (const p of ["transform", "opacity", "z-index", "visibility", "filter", "width", "height"]) c.style.removeProperty(p);
+          });
+          glows.forEach((g) => g?.style.removeProperty("opacity"));
         };
       },
       section
@@ -199,17 +341,17 @@ export function ScreensShowcase() {
     return () => mm.revert();
   }, []);
 
-  /** Scroll so screen i is the active one (no-op without the ring). */
-  const go = useCallback((i: number) => {
+  /** Scroll so screen i is the main one (no-op without the ring). */
+  const go = useCallback((i: number, duration = 0.9) => {
     const st = stRef.current;
     if (!st) return;
-    const target = Math.min(N - 1, Math.max(0, i));
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    scrollToY(st.start + ((st.end - st.start) * target) / (N - 1), reduced);
+    const target = clamp(i, 0, N - 1);
+    scrollToY(st.start + ((st.end - st.start) * target) / (N - 1), false, { duration });
   }, []);
 
-  // Left / right arrows move one screen while the stage is pinned, even
-  // without focus on it (unless focus is in a field or another widget).
+  // Left / right arrows move one screen while the ring is pinned, unless
+  // focus is in a field or another widget. Nothing is trapped: Tab and the
+  // up / down keys keep working as usual.
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
@@ -218,33 +360,26 @@ export function ScreensShowcase() {
       const t = e.target as HTMLElement | null;
       if (t && t !== document.body && !stageRef.current?.contains(t)) return;
       e.preventDefault();
-      go(activeRef.current + (e.key === "ArrowRight" ? 1 : -1));
+      go(activeRef.current + (e.key === "ArrowRight" ? 1 : -1), 0.6);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [go]);
 
-  // Focused stage, ring: arrows (all four) step through the screens.
-  // Static row (reduced motion / no ring): left / right scroll the row by one screen.
+  // Static row (reduced motion): left / right scroll the row by one screen.
+  // In the ring the window listener above handles the arrows.
   const onStageKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (!stRef.current) {
-      const row = e.currentTarget.querySelector("ul");
-      const card = row?.querySelector("li");
-      const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (!row || !card || !dir) return;
-      e.preventDefault();
-      row.scrollBy({ left: dir * card.getBoundingClientRect().width, behavior: "auto" });
-      return;
-    }
-    const next = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
-    if (!next) return;
+    const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!dir || stRef.current) return;
+    const row = e.currentTarget.querySelector("ul");
+    const card = row?.querySelector("li");
+    if (!row || !card) return;
     e.preventDefault();
-    e.stopPropagation();
-    go(activeRef.current + next);
+    row.scrollBy({ left: dir * card.getBoundingClientRect().width, behavior: "auto" });
   };
 
   return (
-    <section id="screens" ref={sectionRef} className={styles.section} aria-label="Hungrish app screens" data-nav-offset="0">
+    <section id="screens" ref={sectionRef} className={styles.section} aria-label="All Hungrish app screens" data-nav-offset="0">
       <div
         ref={stageRef}
         className={styles.stage}
@@ -254,36 +389,43 @@ export function ScreensShowcase() {
         aria-label="App screens. Use the left and right arrow keys to move between them."
         onKeyDown={onStageKey}
       >
+        <div className={styles.halo} aria-hidden="true" />
         <ul className={styles.track}>
-          {SCREENS.map((sc, i) => (
+          {SCREENS.map((caption, i) => (
             <li
-              key={sc.slug}
+              key={caption}
               ref={(el) => {
                 cardRefs.current[i] = el;
               }}
               className={styles.card}
               aria-current={i === active ? "true" : undefined}
             >
-              <button type="button" tabIndex={-1} className={styles.cardBtn} onClick={() => go(i)} aria-label={`Show ${sc.caption}`}>
+              <button type="button" tabIndex={-1} className={styles.cardBtn} onClick={() => go(i)} aria-label={`Show ${caption}`}>
+                <span
+                  ref={(el) => {
+                    glowRefs.current[i] = el;
+                  }}
+                  className={styles.glow}
+                  aria-hidden="true"
+                />
                 <Image
-                  src={`/images/hungrish/screens/${sc.slug}.webp`}
-                  alt={`${sc.caption} screen of the Hungrish app`}
+                  src={src(i)}
+                  alt={`${caption} screen of the Hungrish app`}
                   width={690}
                   height={1500}
-                  priority={i < 3}
-                  sizes="(max-width: 699px) 64vw, 360px"
+                  sizes="(max-width: 699px) 50vw, 360px"
                   className={styles.img}
                 />
               </button>
-              <p className={styles.rowCaption}>{sc.caption}</p>
+              <p className={styles.rowCaption}>{caption}</p>
             </li>
           ))}
         </ul>
         <p className={styles.counter} aria-live="polite">
           <span className={styles.count}>
-            {pad(active + 1)} / {pad(N)}
+            {active + 1} / {N}
           </span>
-          <span className={styles.caption}>{SCREENS[active].caption}</span>
+          <span className={styles.caption}>{SCREENS[active]}</span>
         </p>
       </div>
     </section>

@@ -63,7 +63,6 @@ export default function HungrishCaseStudy() {
       <HeroCtas />
       <main id="content">
         <Snapshot />
-        <ScreensShowcase />
         <ProblemSolution />
         <ResearchApproach />
         <Survey />
@@ -75,6 +74,7 @@ export default function HungrishCaseStudy() {
         <ThePauseMoved />
         <FeatureOverview />
         <Decisions />
+        <ScreensShowcase />
         <Boundaries />
         <DesignSystem />
         <NextTest />
