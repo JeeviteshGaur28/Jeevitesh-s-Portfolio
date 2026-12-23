@@ -27,8 +27,15 @@ import tokens from "@/components/hungrish/tokens.module.css";
 const TITLE = "Hungrish — Case Study";
 const DESCRIPTION = "A card inside delivery apps, after 10 PM, that asks “Hungry, or something else?”";
 
-// TODO: add the 1200x630 og-image (public/images/hungrish/og-image.png) with
-// alt text as an explicit `images` entry, as ShipTurtle does.
+// Link preview: the settled hero, 1200x630 (an explicit `images` entry keeps
+// og:image:alt, which the opengraph-image convention file drops).
+const OG_IMAGE = {
+  url: "/images/hungrish/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: "Hungrish case study: “Hungry, or just 1 AM?” above two hands holding a phone showing the Hungrish splash screen.",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://jeevitesh-s-portfolio.vercel.app"),
   title: TITLE,
@@ -40,8 +47,9 @@ export const metadata: Metadata = {
     siteName: "Jeevitesh Gaur — Portfolio",
     title: TITLE,
     description: DESCRIPTION,
+    images: [OG_IMAGE],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [OG_IMAGE] },
 };
 
 // Fluid like ShipTurtle (no ScaleStage). Sections follow the Figma frame

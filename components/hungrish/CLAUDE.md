@@ -6,7 +6,7 @@
 - **App screens (export source only):** section `2836:2434` ("Hungrish", 402×874 screens). It is not the case study layout.
 - **One-line description** (metadata, landing card): "A card inside delivery apps, after 10 PM, that asks 'Hungry, or something else?'"
 - **Landing card:** title "Hungrish", tags Mobile app · UI/UX · Interaction design, team solo, card art: MP4 thumb with a still poster (see Assets).
-- **Status:** not started (tokens and sections below are partly filled; see TODOs).
+- **Status:** built on branch `hungrish-case-study` (2026-12-23), all 20 sections plus chrome, not merged or deployed. The build log (`docs/hungrish-build-log.md`) and final report (`docs/hungrish-final-report.md`) list what still needs the designer. All values now live in `tokens.module.css`; the token tables below are the original brief and are not kept in sync.
 
 ## Scope for this work
 - Work only in `app/work/hungrish/`, `components/hungrish/` and `public/images/hungrish/`.
@@ -134,15 +134,17 @@ Figma node ids are the top-level nodes in `2982:2760`, by y position (rescan 202
 | 11 | `ThePauseMoved` | `3121:7474` (y 8850) | `the-pause-moved` | Before / after |
 | 12 | `FeatureOverview` | `3022:321` (y 9774) | `features` | 3 screens on the meadow photo |
 | 13 | `Decisions` | `3121:7475` (y 10815, flow strip + Decision 1), `3073:438` / `447` / `456` / `465` (Decisions 2–5), D5 phone `3079:427` | `decisions` | "Five design decisions." |
-| 14 | `ScreensLink` | `3077:3772` (y 15663) | — | "View all screens" (target TBD, Decision 5) |
+| 14 | `ScreensLink` | `3077:3772` (y 15663) | — | built inside `Decisions.tsx`; "View all screens" is a non-navigating placeholder (target TBD, Decision 5) |
 | 15 | `Boundaries` | `3022:474` (y 15877) | `boundaries` | "Where I drew the line." |
 | 16 | `DesignSystem` | `3121:7476` (y 16420) | `design-system` | Fonts, colours, spacing, contrast, actions, navigation |
 | 17 | `NextTest` | `3022:557` (y 17940) | `next-test` | "What I still need to test." + first test plan |
 | 18 | `CarryForward` | `3115:451` (y 18403) | `carry-forward` | "What I'd carry forward" |
-| 19 | `Thanks` | `3136:454` (y 18757) | — | "Thanks for reading till the end!" (SectionNav hides here) |
+| 19 | `Thanks` | `3136:454` (y 18757) | `hg-thanks-title` (on the line) | "Thanks for reading till the end!" (SectionNav hides here) |
 | 20 | `Footer` | `3137:7706` (y 18979) | — | Name, role, location, Email / Behance / LinkedIn, "View next project →" on the meadow photo (same photo as #12) |
 
-Chrome (after `<main>`): `<BackToTop/>`, `<SectionNav/>` with `SECTIONS` built from the table above.
+Chrome (after `<main>` and `<Footer/>`): `<BackToTop/>` and `<SectionNav/>`. Both are local copies in this folder, because ShipTurtle's versions hard-code their own section ids, anchors and thanks id; they use `--hg-` tokens. `SectionNav` lists ten sections (The problem … Learnings), starts after `#snapshot` and hides once `#hg-thanks-title` passes mid-screen. "View next project" in the footer (`FooterNext.tsx`) follows the landing `PROJECTS` order and wraps to the first entry while Hungrish is not in that list.
+
+Animations: hero intro (approved), A = problem→solution scroll scrub (`ProblemSolution`), B = expanding persona cards (`Personas`), C = typed "How might we" (`HowMightWe`), D = colour palette swatches (`ColourPalette`, inside `DesignSystem`). Research, survey, quotes and insights use the normal `Reveal`; every other section is static.
 
 ## Intro
 The hero is the Figma hero (`3083:4319`) plus a BACK button (Decision 4). On top of it plays the approved app intro inside a phone: the dot falls, the purple circle opens, the buddy and "hungrish" / "kind of hungry?" appear. Then that phone shrinks onto the screen of the phone held in the hero photo while the rest of the hero fades in, so the splash becomes that phone's screen. No app screens are shown. Timings: `docs/reference/hungrish-hero-intro-prototype.html` (0 to 4650 ms unchanged; the morph is 1150 ms).
@@ -154,7 +156,7 @@ The hero is the Figma hero (`3083:4319`) plus a BACK button (Decision 4). On top
 ## Assets
 | File (`public/images/hungrish/`) | From Figma | Format, size | Notes |
 |---|---|---|---|
-| `og-image.png` | TODO (make from the hero) | PNG 1200×630 | link preview, alt text in metadata |
+| `og-image.png` | rendered from the settled hero | PNG 1200×630, 361 KB | link preview, alt text in metadata |
 | `hero-hands.webp` + `hero-hands.png` | photo `3102:5865` (transparent cut-out, cropped with Figma's image transform) | 1486×1174; WebP 94 KB, PNG fallback 101 KB | hero photo; the intro phone lands on its screen |
 | `screens/*.webp` | `2836:2434` screens (402×874) | WebP, JPG fallback; compress | only the screens the later sections use |
 | `thumb.mp4` | TODO | MP4, short loop | landing hover preview. Not produced yet (see note below) |
