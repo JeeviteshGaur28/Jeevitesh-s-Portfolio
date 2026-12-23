@@ -6,9 +6,8 @@ import styles from "./HeroCtas.module.css";
 // writes an inline transform on what it animates, which would override
 // the links' own hover scale.
 //
-// TODO(designer): "View final screens" needs its real destination
-// (Decision 5 in CLAUDE.md). Until then it goes to the design decisions,
-// which show the final screens.
+// "View final screens" goes to the screens showcase (#screens) right
+// below the snapshot (docs/hungrish-build-log.md, screens showcase entry).
 
 export function HeroCtas() {
   return (
@@ -24,7 +23,7 @@ export function HeroCtas() {
         </a>
       </Reveal>
       <Reveal variant="body">
-        <a href="#decisions" className={styles.secondary}>
+        <a href="#screens" className={styles.secondary}>
           View final screens
         </a>
       </Reveal>

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { HeroIntro } from "@/components/hungrish/HeroIntro";
 import { HeroCtas } from "@/components/hungrish/HeroCtas";
 import { Snapshot } from "@/components/hungrish/Snapshot";
+import { ScreensShowcase } from "@/components/hungrish/ScreensShowcase";
+import { SmoothScroll } from "@/components/hungrish/SmoothScroll";
 import { ProblemSolution } from "@/components/hungrish/ProblemSolution";
 import { ResearchApproach } from "@/components/hungrish/ResearchApproach";
 import { Survey } from "@/components/hungrish/Survey";
@@ -61,6 +63,7 @@ export default function HungrishCaseStudy() {
       <HeroCtas />
       <main id="content">
         <Snapshot />
+        <ScreensShowcase />
         <ProblemSolution />
         <ResearchApproach />
         <Survey />
@@ -81,6 +84,7 @@ export default function HungrishCaseStudy() {
       <Footer />
       <BackToTop />
       <SectionNav />
+      <SmoothScroll />
     </div>
   );
 }

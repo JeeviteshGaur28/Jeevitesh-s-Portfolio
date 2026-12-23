@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
+import { scrollToY } from "./SmoothScroll";
 import styles from "./BackToTop.module.css";
 
 // Fixed back-to-top circle, bottom centre. Copied from
@@ -40,7 +41,7 @@ export function BackToTop() {
         type="button"
         className={styles.top}
         aria-label="Back to top"
-        onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })}
+        onClick={() => scrollToY(0, !!reduced)}
       >
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
           <path d="M9 14.5V3.5M4 8.5l5-5 5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />

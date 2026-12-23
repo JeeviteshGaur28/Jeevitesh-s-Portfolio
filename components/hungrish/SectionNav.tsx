@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { scrollToY } from "./SmoothScroll";
 import styles from "./SectionNav.module.css";
 
 // Section index for the Hungrish case study. Copied from
@@ -28,6 +29,7 @@ import styles from "./SectionNav.module.css";
 // "Thank You" comes into view.
 
 export const SECTIONS = [
+  { id: "screens", label: "Screens" },
   { id: "problem", label: "The problem" },
   { id: "research", label: "Research" },
   { id: "personas", label: "Personas" },
@@ -206,13 +208,17 @@ export function SectionNav() {
     (id: string) => {
       const section = document.getElementById(id);
       if (!section) return;
-      const head = section.querySelector("h2") ?? section;
+      // data-nav-offset="0" (the pinned screens showcase): land on the
+      // section's own top, where its pin starts
+      const own = section.dataset.navOffset;
+      const head = own !== undefined ? section : section.querySelector("h2") ?? section;
       // Ignore the heading's reveal offset (it may still be mid-animation).
       const tf = getComputedStyle(head).transform;
       const ty = tf && tf !== "none" ? new DOMMatrixReadOnly(tf).m42 : 0;
-      const top = head.getBoundingClientRect().top - ty + window.scrollY - JUMP_OFFSET;
+      const offset = own !== undefined ? Number(own) : JUMP_OFFSET;
+      const top = head.getBoundingClientRect().top - ty + window.scrollY - offset;
       browsing.current = false;
-      window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
+      scrollToY(top, !!reduced); // through Lenis when it runs
       history.replaceState(null, "", `#${id}`);
     },
     [reduced]
@@ -243,6 +249,7 @@ export function SectionNav() {
       <nav
         ref={navRef}
         className={styles.dial}
+        data-lenis-prevent
         aria-label="Case study sections"
         data-shown={shown || undefined}
         data-expanded={expanded || undefined}
@@ -328,6 +335,7 @@ export function SectionNav() {
       <dialog
         ref={sheetRef}
         className={styles.sheet}
+        data-lenis-prevent
         aria-label="Case study sections"
         onClose={() => setSheetOpen(false)}
         onClick={(e) => {

@@ -123,6 +123,7 @@ Figma node ids are the top-level nodes in `2982:2760`, by y position (rescan 202
 |---|---|---|---|---|
 | 1 | `Hero` | `3083:4319` (y 15) + CTA row `3001:7605` (y 1006) | `top` | "Hungry, or just 1 AM?", own nav (Overview · Research · Product), "Explore the concept", hero image. Add the BACK button (Decision 4). CTA row: "View final screens", "Read full case study" |
 | 2 | `Snapshot` | `2982:4324` (y 1128) | `snapshot` | Project type, summary, contribution, design intent, project, platform, tags, status |
+| 2b | `ScreensShowcase` | not in Figma (hungrish-screens-showcase-prompt.md) | `screens` | Pinned ring of 15 app screens (GSAP ScrollTrigger + page-scoped Lenis in `SmoothScroll.tsx`); "View final screens" links here. See the build log |
 | 3 | `ProblemSolution` | `3126:7480` (y 1902) + lines `2982:4430`–`4433` + buddy `2982:4435` | `problem` | "The problem" / "The solution", joined by connector lines to the Calm buddy (decorative) |
 | 4 | `ResearchApproach` | `3121:7470` (y 2672) | `research` | 4 interviews, 5 apps, 50 surveyed, 66 review signals; Boswell & Kober footnote |
 | 5 | `Survey` | `3121:7472` (y 3177) | `survey` | 56% late night; triggers bars; where it happens; 50% / 30% principle cards |

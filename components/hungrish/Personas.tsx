@@ -330,6 +330,7 @@ export function Personas() {
         <dialog
           ref={sheetRef}
           className={styles.sheet}
+          data-lenis-prevent
           aria-labelledby="persona-sheet-name"
           onClose={onSheetClose}
           onClick={(e) => {

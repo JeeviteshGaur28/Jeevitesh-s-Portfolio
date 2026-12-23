@@ -1,0 +1,138 @@
+/* Screens showcase (ScreensShowcase.tsx).
+   Default = no JS / reduced motion: a horizontally scrollable row of screens
+   with a caption under each. [data-mode="ring"] (set by the component when
+   motion is allowed) = the pinned 100svh stage with the ring of screens. */
+
+/* ---------- static row ---------- */
+
+.section {
+  margin-top: var(--hg-shots-gap-top);
+  padding: var(--hg-shots-row-pad) 0;
+  background: var(--hg-bg);
+}
+
+.stage {
+  outline: none;
+}
+
+.stage:focus-visible {
+  outline: 2px solid var(--hg-accent);
+  outline-offset: calc(-1 * var(--hg-space-s));
+  border-radius: var(--hg-radius-card);
+}
+
+.track {
+  display: flex;
+  gap: var(--hg-shots-row-gap);
+  margin: 0;
+  padding: var(--hg-space-m) var(--hg-gutter) var(--hg-space-l);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--hg-gutter);
+  list-style: none;
+}
+
+.card {
+  flex: none;
+  width: var(--hg-shots-row-w);
+  scroll-snap-align: start;
+  text-align: center;
+}
+
+.cardBtn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--hg-shots-row-w) * var(--hg-shots-corner));
+  background: none;
+  box-shadow: var(--hg-shots-shadow);
+  cursor: default;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rowCaption {
+  margin: var(--hg-space-sm) 0 0;
+  color: var(--hg-muted-2);
+  font-size: var(--hg-fs-small);
+  line-height: var(--hg-lh-small-2);
+}
+
+.counter {
+  display: none;
+}
+
+/* ---------- ring (pinned stage) ---------- */
+
+.section[data-mode="ring"] {
+  padding: 0;
+}
+
+.section[data-mode="ring"] .stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* the cards' box: everything above the counter zone; cards centre in it */
+.section[data-mode="ring"] .track {
+  position: absolute;
+  inset: var(--hg-shots-top) 0 var(--hg-shots-bottom);
+  display: block;
+  padding: 0;
+  overflow: visible;
+}
+
+.section[data-mode="ring"] .card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--hg-shots-w);
+  transform: translate(-50%, -50%);
+}
+
+.section[data-mode="ring"] .cardBtn {
+  border-radius: calc(var(--hg-shots-w) * var(--hg-shots-corner));
+  cursor: pointer;
+}
+
+.section[data-mode="ring"] .card[aria-current="true"] .cardBtn {
+  cursor: default;
+}
+
+.section[data-mode="ring"] .rowCaption {
+  display: none;
+}
+
+/* "03 / 15 · Pick your buddy", centred above the fixed chrome zone */
+.section[data-mode="ring"] .counter {
+  position: absolute;
+  right: 0;
+  bottom: var(--hg-shots-counter-b);
+  left: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--hg-space-sm);
+  margin: 0;
+  font-size: var(--hg-fs-pill-sm);
+  line-height: var(--hg-lh-small-2);
+}
+
+.count {
+  color: var(--hg-muted-2);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.caption {
+  color: var(--hg-ink);
+  font-weight: 500;
+}

@@ -617,6 +617,22 @@
   --hg-sheet-scrim: rgba(31, 27, 36, 0.55);
   --hg-sheet-blur: 6px;
 
+  /* screens showcase (ScreensShowcase; not in the Figma frame, built from
+     hungrish-screens-showcase-prompt.md). Screens are 690x1500 exports
+     of the 402x874 frames, corner radius 48/402 of the width. */
+  --hg-shots-corner: 0.1194;
+  --hg-shots-shadow: 0 18px 48px -14px rgba(60, 40, 150, 0.24), 0 2px 8px rgba(31, 27, 36, 0.06);
+  --hg-shots-gap-top: var(--hg-gap-ctas-snap); /* snapshot -> stage */
+  --hg-shots-top: 24px; /* stage top -> the cards' box */
+  --hg-shots-bottom: 120px; /* the counter zone, clear of back-to-top (24 + 48) */
+  --hg-shots-counter-b: 88px;
+  /* active screen: 74% of the viewport height, at most 780 tall, and narrow
+     enough that 4 tucked screens a side (2.65 card widths) fit the width */
+  --hg-shots-w: min(calc(min(74svh, 780px, 100svh - 156px) * 0.46), calc((100vw - 2 * var(--hg-gutter)) / 2.65));
+  --hg-shots-row-pad: var(--hg-space-l);
+  --hg-shots-row-gap: var(--hg-space-ml);
+  --hg-shots-row-w: clamp(200px, 22vw, 300px);
+
   min-height: 100vh;
   background: var(--hg-bg);
   color: var(--hg-ink);
@@ -672,5 +688,8 @@
        (16 before); the hero card keeps its 10 */
     --hg-gutter: 24px;
     --hg-radius-card: 24px;
+    /* showcase on phones: active screen ~64vw, one neighbour each side */
+    --hg-shots-w: min(64vw, calc((100svh - 156px) * 0.46));
+    --hg-shots-row-w: 64vw;
   }
 }
