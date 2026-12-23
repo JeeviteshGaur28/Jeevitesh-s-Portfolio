@@ -244,7 +244,7 @@ export function HeroIntro() {
     face: useRef<HTMLDivElement>(null), mark: useRef<HTMLParagraphElement>(null), i: useRef<HTMLSpanElement>(null),
     base: useRef<HTMLElement>(null), idot: useRef<HTMLElement>(null), tag: useRef<HTMLParagraphElement>(null),
     photo: useRef<HTMLImageElement>(null), word: useRef<HTMLParagraphElement>(null),
-    logo: useRef<HTMLSpanElement>(null), sections: useRef<HTMLUListElement>(null), byline: useRef<HTMLParagraphElement>(null),
+    logo: useRef<HTMLSpanElement>(null), back: useRef<HTMLButtonElement>(null), byline: useRef<HTMLParagraphElement>(null),
     copy: useRef<HTMLDivElement>(null), floatChip: useRef<HTMLSpanElement>(null), chips: useRef<HTMLUListElement>(null),
   };
   // Decided once per mount, so React's dev double-mount replays the same choice.
@@ -281,7 +281,7 @@ export function HeroIntro() {
         shadow: c(r.shadow), reveal: c(r.reveal), slot: c(r.slot), glow: c(r.glow), char: c(r.char),
         disc: c(r.disc), face: c(r.face), idot, tag: c(r.tag), cardBg: c(r.cardBg), photo: c(r.photo), word: c(r.word),
         spans: Array.from(mark.querySelectorAll("span")),
-        nav: [c(r.logo), c(r.sections), c(r.byline)],
+        nav: [c(r.logo), c(r.back), c(r.byline)],
         copy: Array.from(r.copy.current!.children) as El[],
         chips: [c(r.floatChip), c(r.chips)],
       }, plan.current.delay, place);
@@ -309,9 +309,17 @@ export function HeroIntro() {
         <div ref={r.card} className={styles.card}>
           <div ref={r.cardBg} className={styles.cardBg} aria-hidden="true" />
 
+          {/* Logo top left, the back button under it (left edges aligned),
+              byline top right. The section pill that used to sit in the
+              middle is gone: the shared "Available for work" bar
+              (CaseStudyNav) takes over once the hero has scrolled away. */}
           <header className={styles.nav}>
             <div className={styles.navStart}>
-              <button type="button" className={styles.back} onClick={goHome} aria-label="Back to home">
+              <span ref={r.logo} className={styles.logo}>
+                <span className={styles.logoTile}><BuddyUse /></span>
+                hungrish
+              </span>
+              <button ref={r.back} type="button" className={styles.back} onClick={goHome} aria-label="Back to home">
                 <span className={styles.btnChip} aria-hidden="true">
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                     <path d="M12.5 7H1.5M1.5 7L6.5 2M1.5 7L6.5 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -319,18 +327,7 @@ export function HeroIntro() {
                 </span>
                 <span className={styles.backLabel}>Back</span>
               </button>
-              <span ref={r.logo} className={styles.logo}>
-                <span className={styles.logoTile}><BuddyUse /></span>
-                hungrish
-              </span>
             </div>
-            <nav aria-label="Case study">
-              <ul ref={r.sections} className={styles.sections}>
-                <li><a href="#snapshot" aria-current="true">Overview</a></li>
-                <li><a href="#research">Research</a></li>
-                <li><a href="#features">Product</a></li>
-              </ul>
-            </nav>
             <p ref={r.byline} className={styles.byline}>Jeevitesh Gaur · 2026</p>
           </header>
 

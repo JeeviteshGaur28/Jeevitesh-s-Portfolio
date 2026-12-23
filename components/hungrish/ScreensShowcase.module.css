@@ -1,8 +1,9 @@
 /* Screens ring (ScreensShowcase.tsx).
-   Default = no JS / reduced motion: a horizontally scrollable row of screens
-   with a caption under each. [data-mode="ring"] (set by the component when
-   motion is allowed) = the pinned 100svh stage; the component sizes and
-   places every card in px (reference: docs/reference/hungrish-screens-ring-reference.html). */
+   Default = no JS / reduced motion: a horizontally scrollable row of all
+   27 screens with a caption under each. [data-mode="ring"] (set by the
+   component when motion is allowed) = a normal 100svh block holding the
+   ring; the component sizes and places every card in px (reference:
+   docs/reference/hungrish-screens-ring-reference.html). */
 
 /* ---------- static row ---------- */
 
@@ -10,16 +11,6 @@
   margin-top: var(--hg-shots-gap-top);
   padding: var(--hg-shots-row-pad) 0;
   background: var(--hg-bg);
-}
-
-.stage {
-  outline: none;
-}
-
-.stage:focus-visible {
-  outline: 2px solid var(--hg-accent);
-  outline-offset: calc(-1 * var(--hg-space-s));
-  border-radius: var(--hg-radius-card);
 }
 
 .halo {
@@ -39,22 +30,11 @@
 }
 
 .card {
+  position: relative;
   flex: none;
   width: var(--hg-shots-row-w);
   scroll-snap-align: start;
   text-align: center;
-}
-
-.cardBtn {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: calc(var(--hg-shots-row-w) * var(--hg-shots-corner));
-  background: none;
-  box-shadow: var(--hg-shots-shadow);
-  cursor: default;
 }
 
 .glow {
@@ -66,6 +46,8 @@
   display: block;
   width: 100%;
   height: auto;
+  border-radius: calc(var(--hg-shots-row-w) * var(--hg-shots-corner));
+  box-shadow: var(--hg-shots-shadow);
 }
 
 .rowCaption {
@@ -75,27 +57,29 @@
   line-height: var(--hg-lh-small-2);
 }
 
-.counter {
-  display: none;
-}
-
-/* ---------- ring (pinned stage) ---------- */
+/* ---------- ring ---------- */
 
 .section[data-mode="ring"] {
+  margin-top: var(--hg-shots-gap-top-ring);
   padding: 0;
 }
 
+/* --hg-shots-top: the strip kept clear above the ring for the fixed
+   "Available for work" bar (read by the component) */
 .section[data-mode="ring"] .stage {
   position: relative;
   height: 100vh;
   height: 100svh;
   overflow: hidden;
   background: var(--hg-bg);
+  touch-action: pan-y; /* sideways swipes turn the ring, vertical ones scroll the page */
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .section[data-mode="ring"] .halo {
   position: absolute;
-  top: 48%;
+  top: calc(var(--hg-shots-top) + (100% - var(--hg-shots-top)) * 0.5);
   left: 50%;
   display: block;
   width: min(90vw, 110vh);
@@ -113,24 +97,15 @@
   overflow: visible;
 }
 
-/* width, height, transform, opacity, filter and z-index come from the component */
+/* width, height, transform, opacity, filter and z-index come from the
+   component. Scrolling is the only control, so the cards take no pointer
+   input (the stage gets the swipes). */
 .section[data-mode="ring"] .card {
   position: absolute;
   top: 0;
   left: 0;
   transform-origin: 0 0;
-}
-
-.section[data-mode="ring"] .cardBtn {
-  width: 100%;
-  height: 100%;
-  border-radius: var(--ring-radius);
-  box-shadow: none;
-  cursor: pointer;
-}
-
-.section[data-mode="ring"] .card[aria-current="true"] .cardBtn {
-  cursor: default;
+  pointer-events: none;
 }
 
 /* the main screen's soft purple shadow; only its opacity changes */
@@ -147,41 +122,10 @@
   width: 100%;
   height: 100%;
   border-radius: var(--ring-radius);
+  box-shadow: none;
   object-fit: cover;
 }
 
 .section[data-mode="ring"] .rowCaption {
   display: none;
-}
-
-/* "13 / 27  Home, evening" under the main screen */
-.section[data-mode="ring"] .counter {
-  position: absolute;
-  right: 0;
-  bottom: var(--hg-shots-counter-b);
-  left: 0;
-  z-index: 200;
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: var(--hg-space-sm);
-  margin: 0;
-  font-size: var(--hg-fs-body);
-  line-height: var(--hg-lh-tight);
-}
-
-@media (max-width: 699.98px) {
-  .section[data-mode="ring"] .counter {
-    bottom: var(--hg-shots-counter-b-sm);
-  }
-}
-
-.count {
-  color: var(--hg-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.caption {
-  color: var(--hg-ink);
-  font-weight: 500;
 }

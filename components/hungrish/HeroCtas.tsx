@@ -6,12 +6,15 @@ import styles from "./HeroCtas.module.css";
 // writes an inline transform on what it animates, which would override
 // the links' own hover scale.
 //
-// "View final screens" goes to the screens showcase (#screens) right
-// below the snapshot (docs/hungrish-build-log.md, screens showcase entry).
+// "View final screens" goes to the screens ring (#screens) after the five
+// design decisions (docs/hungrish-build-log.md, screens showcase entries).
+//
+// id="hg-hero-end": the fixed "Available for work" pill (page.tsx) appears
+// once this row, the last part of the hero, has scrolled past.
 
 export function HeroCtas() {
   return (
-    <RevealGroup className={styles.row}>
+    <RevealGroup className={styles.row} id="hg-hero-end">
       <Reveal variant="body">
         <a href="#snapshot" className={styles.primary}>
           <span>Read full case study</span>

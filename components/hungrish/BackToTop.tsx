@@ -9,7 +9,7 @@ import styles from "./BackToTop.module.css";
 // components/shipturtle/BackToTop.tsx (its anchor is hard-coded there).
 // Appears (fade + rise 8px) as soon as the hero has scrolled away (the
 // Snapshot reaches the top of the viewport, like ShipTurtle's first section)
-// and stays for the rest of the page (hidden while the screens ring is pinned).
+// and stays for the rest of the page.
 
 export function BackToTop() {
   const reduced = useReducedMotion();
@@ -20,11 +20,7 @@ export function BackToTop() {
     const check = () => {
       frame = 0;
       const about = document.getElementById("snapshot");
-      // Steps aside while the screens ring is pinned: its counter sits where
-      // this button does, and the ring must fit one window.
-      const ring = document.querySelector<HTMLElement>('#screens[data-mode="ring"]')?.getBoundingClientRect();
-      const pinned = !!ring && ring.top <= 1 && ring.bottom >= window.innerHeight - 1;
-      setShown(!!about && about.getBoundingClientRect().top <= 0 && !pinned);
+      setShown(!!about && about.getBoundingClientRect().top <= 0);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(check);

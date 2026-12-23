@@ -17,7 +17,7 @@
 1. **Fonts: Bricolage Grotesque + Onest.** Bricolage for headings, big numbers and card titles; Onest for body, labels and buttons. This is a deliberate exception to the root CLAUDE.md fixed set (no Lato, Instrument Serif or JetBrains Mono on this page). Load Onest with next/font/google in `components/hungrish/fonts.ts` and put its `.variable` on the page root. App UI inside phone screens is Onest too (it is raster, so nothing to load).
 2. **Copy stays as designed.** The hero says "Hungry, or just 1 AM?" and Decision 1 says "hungry, or something else?". The difference is intended; don't make them match.
 3. **The "TAGS" label in the Snapshot is Onest Medium 16** while the other Snapshot labels are 13. Intended; keep it.
-4. **Hero keeps its own nav** (Overview · Research · Product). Don't merge it with the site chrome. Add a BACK button styled like this case study's own buttons (site-wide CTA consistency comes later, with the landing-page redesign).
+4. **Hero nav:** the hero's own section pill (Overview · Research · Product) was removed by the final prompt (`docs/reference/hungrish-final-prompt.md`). The BACK button, styled like this case study's own buttons, sits under the logo + "hungrish" (left edges aligned). The site's fixed "Available for work" pill (shared from Kuldhara, see Chrome) appears after the hero.
 5. **Screens links.** "View final screens" (hero CTA row) and "View all screens" (`3077:3772`): the designer will supply destinations when that section is built. Don't invent targets.
 6. **Supporting-work cards** (competitor analysis, user journey map, information architecture): build them as real cards that open a detail view on click. The designer will design the opened content later; use a placeholder view until then.
 7. **Persona photos** (Kabir, Aanya, Meera) are web stock images edited with ChatGPT. OK to use.
@@ -30,7 +30,7 @@
 - **Layout:** responsive like ShipTurtle, no ScaleStage. Fluid `clamp()` type and spacing, grids collapse to one column below 960px, no absolute positioning for layout, no sideways scroll at 360px.
 - **Accessibility:** text ≥13px (12px in dense tiles), tap targets ≥44px, visible focus, real `alt` text on content images (`alt=""` on decorative ones), `prefers-reduced-motion` respected.
 - **Motion:** the `lib/motion.ts` + `Reveal` system. Only opacity/transform/filter animate.
-- **Chrome:** a BACK button (styled like this page's buttons, see Decision 4), `NextProject`, `BackToTop`, `SectionNav`, styled with this page's tokens.
+- **Chrome:** a BACK button (styled like this page's buttons, see Decision 4), the shared `CaseStudyNav` pill, `NextProject`, `BackToTop`, `SectionNav`, styled with this page's tokens.
 - **Checks:** 1440, 1280, 1024, 768, 390, 360. Stop dev before `npm run build`.
 
 ## Content rules (from the frame; keep these true in the copy)
@@ -121,7 +121,7 @@ Figma node ids are the top-level nodes in `2982:2760`, by y position (rescan 202
 
 | # | Component | Figma node | `id` | Notes |
 |---|---|---|---|---|
-| 1 | `Hero` | `3083:4319` (y 15) + CTA row `3001:7605` (y 1006) | `top` | "Hungry, or just 1 AM?", own nav (Overview · Research · Product), "Explore the concept", hero image. Add the BACK button (Decision 4). CTA row: "View final screens", "Read full case study" |
+| 1 | `Hero` | `3083:4319` (y 15) + CTA row `3001:7605` (y 1006) | `top` | "Hungry, or just 1 AM?", logo with the BACK button under it (Decision 4), byline, "Explore the concept", hero image. CTA row (`HeroCtas`, `id="hg-hero-end"`): "View final screens", "Read full case study" |
 | 2 | `Snapshot` | `2982:4324` (y 1128) | `snapshot` | Project type, summary, contribution, design intent, project, platform, tags, status |
 | 3 | `ProblemSolution` | `3126:7480` (y 1902) + lines `2982:4430`–`4433` + buddy `2982:4435` | `problem` | "The problem" / "The solution", joined by connector lines to the Calm buddy (decorative) |
 | 4 | `ResearchApproach` | `3121:7470` (y 2672) | `research` | 4 interviews, 5 apps, 50 surveyed, 66 review signals; Boswell & Kober footnote |
@@ -135,7 +135,7 @@ Figma node ids are the top-level nodes in `2982:2760`, by y position (rescan 202
 | 12 | `FeatureOverview` | `3022:321` (y 9774) | `features` | 3 screens on the meadow photo |
 | 13 | `Decisions` | `3121:7475` (y 10815, flow strip + Decision 1), `3073:438` / `447` / `456` / `465` (Decisions 2–5), D5 phone `3079:427` | `decisions` | "Five design decisions." |
 | 14 | `ScreensLink` | `3077:3772` (y 15663) | — | built inside `Decisions.tsx`; "View all screens" is a non-navigating placeholder (target TBD, Decision 5) |
-| 13b | `ScreensShowcase` | not in Figma (hungrish-screens-ring-fix-prompt.md; reference `docs/reference/hungrish-screens-ring-reference.html`) | `screens` | Pinned ring of all 27 app screens (GSAP ScrollTrigger + the page's Lenis in `SmoothScroll.tsx`); "View final screens" links here. See the build log |
+| 13b | `ScreensShowcase` | not in Figma (hungrish-screens-ring-fix-prompt.md; reference `docs/reference/hungrish-screens-ring-reference.html`) | `screens` | Ring of all 27 app screens in a normal 100svh block (no pin): the wheel turns it only inside the ring's oval, a sideways swipe on touch; the page's Lenis is in `SmoothScroll.tsx`. "View final screens" links here. See the build log (final prompt) |
 | 15 | `Boundaries` | `3022:474` (y 15877) | `boundaries` | "Where I drew the line." |
 | 16 | `DesignSystem` | `3121:7476` (y 16420) | `design-system` | Fonts, colours, spacing, contrast, actions, navigation |
 | 17 | `NextTest` | `3022:557` (y 17940) | `next-test` | "What I still need to test." + first test plan |
@@ -143,9 +143,11 @@ Figma node ids are the top-level nodes in `2982:2760`, by y position (rescan 202
 | 19 | `Thanks` | `3136:454` (y 18757) | `hg-thanks-title` (on the line) | "Thanks for reading till the end!" (SectionNav hides here) |
 | 20 | `Footer` | `3137:7706` (y 18979) | — | Name, role, location, Email / Behance / LinkedIn, "View next project →" on the meadow photo (same photo as #12) |
 
+Top bar: `CaseStudyNav` from `components/kuldhara/CaseStudyNav.tsx` (shared, not copied), rendered first in the page root with `theme` (the removed hero pill's colours and Onest), `revealAfter="hg-hero-end"` and `respectReducedMotion`. Change it only additively: with no props it must render exactly as on Kuldhara.
+
 Chrome (after `<main>` and `<Footer/>`): `<BackToTop/>` and `<SectionNav/>`. Both are local copies in this folder, because ShipTurtle's versions hard-code their own section ids, anchors and thanks id; they use `--hg-` tokens. `SectionNav` lists ten sections (The problem … Learnings), starts after `#snapshot` and hides once `#hg-thanks-title` passes mid-screen. "View next project" in the footer (`FooterNext.tsx`) follows the landing `PROJECTS` order and wraps to the first entry while Hungrish is not in that list.
 
-Phones and tablets (below 960, from the 2026-12-23 mobile pass): side margins are 24px below 700 (the hero card keeps 10). The persona "+" opens a full-screen overlay (modal `<dialog>`, × / Esc / tap outside close it) instead of expanding in place. The hero nav is a 44px back circle (arrow only) + logo on the left and the byline on the right. "Space to reflect" keeps the desktop collage and scales it like an image, centred (captions visually hidden). Decisions keep phone-beside-copy tiles with alternating sides; each phone is sized from its visible part (`vis` in `Decisions.tsx`) to fit between the numeral's top and the tile's bottom. The design system is a two-column bento; the home phone pops out of its narrowed panel. The persona interview-excerpt placeholder and the prototype-only note under "Space to reflect" were removed at the designer's request (all widths). Below 700 the footer shows the plain photo (no veil or scrim). `BackToTop` appears once `#snapshot` reaches the top. Desktop (≥960) is unchanged apart from that.
+Phones and tablets (below 960, from the 2026-12-23 mobile pass): side margins are 24px below 700 (the hero card keeps 10). The persona "+" opens a full-screen overlay (modal `<dialog>`, × / Esc / tap outside close it) instead of expanding in place. The hero nav is the logo with a 44px back circle (arrow only) under it on the left and the byline on the right. "Space to reflect" keeps the desktop collage and scales it like an image, centred (captions visually hidden). Decisions keep phone-beside-copy tiles with alternating sides; each phone is sized from its visible part (`vis` in `Decisions.tsx`) to fit between the numeral's top and the tile's bottom. The design system is a two-column bento; the home phone pops out of its narrowed panel. The persona interview-excerpt placeholder and the prototype-only note under "Space to reflect" were removed at the designer's request (all widths). Below 700 the footer shows the plain photo (no veil or scrim). `BackToTop` appears once `#snapshot` reaches the top. Desktop (≥960) is unchanged apart from that.
 
 Animations: hero intro (approved), A = problem→solution scroll scrub (`ProblemSolution`), B = expanding persona cards (`Personas`), C = typed "How might we" (`HowMightWe`), D = colour palette swatches (`ColourPalette`, inside `DesignSystem`). Research, survey, quotes and insights use the normal `Reveal`; every other section is static.
 

@@ -619,15 +619,16 @@
 
   /* screens ring (ScreensShowcase; not in the Figma frame). Geometry is
      computed in the component from the designer's reference,
-     docs/reference/hungrish-screens-ring-reference.html. Screens are
+     docs/reference/hungrish-screens-ring-reference.html; the trigger follows
+     docs/reference/hungrish-final-prompt.md. Screens are
      690x1500 exports of the 402x874 frames (corner radius 48/402 of the width). */
   --hg-shots-corner: 0.1194;
   --hg-shots-shadow: 0 18px 48px -14px rgba(60, 40, 150, 0.24), 0 2px 8px rgba(31, 27, 36, 0.06); /* static row */
   --hg-shots-glow: 0 30px 70px -20px rgba(94, 73, 197, 0.38); /* main screen in the ring */
   --hg-shots-halo: radial-gradient(closest-side, #e9e3ff 0%, #f6f3ff 45%, rgba(255, 255, 255, 0) 100%);
-  --hg-shots-gap-top: var(--hg-gap-section); /* decisions -> the ring */
-  --hg-shots-counter-b: 5.5%;
-  --hg-shots-counter-b-sm: 22px;
+  --hg-shots-gap-top: var(--hg-gap-section); /* decisions -> the screens row */
+  --hg-shots-gap-top-ring: var(--hg-gap-intro-content); /* decisions -> the ring box (its top strip adds the rest) */
+  --hg-shots-top: 88px; /* kept clear above the ring for the fixed bar (17 + 56 tall + 15) */
   --hg-shots-row-pad: var(--hg-space-l);
   --hg-shots-row-gap: var(--hg-space-ml);
   --hg-shots-row-w: clamp(200px, 22vw, 300px);

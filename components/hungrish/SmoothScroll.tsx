@@ -4,22 +4,22 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /*
   Lenis smooth scrolling for the Hungrish page only (mounted in
   app/work/hungrish/page.tsx). Not site-wide: the landing page and the other
   case studies keep their native scrolling.
 
-  - Driven by GSAP's ticker, and every Lenis scroll updates ScrollTrigger, so
-    the pinned screens showcase and Lenis never disagree about the position.
+  - Driven by GSAP's ticker (the screens ring animates on the same clock).
   - Stopped while the hero intro holds the page (html.hg-intro).
   - Elements that handle the wheel themselves opt out with
     data-lenis-prevent (the section dial, its sheet, the persona overlay);
-    any open <dialog> is skipped too.
+    any open <dialog> is skipped too. The screens ring stops the wheel
+    events it uses before they reach Lenis (it listens on window).
   - Off under prefers-reduced-motion (the page scrolls natively).
   Other components reach the instance through getLenis() to scroll smoothly
-  without fighting it (section nav, back to top, the showcase).
+  without fighting it (section nav, back to top), and the ring reads
+  isScrolling so it never takes over while the page is still gliding.
 */
 
 let instance: Lenis | null = null;
@@ -37,8 +37,6 @@ export function scrollToY(y: number, reduced = false, opts?: { duration?: number
 export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.registerPlugin(ScrollTrigger);
-
     const lenis = new Lenis({
       lerp: 0.1,
       anchors: true,
@@ -46,7 +44,6 @@ export function SmoothScroll() {
     });
     instance = lenis;
 
-    lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);

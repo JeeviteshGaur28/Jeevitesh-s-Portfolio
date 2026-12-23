@@ -134,11 +134,7 @@ export function SectionNav() {
     // thanks line passes mid-screen (ShipTurtle hides as it enters), which
     // keeps "Learnings" readable at the needle.
     const ended = thanks ? thanks.getBoundingClientRect().top < vh * 0.5 : false;
-    // Steps aside while the screens ring is pinned: the ring fills the
-    // window and its counter sits where the pill does on phones.
-    const ring = document.querySelector<HTMLElement>('#screens[data-mode="ring"]')?.getBoundingClientRect();
-    const pinned = !!ring && ring.top <= 1 && ring.bottom >= vh - 1;
-    setShown(past && !ended && !pinned);
+    setShown(past && !ended);
   }, [target]);
 
   useEffect(() => {
@@ -212,8 +208,8 @@ export function SectionNav() {
     (id: string) => {
       const section = document.getElementById(id);
       if (!section) return;
-      // data-nav-offset="0" (the pinned screens showcase): land on the
-      // section's own top, where its pin starts
+      // data-nav-offset="0" (the screens ring, no heading): land on the
+      // section's own top
       const own = section.dataset.navOffset;
       const head = own !== undefined ? section : section.querySelector("h2") ?? section;
       // Ignore the heading's reveal offset (it may still be mid-animation).
