@@ -138,6 +138,70 @@
   transform: translateX(3px);
 }
 
+/* ---------- "View next project" hover preview (FooterNext) ---------- */
+
+.nextWrap {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Above the button, right edges aligned (see FooterNext.tsx) */
+.preview {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--hg-space-m));
+  z-index: 1;
+  width: var(--hg-next-card-w);
+  pointer-events: none;
+}
+
+.previewCard {
+  overflow: hidden;
+  width: var(--hg-next-card-w);
+  height: var(--hg-next-card-h);
+  border-radius: var(--hg-radius-next-card);
+  background: var(--hg-next-card);
+  box-shadow: var(--hg-next-card-shadow);
+  text-align: left;
+}
+
+.previewCover {
+  display: block;
+  width: 100%;
+  height: var(--hg-next-cover-h);
+  object-fit: cover;
+}
+
+.previewBody {
+  padding: var(--hg-next-card-pad);
+}
+
+/* Bricolage Medium, the page's card-title face */
+.previewTitle {
+  margin: 0;
+  overflow: hidden;
+  color: var(--hg-ink);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--hg-fs-next-title);
+  font-weight: 500;
+  line-height: var(--hg-lh-next-title);
+  letter-spacing: var(--hg-ls-next-title);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Onest 13, two lines at most */
+.previewDesc {
+  display: -webkit-box;
+  margin: var(--hg-space-2xs) 0 0;
+  overflow: hidden;
+  color: var(--hg-muted);
+  font-size: var(--hg-fs-small);
+  line-height: var(--hg-lh-next-desc);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
 .srOnly {
   position: absolute;
   width: 1px;
@@ -180,5 +244,53 @@
 
   .next {
     box-shadow: inset 0 0 0 1px var(--hg-footer-btn-edge);
+  }
+}
+
+/* ---------- Copyright row (Figma 3137:7707) ---------- */
+
+/* Pinned to the card's bottom edge like the Figma group; the content's
+   bottom padding (107px on desktop) keeps it clear of the links. */
+.legal {
+  position: absolute;
+  right: var(--hg-footer-legal-inset);
+  bottom: var(--hg-footer-legal-bottom);
+  left: var(--hg-footer-legal-inset);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px var(--hg-space-m);
+  color: var(--hg-footer-legal-ink);
+  font-size: var(--hg-fs-footer-legal);
+  line-height: var(--hg-lh-footer-legal);
+}
+
+.legal p {
+  margin: 0;
+}
+
+.copy {
+  letter-spacing: var(--hg-ls-footer-legal);
+}
+
+/* Onest Light */
+.tagline {
+  font-weight: 300;
+  letter-spacing: var(--hg-ls-footer-tagline);
+}
+
+@media (max-width: 699.98px) {
+  .content {
+    padding-bottom: calc(var(--hg-footer-pad) + var(--hg-footer-legal-room));
+  }
+
+  .legal {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 959.98px) {
+  .wrap {
+    margin-bottom: var(--hg-footer-bottom-clear);
   }
 }

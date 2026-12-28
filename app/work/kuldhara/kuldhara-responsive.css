@@ -1,0 +1,863 @@
+/* Kuldhara-only responsive layer (imported by app/work/kuldhara/page.tsx).
+
+   The page is authored as the 1440 Figma canvas (exact px classes and
+   absolute positions). Like app/home-responsive.css, nothing here applies
+   at 1440 and up: every rule starts below 1440 and targets data-kd-* hooks
+   with !important, so the 1440 classes stay as they are.
+
+   How it adapts (ShipTurtle's rules: one column below 960, text >= 13px,
+   44px tap targets, no sideways scroll at 360):
+   - Text reflows in columns. The right-aligned title columns keep a shared
+     edge on the 1440 axis (x 550 = 38.2vw) down to 960, then stack.
+   - The photo collages (story, process, main act) and the pipeline
+     diagram are fixed-size boards that scale as one picture to their
+     column: data-kd-fit sizes the box, data-kd-board scales the contents
+     by 100cqw / board width (tan(atan2()) turns that into a number). Below
+     800 their small labels would drop under 13px, so a caption under the
+     picture replaces them; below 600 the pipeline becomes a list.
+   - Process becomes a grid: two columns with the dashed spine from 1200,
+     one column below.
+   Breakpoints: <1440, <1200, <1100, <1024, <960, <800, <768, <600. */
+
+@media (max-width: 1439.98px) {
+  [data-kd-main] {
+    --kd-pad: clamp(20px, 5vw, 72px);
+    --kd-axis: 38.2vw;
+    --kd-fs-title: clamp(30px, calc(18px + 2.2vw), 40px);
+    --kd-fs-body: clamp(16px, calc(14px + 0.5vw), 18px);
+    --kd-fs-label: clamp(16px, calc(12px + 1vw), 20px);
+    min-width: 0 !important;
+    overflow-x: clip;
+    /* the two amber glows, pinned to the edges instead of the 1440 centre */
+    background-image:
+      radial-gradient(min(600px, 80vw) min(600px, 80vw) at calc(100% - 110px) 53px, rgba(217, 119, 6, 0.29), rgba(217, 119, 6, 0) 80%),
+      radial-gradient(min(518px, 60vw) 1216px at 59px 1654px, rgba(217, 119, 6, 0.15), rgba(217, 119, 6, 0) 34%) !important;
+  }
+
+  /* ---------- type ---------- */
+
+  [data-kd-main] [data-kd-title] {
+    font-size: var(--kd-fs-title) !important;
+    line-height: 1.1 !important;
+  }
+
+  [data-kd-main] [data-kd-body] {
+    font-size: var(--kd-fs-body) !important;
+    line-height: 1.45 !important;
+  }
+
+  [data-kd-main] [data-kd-label] {
+    font-size: var(--kd-fs-label) !important;
+  }
+
+  /* ---------- scaled boards (collages, pipeline diagram) ---------- */
+
+  [data-kd-gallery] {
+    margin: 0;
+  }
+
+  /* the board is taken out of the flow: an aspect-ratio box never gets
+     shorter than its content, and the board's layout size is unscaled */
+  [data-kd-fit] {
+    position: relative;
+    container-type: inline-size;
+    width: 100%;
+    max-width: var(--kd-bw);
+    aspect-ratio: var(--kd-ar);
+  }
+
+  [data-kd-board] {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    transform: scale(tan(atan2(100cqw, var(--kd-bw))));
+    transform-origin: 0 0;
+  }
+
+  /* ---------- dividers ---------- */
+
+  [data-kd-divider],
+  [data-kd-footer-divider] {
+    width: auto !important;
+    margin-left: max(var(--kd-pad), (100% - 1173px) / 2) !important;
+    margin-right: max(var(--kd-pad), (100% - 1173px) / 2) !important;
+  }
+
+  [data-kd-footer-divider] {
+    height: auto !important;
+    min-height: 26px;
+  }
+
+  /* the two lines leave room for "thank you…" (about 300px) and vanish
+     when there is none */
+  [data-kd-fd-line] {
+    width: max(0px, 50% - 190px) !important;
+  }
+
+  /* ---------- intro (title block) ---------- */
+
+  [data-kd-intro] {
+    height: auto !important;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title title"
+      "sub   tag"
+      "rule  rule"
+      "quote quote";
+    align-items: baseline;
+    column-gap: 24px;
+    padding: clamp(104px, 10.8vw, 156px) max(var(--kd-pad), 6.2vw) clamp(48px, 5.5vw, 80px) max(var(--kd-pad), 19.17vw);
+  }
+
+  [data-kd-intro-block],
+  [data-kd-intro-stack],
+  [data-kd-intro-titles] {
+    display: contents !important;
+  }
+
+  [data-kd-intro-title] {
+    grid-area: title;
+    font-size: clamp(40px, calc(16px + 3.33vw), 64px) !important;
+    line-height: 1.25 !important;
+  }
+
+  [data-kd-intro-sub] {
+    grid-area: sub;
+    font-size: clamp(20px, calc(12px + 1.1vw), 28px) !important;
+    line-height: 1.5 !important;
+  }
+
+  [data-kd-intro-tag] {
+    position: static !important;
+    grid-area: tag;
+    justify-self: end;
+    width: auto !important;
+    font-size: clamp(18px, calc(12px + 0.84vw), 24px) !important;
+  }
+
+  /* the SVG divider squashes its end dots when stretched; the same line
+     and dots drawn in CSS */
+  [data-kd-intro-rule] {
+    display: none !important;
+  }
+
+  [data-kd-intro-rule-fluid] {
+    display: block !important;
+    grid-area: rule;
+    height: 10px;
+    margin: 4px 0 12px;
+    background:
+      radial-gradient(circle closest-side, #d9d9d9 88%, transparent) left center / 10px 10px no-repeat,
+      radial-gradient(circle closest-side, #d9d9d9 88%, transparent) right center / 10px 10px no-repeat,
+      linear-gradient(#d9d9d9, #d9d9d9) center / calc(100% - 24px) 2px no-repeat;
+  }
+
+  [data-kd-intro-quote] {
+    grid-area: quote;
+    width: auto !important;
+    max-width: 791px;
+    font-size: clamp(17px, calc(13px + 0.5vw), 20px) !important;
+    line-height: 1.6 !important;
+  }
+
+  /* ---------- hero ---------- */
+
+  /* keeps the photo's 1440:719 shape (the props are baked into it) */
+  [data-kd-hero-frame] {
+    height: auto !important;
+    aspect-ratio: 1440 / 719;
+    border-radius: clamp(20px, 2.5vw, 36px) clamp(20px, 2.5vw, 36px) 0 0 !important;
+  }
+
+  [data-kd-hero-card] {
+    top: auto !important;
+    right: 8.26% !important;
+    bottom: clamp(20px, 5vw, 72px);
+  }
+
+  /* ---------- overview ---------- */
+
+  [data-kd-overview] {
+    padding-left: max(var(--kd-pad), var(--kd-axis) - 285px) !important;
+    padding-right: var(--kd-pad) !important;
+  }
+
+  [data-kd-overview-row] {
+    gap: clamp(40px, 6vw, 86px) !important;
+  }
+
+  [data-kd-overview-text] {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  [data-kd-overview-brief] {
+    margin-top: clamp(48px, 8.8vw, 127px) !important;
+  }
+
+  /* ---------- story ---------- */
+
+  [data-kd-story] {
+    padding-left: max(var(--kd-pad), 7.15vw) !important;
+    padding-right: max(14px, 1vw) !important;
+  }
+
+  [data-kd-story-row] {
+    gap: clamp(40px, 6.875vw, 99px) !important;
+  }
+
+  [data-kd-story-text] {
+    width: clamp(300px, 30.35vw, 437px) !important;
+  }
+
+  [data-kd-story] [data-kd-gallery],
+  [data-kd-mainact] [data-kd-gallery] {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  /* ---------- research ---------- */
+
+  [data-kd-research] {
+    gap: clamp(72px, 9vw, 130px) !important;
+    padding-left: max(var(--kd-pad), var(--kd-axis) - 269px) !important;
+    padding-right: var(--kd-pad) !important;
+  }
+
+  [data-kd-research-row] {
+    gap: clamp(32px, 6.2vw, 89px) !important;
+  }
+
+  [data-kd-research-row] > [data-kd-body] {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  /* ---------- process ---------- */
+
+  [data-kd-process] {
+    height: auto !important;
+  }
+
+  /* 1200-1439: the 1440 columns in vw (text 146-506, spine 521, gallery
+     582-1377 = 10.14 / 25 / 55.2vw), the spine and its dots in a 76px
+     track between them */
+  [data-kd-process-inner] {
+    height: auto !important;
+    display: grid;
+    grid-template-columns: 25vw 76px minmax(0, 55.2vw);
+    grid-template-areas:
+      "head spine ."
+      "t1   spine g1"
+      "t2   spine g2"
+      "t3   spine g3"
+      "t4   spine g4"
+      ".    .     note";
+    row-gap: clamp(72px, 7vw, 100px);
+    max-width: none !important;
+    padding: 43px 0 clamp(130px, 10vw, 150px) 10.14vw;
+  }
+
+  [data-kd-process-inner] > * {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+  }
+
+  [data-kd-process-title] {
+    justify-self: end;
+  }
+
+  /* the underline, now part of the heading */
+  [data-kd-process-title]::after {
+    content: "";
+    display: block;
+    width: 102px;
+    height: 2px;
+    margin: 17px 0 0 2px;
+    background: #d9d9d9;
+  }
+
+  [data-kd-process-underline],
+  [data-kd-process-rule] {
+    display: none !important;
+  }
+
+  [data-kd-process-spine] {
+    justify-self: start;
+    height: auto !important;
+    margin: 61px 0 0 15px;
+  }
+
+  [data-kd-process-dot] {
+    grid-column: 2;
+    justify-self: start;
+    align-self: center;
+    margin-left: 10.5px;
+  }
+
+  [data-kd-process-dot="0"] {
+    grid-row: 1;
+    align-self: end;
+    margin-bottom: -3px;
+  }
+
+  [data-kd-process-dot="1"] {
+    grid-row: 2;
+  }
+
+  [data-kd-process-dot="2"] {
+    grid-row: 3;
+  }
+
+  [data-kd-process-dot="3"] {
+    grid-row: 4;
+  }
+
+  [data-kd-process-dot="4"] {
+    grid-row: 5;
+  }
+
+  [data-kd-step] {
+    align-self: center;
+    justify-self: end;
+    width: auto !important;
+  }
+
+  [data-kd-process] [data-kd-gallery] {
+    align-self: center;
+    width: 100%;
+  }
+
+  [data-kd-step-num] {
+    font-size: clamp(44px, 4.5vw, 64px) !important;
+  }
+
+  /* the walkthrough is not scaled (the player's controls would shrink):
+     its accent card and video switch to percentages of the 708 x 769.5 box */
+  [data-kd-video-board] {
+    position: relative !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 708px;
+    height: auto !important;
+    aspect-ratio: 708 / 769.5;
+  }
+
+  [data-kd-video-accent] {
+    left: 4.49% !important;
+    top: 1.53% !important;
+    width: 89.39% !important;
+    height: 96.95% !important;
+  }
+
+  [data-kd-video] {
+    left: 0 !important;
+    top: 4.57% !important;
+    width: 100% !important;
+    height: 92.14% !important;
+  }
+
+  [data-kd-process-note] {
+    justify-self: start;
+    width: auto !important;
+    max-width: 619px;
+    margin: calc(8px - clamp(72px, 7vw, 100px)) 0 0 11.2%;
+  }
+
+  /* ---------- tech pipeline ---------- */
+
+  [data-kd-pipeline] {
+    gap: clamp(40px, 5.83vw, 84px) !important;
+    padding-left: max(var(--kd-pad), var(--kd-axis) - 269px) !important;
+    padding-right: var(--kd-pad) !important;
+  }
+
+  [data-kd-pipeline] [data-kd-pl-fit] {
+    flex: 0 1 579px;
+    min-width: 0;
+  }
+
+  /* ---------- main act ---------- */
+
+  [data-kd-mainact-row] {
+    gap: clamp(40px, 6vw, 87px) !important;
+    padding-left: max(var(--kd-pad), 7.7vw) !important;
+    padding-right: max(14px, 1vw);
+  }
+
+  [data-kd-mainact-text] {
+    width: clamp(300px, 30.6vw, 441px) !important;
+  }
+
+  [data-kd-mainact-card] {
+    left: 46% !important;
+  }
+
+  /* ---------- limitations ---------- */
+
+  [data-kd-limits] {
+    --kd-limits-col: clamp(240px, 27.2vw, 392px);
+    padding-left: max(var(--kd-pad), var(--kd-axis) - var(--kd-limits-col)) !important;
+    padding-right: var(--kd-pad) !important;
+  }
+
+  /* the 1440 rows are fixed heights (228 / 234 / 218); narrower text runs
+     longer, so the rows hug it and keep the gap instead */
+  [data-kd-limits-row] {
+    height: auto !important;
+    gap: clamp(32px, 6.1vw, 88px) !important;
+    padding-bottom: clamp(48px, 6.6vw, 96px);
+  }
+
+  [data-kd-limits-row]:last-child {
+    padding-bottom: 0;
+  }
+
+  [data-kd-limits-label] {
+    width: var(--kd-limits-col) !important;
+  }
+
+  [data-kd-limits-row] > [data-kd-body] {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  /* ---------- footer ---------- */
+
+  [data-kd-footer-inner] {
+    padding-left: max(var(--kd-pad), 10.35vw) !important;
+    padding-right: max(var(--kd-pad), 10.35vw) !important;
+  }
+
+  [data-kd-footer-legal] {
+    left: max(var(--kd-pad), 10.35vw) !important;
+    right: max(var(--kd-pad), 10.35vw) !important;
+  }
+
+  [data-kd-footer-name] {
+    font-size: clamp(34px, calc(18px + 2.1vw), 48px) !important;
+    line-height: 1.2 !important;
+  }
+}
+
+/* ---------- below 1200: process in one column ---------- */
+
+@media (max-width: 1199.98px) {
+  [data-kd-process-inner] {
+    grid-template-columns: minmax(0, 795px);
+    grid-template-areas: "head" "t1" "g1" "t2" "g2" "t3" "g3" "t4" "g4" "note";
+    justify-content: center;
+    row-gap: 28px;
+    padding: clamp(120px, 14vw, 140px) var(--kd-pad) clamp(130px, 15vw, 150px);
+  }
+
+  [data-kd-process-spine],
+  [data-kd-process-dot] {
+    display: none !important;
+  }
+
+  [data-kd-process-title] {
+    justify-self: start;
+    text-align: left !important;
+    width: auto !important;
+  }
+
+  [data-kd-step] {
+    justify-self: start;
+    align-items: flex-start !important;
+    max-width: 640px;
+    margin-top: clamp(28px, 5vw, 56px);
+    text-align: left !important;
+  }
+
+  /* number first, then the title, on the left */
+  [data-kd-step-head] {
+    flex-direction: row-reverse;
+    justify-content: flex-end !important;
+  }
+
+  [data-kd-process-note] {
+    margin: 0;
+  }
+}
+
+/* ---------- below 1100: disclaimer without its dot clusters ---------- */
+
+@media (max-width: 1099.98px) {
+  [data-kd-disclaimer-dots] {
+    display: none !important;
+  }
+
+  [data-kd-disclaimer-row] {
+    justify-content: center !important;
+    padding-left: var(--kd-pad) !important;
+    padding-right: var(--kd-pad) !important;
+  }
+
+  [data-kd-disclaimer-text] {
+    width: auto !important;
+    max-width: 693px;
+  }
+}
+
+/* ---------- below 1140: pipeline label above the diagram (beside it the 579px diagram would shrink its 14px labels under 13) ---------- */
+
+@media (max-width: 1139.98px) {
+  [data-kd-pipeline] {
+    flex-direction: column;
+    gap: 32px !important;
+    padding-left: var(--kd-pad) !important;
+  }
+
+  [data-kd-pipeline-label] {
+    width: auto !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+
+  [data-kd-pipeline] [data-kd-pl-fit] {
+    flex: none;
+    margin-inline: auto;
+  }
+}
+
+/* ---------- below 960: one column ---------- */
+
+@media (max-width: 959.98px) {
+  [data-kd-section] {
+    padding-top: clamp(40px, 8vw, 64px) !important;
+    padding-left: var(--kd-pad) !important;
+    padding-right: var(--kd-pad) !important;
+  }
+
+  [data-kd-divider] {
+    margin-top: clamp(40px, 8vw, 64px) !important;
+  }
+
+  [data-kd-divider-process] {
+    margin-bottom: clamp(40px, 8vw, 59px) !important;
+  }
+
+  /* intro */
+  [data-kd-intro] {
+    padding-left: var(--kd-pad);
+    padding-right: var(--kd-pad);
+  }
+
+  /* hero: the facts card leaves the photo and sits under it */
+  [data-kd-hero-card] {
+    position: static !important;
+    width: auto !important;
+    padding: 24px var(--kd-pad) 28px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #5c4632 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  [data-kd-hero-facts] {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px !important;
+    max-width: 720px;
+  }
+
+  [data-kd-hero-facts] > div {
+    padding-top: 0 !important;
+  }
+
+  [data-kd-hero-label] {
+    font-size: 12px !important;
+    color: rgba(255, 249, 240, 0.72) !important;
+  }
+
+  [data-kd-hero-value] {
+    max-width: none !important;
+    color: #fff9f0 !important;
+    line-height: 1.35 !important;
+  }
+
+  /* stacked rows: titles go left-aligned above their text */
+  [data-kd-overview-row],
+  [data-kd-story-row],
+  [data-kd-research-row],
+  [data-kd-mainact-row],
+  [data-kd-limits-row] {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  [data-kd-overview-row] {
+    gap: 32px !important;
+  }
+
+  [data-kd-overview-side],
+  [data-kd-research-label],
+  [data-kd-mainact-text],
+  [data-kd-mainact-heading],
+  [data-kd-limits-label] {
+    width: auto !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+
+  [data-kd-overview-side] {
+    gap: 24px !important;
+  }
+
+  [data-kd-overview-map] {
+    margin-right: 0 !important;
+  }
+
+  [data-kd-story-text] {
+    width: auto !important;
+    text-align: left !important;
+  }
+
+  [data-kd-story-row],
+  [data-kd-mainact-row] {
+    gap: 40px !important;
+  }
+
+  [data-kd-story] [data-kd-gallery],
+  [data-kd-mainact] [data-kd-gallery] {
+    flex: none;
+  }
+
+  [data-kd-research] {
+    gap: clamp(48px, 10vw, 72px) !important;
+  }
+
+  [data-kd-research-row],
+  [data-kd-limits-row] {
+    gap: 12px !important;
+  }
+
+  /* the section has the side padding now */
+  [data-kd-mainact-row] {
+    padding-left: 0 !important;
+    padding-right: 0;
+  }
+
+  [data-kd-mainact-text] {
+    margin-top: 0 !important;
+  }
+
+  /* the empty tilted card under the gallery, centred and a bit smaller */
+  [data-kd-mainact-card-wrap] {
+    height: calc(min(263.42px, 56vw) * 1.7457) !important;
+    margin-top: clamp(32px, 8vw, 53px) !important;
+  }
+
+  [data-kd-mainact-card] {
+    left: 50% !important;
+    width: min(263.42px, 56vw) !important;
+    height: auto !important;
+    aspect-ratio: 263.42 / 459.84;
+    transform: translateX(-50%) rotate(-2.99deg) !important;
+  }
+
+  [data-kd-limits] {
+    padding-bottom: clamp(64px, 12vw, 144px) !important;
+  }
+
+  [data-kd-limits-row] {
+    padding-bottom: clamp(40px, 8vw, 64px);
+  }
+
+  [data-kd-vdots] {
+    height: clamp(200px, 40vw, 415px) !important;
+  }
+}
+
+/* ---------- below 800: captions replace the in-picture labels ---------- */
+
+@media (max-width: 799.98px) {
+  [data-kd-board-label] {
+    display: none;
+  }
+
+  [data-kd-caption] {
+    display: block !important;
+    margin-top: 14px;
+    font-family: var(--font-gochi-hand), cursive;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #5c4632;
+    text-align: center;
+  }
+
+  [data-kd-process] [data-kd-caption] {
+    color: #e8cda2;
+  }
+}
+
+/* ---------- below 768: footer stacks over the photo ---------- */
+
+@media (max-width: 767.98px) {
+  [data-kd-footer] {
+    height: auto !important;
+  }
+
+  /* room at the bottom for the photo (its faded top sits behind the text) */
+  [data-kd-footer-inner] {
+    height: auto !important;
+    padding-bottom: clamp(190px, 52vw, 300px) !important;
+  }
+
+  [data-kd-footer-photo] {
+    height: clamp(260px, 72vw, 402px) !important;
+  }
+
+  [data-kd-footer-row] {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 28px;
+  }
+
+  [data-kd-footer-next] {
+    margin-bottom: 0 !important;
+  }
+
+  [data-kd-footer-links] {
+    flex-wrap: wrap;
+    column-gap: 28px !important;
+  }
+
+  [data-kd-footer-legal] {
+    bottom: 16px !important;
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 2px;
+  }
+
+  [data-kd-thanks] {
+    white-space: normal !important;
+    text-align: center;
+  }
+}
+
+/* ---------- below 600: phones ---------- */
+
+@media (max-width: 599.98px) {
+  [data-kd-intro] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "tag" "title" "sub" "rule" "quote";
+  }
+
+  [data-kd-intro-tag] {
+    justify-self: start;
+    margin-bottom: 4px;
+  }
+
+  /* pipeline: the same nodes as a top-to-bottom list with arrows; Arduino
+     and Blender side by side, both feeding Unity */
+  [data-kd-pl-fit] {
+    width: 100%;
+    max-width: none !important;
+    aspect-ratio: auto !important;
+    container-type: normal !important;
+  }
+
+  [data-kd-pl-board] {
+    position: relative !important;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "trigger trigger"
+      "sensor  sensor"
+      "board   board"
+      "arduino blender"
+      "unity   unity"
+      "meta    meta"
+      "results results";
+    justify-items: center;
+    align-items: center;
+    gap: 46px 16px;
+    width: auto !important;
+    height: auto !important;
+    transform: none !important;
+  }
+
+  [data-kd-pl-lines] {
+    display: none;
+  }
+
+  [data-kd-pl-node] {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+  }
+
+  [data-kd-pl-node="trigger"] {
+    grid-area: trigger;
+  }
+
+  [data-kd-pl-node="sensor"] {
+    grid-area: sensor;
+  }
+
+  [data-kd-pl-node="board"] {
+    grid-area: board;
+  }
+
+  [data-kd-pl-node="arduino"] {
+    grid-area: arduino;
+  }
+
+  [data-kd-pl-node="blender"] {
+    grid-area: blender;
+    width: 150px !important;
+    height: 38px !important;
+  }
+
+  [data-kd-pl-node="unity"] {
+    grid-area: unity;
+    width: 150px !important;
+    height: 53px !important;
+  }
+
+  [data-kd-pl-node="meta"] {
+    grid-area: meta;
+    width: 140px !important;
+    height: 29px !important;
+  }
+
+  [data-kd-pl-node="results"] {
+    grid-area: results;
+  }
+
+  [data-kd-pl-node="trigger"],
+  [data-kd-pl-node="results"] {
+    width: auto !important;
+    font-size: 18px !important;
+    text-align: center !important;
+  }
+
+  /* arrow under every node but the last: a 26px line and a 7px head */
+  [data-kd-pl-node]:not([data-kd-pl-node="results"])::after,
+  [data-kd-pl-node]:not([data-kd-pl-node="results"])::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  [data-kd-pl-node]:not([data-kd-pl-node="results"])::after {
+    top: calc(100% + 6px);
+    width: 1.5px;
+    height: 26px;
+    background: #b98b4e;
+  }
+
+  [data-kd-pl-node]:not([data-kd-pl-node="results"])::before {
+    top: calc(100% + 31px);
+    border-top: 7px solid #b98b4e;
+    border-right: 5px solid transparent;
+    border-left: 5px solid transparent;
+  }
+}

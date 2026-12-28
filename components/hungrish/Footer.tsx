@@ -44,6 +44,11 @@ export function Footer() {
             <FooterNext />
           </div>
         </div>
+        {/* Figma 3137:7707: along the card's bottom edge */}
+        <div className={styles.legal}>
+          <p className={styles.copy}>© Jeevitesh Gaur@2026</p>
+          <p className={styles.tagline}>Designed through iterations, late nights and caffeine</p>
+        </div>
       </div>
     </footer>
   );

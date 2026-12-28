@@ -1,0 +1,21 @@
+/* Kuldhara colours for the shared section dial
+   (components/shipturtle/SectionNav.tsx, passed as className).
+   Accent: the orange of the dot column that used to run down the left
+   margin (#D98E3B) — the dial replaces it. */
+.kuldhara {
+  --sn-accent: #d98e3b;
+  --sn-ink: #3a2c21;
+  --sn-muted: #94704f;
+  --sn-halo: #fff9f0;
+  --sn-pill-bg: #3a2c21;
+  --sn-pill-ink: #fff9f0;
+  --sn-pill-arrows: #d98e3b;
+  --sn-pill-shadow: rgba(58, 44, 33, 0.28);
+  --sn-sheet-bg: #fff9f0;
+  --sn-sheet-close: #efe4d2;
+  --sn-sheet-num: #94704f;
+  --sn-current-bg: rgba(217, 142, 59, 0.14);
+  /* the sheet title asks for Instrument Serif, which this page doesn't
+     load: point it at Fraunces, Kuldhara's display face */
+  --font-instrument-serif: var(--font-fraunces);
+}

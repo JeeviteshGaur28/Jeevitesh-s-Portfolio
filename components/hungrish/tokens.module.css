@@ -600,6 +600,35 @@
   --hg-lh-footer-about: 24px;
   --hg-ls-footer-about: 0.02em;
   --hg-radius-footer: 25.76px;
+  /* Copyright row (Figma 3137:7707): inside the card, 12px above its
+     bottom edge and 14px in from the sides, Onest 14/18 in #EFF0F1 */
+  --hg-footer-legal-ink: #eff0f1;
+  --hg-footer-legal-inset: 14px;
+  --hg-footer-legal-bottom: 12px;
+  --hg-fs-footer-legal: 14px;
+  --hg-lh-footer-legal: 18px;
+  --hg-ls-footer-legal: 0.24px;
+  --hg-ls-footer-tagline: -0.1px;
+  --hg-footer-legal-room: 52px; /* below 700: room for the two stacked lines */
+  /* below 960 the fixed BackToTop (bottom 24, 48 tall) would cover the
+     copyright row at the end of the page; this space under the card keeps
+     the row above it */
+  --hg-footer-bottom-clear: 72px;
+  /* "View next project" hover preview (FooterNext): ShipTurtle's
+     NextProject card (280x200, 112px cover) in this page's fonts and ink */
+  --hg-next-card: #ffffff;
+  --hg-next-card-w: 280px;
+  --hg-next-card-h: 200px;
+  --hg-next-cover-h: 112px;
+  --hg-next-card-pad: 10px 14px 12px;
+  --hg-next-card-shadow: 0 24px 48px rgba(31, 27, 36, 0.22), 0 2px 6px rgba(31, 27, 36, 0.08);
+  --hg-radius-next-card: 16px;
+  /* 18 with -0.02em: "ShipTurtle Vendor Onboarding" is 249px in Bricolage,
+     inside the card's 252 (at ShipTurtle's 20 it was cut off) */
+  --hg-fs-next-title: 18px;
+  --hg-ls-next-title: -0.02em;
+  --hg-lh-next-title: 1.15;
+  --hg-lh-next-desc: 1.35;
 
   /* Section nav + back to top (copied from ShipTurtle, restyled) */
   --hg-nav-tint: #efebff;

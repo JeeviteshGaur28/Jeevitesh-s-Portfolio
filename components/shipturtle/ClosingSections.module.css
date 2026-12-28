@@ -74,11 +74,14 @@
   grid-template-areas:
     ". thanks next"
     ". reading ."
-    ". links .";
+    ". links ."
+    "legal legal legal";
   align-items: center;
   justify-items: center;
   row-gap: 8px;
-  padding: clamp(180px, 18vw, 260px) var(--st-gutter) clamp(72px, 8.3vw, 120px);
+  /* the bottom padding was clamp(72px, 8.3vw, 120px); the copyright row
+     now fills it (see .legal), so the rest of the footer doesn't move */
+  padding: clamp(180px, 18vw, 260px) var(--st-gutter) 20px;
   background: linear-gradient(180deg, #fff 0%, #ffdbd1 45%, #ff6c4c 100%);
   color: #fff;
   text-align: center;
@@ -137,6 +140,32 @@
   padding-inline: 24px;
 }
 
+/* Copyright row, 20px above the bottom edge: name left, tagline right.
+   Its top margin is the old bottom padding minus the row (18) and the
+   20 under it, so the footer keeps its height. */
+.legal {
+  grid-area: legal;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 24px;
+  justify-self: stretch;
+  margin-top: calc(clamp(72px, 8.3vw, 120px) - 46px);
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.24px;
+  color: #fff;
+  text-align: left;
+}
+
+.legal p {
+  margin: 0;
+}
+
+.tagline {
+  letter-spacing: -0.1px;
+}
+
 @media (max-width: 959.98px) {
   .footer {
     grid-template-columns: minmax(0, 1fr);
@@ -144,11 +173,27 @@
       "thanks"
       "reading"
       "next"
-      "links";
+      "links"
+      "legal";
   }
 
   .next {
     margin-top: 20px;
     padding-inline: 0;
+  }
+
+  /* the fixed BackToTop (bottom 24, 48 tall) would cover the copyright
+     row at the end of the page; this keeps the row above it */
+  .footer {
+    padding-bottom: 84px;
+  }
+}
+
+/* Phones: the two copyright lines stack, centred like the rest of the footer */
+@media (max-width: 599.98px) {
+  .legal {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 }

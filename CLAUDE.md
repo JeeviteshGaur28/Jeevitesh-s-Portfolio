@@ -161,10 +161,17 @@ One look everywhere, in landing-page colours (not a case study's tokens). Change
   never a raw hex, radius or spacing value. Never reuse another case study's tokens.
 
 ### Older case studies (Kuldhara, Vasna, Buried in the Crowd)
-Fixed 1440 canvases inside ScaleStage, **not responsive**. Page backgrounds: Kuldhara `#FFF9F0`,
-Vasna `#193C3C`, Buried `#E9E4D7`. Kuldhara also uses `font-fraunces` (self-hosted on purpose for the correct
-`&` glyph, so don't switch it to next/font/google). Each has its own footer; the top chrome is the shared
+Fixed 1440 canvases, **not responsive** (Vasna and Buried sit inside ScaleStage). Page backgrounds: Kuldhara
+`#FFF9F0`, Vasna `#193C3C`, Buried `#E9E4D7`. Kuldhara also uses `font-fraunces` (self-hosted on purpose for the
+correct `&` glyph, so don't switch it to next/font/google). Each has its own footer; the top chrome is the shared
 one (`<FixedBack pageBg />` + `<CaseStudyNav />`). Don't use them as templates for new work.
+- **Kuldhara is the exception: it is responsive** the landing-page way. The 1440 canvas classes stay exact, and
+  `app/work/kuldhara/kuldhara-responsive.css` (route-only) takes over below 1440 through `data-kd-*` hooks with
+  `!important`. Photo collages and the pipeline diagram are fixed-size boards that scale as one picture
+  (`data-kd-fit` + `data-kd-board`, with `--kd-bw` / `--kd-ar` on the wrapper); below 800 a caption replaces
+  their in-picture labels, and below 600 the pipeline becomes a list. Process becomes a grid (two columns with
+  the spine from 1200, one below). It has the section dial (`SectionNav` with Kuldhara colours in
+  `components/kuldhara/SectionNav.module.css`) and its hero is one flattened image (`HeroPhoto.tsx`).
 
 ### ShipTurtle (`/work/shipturtle`): the responsive template for new case studies
 Fully responsive and NOT wrapped in ScaleStage. Page background `#ECECEC` (`--st-bg`).

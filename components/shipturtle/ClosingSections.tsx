@@ -80,6 +80,12 @@ export function ThankYouFooter() {
           </a>
         </Reveal>
       </RevealGroup>
+      {/* copyright row along the bottom edge (placement from the Hungrish
+          footer, Figma 3137:7707) */}
+      <div className={styles.legal}>
+        <p>© Jeevitesh Gaur@2026</p>
+        <p className={styles.tagline}>Designed through iterations, late nights and caffeine</p>
+      </div>
     </footer>
   );
 }
