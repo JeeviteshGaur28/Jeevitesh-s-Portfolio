@@ -228,20 +228,6 @@
     height: 110px !important;
   }
 
-  [data-vasna-art="polygon"] {
-    left: 59.02% !important;
-    top: -15.2% !important;
-    width: 50.38% !important;
-    height: 70.51% !important;
-  }
-
-  [data-vasna-art="board"] {
-    left: 17.74% !important;
-    top: 3.47% !important;
-    width: 59.93% !important;
-    height: 93.33% !important;
-  }
-
   [data-buried-art="title"] {
     left: 3.73% !important;
     top: 9.07% !important;

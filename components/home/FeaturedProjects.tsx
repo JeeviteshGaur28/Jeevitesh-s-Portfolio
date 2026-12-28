@@ -187,8 +187,8 @@ function ReadLink({ project }: { project: Project }) {
 // Real project images, pulled directly from each card's own Figma node
 // (1582:2115 / 1582:2177 for the original cards, 2790:458 for ShipTurtle) -
 // exact same absolute positions/crops as the source, not simplified to one
-// full-bleed photo, since Vasna and Buried in the Crowd are genuine collages
-// there, not a single image.
+// full-bleed photo, since Buried in the Crowd is a genuine collage there,
+// not a single image.
 
 // ShipTurtle: one full-bleed photo (the dashboard laptop on an orange
 // plinth, the designer's Thumbnail.png), object-cover. The 1536x1024 source
@@ -228,38 +228,16 @@ function KuldharaImage() {
   );
 }
 
-// Vasna: a rotated decorative polygon peeking in from the top-right,
-// behind the board-game photo sitting directly on the grey background -
-// no card/shadow wrapper around the photo itself. (Figma also has a small
-// ellipse+arrow decoration on this node, but it sits at local y=623 inside
-// a 375px-tall, overflow-clipped frame - entirely below the visible area
-// in the source itself, so it's omitted here too: including it would
-// either stay invisible or introduce something the design never actually
-// shows.)
+// Vasna: one full-bleed photo (the board game with its cards and dice on a
+// teal cloth, the designer's t2.png), object-cover. The 1536x1024 source
+// is close to the 570x375 slot, so the crop is slight.
 function VasnaImage() {
   return (
-    <>
-      <div
-        data-vasna-art="polygon"
-        className="pointer-events-none absolute flex items-center justify-center"
-        style={{ left: 336, top: -57, width: 286.661, height: 264.414 }}
-      >
-        <div style={{ transform: "rotate(-15.21deg)" }}>
-          <div className="relative" style={{ width: 240.335, height: 208.673 }}>
-            <div className="absolute left-[6.7%] right-[6.7%] top-0" style={{ bottom: "25%" }}>
-              <img src="/images/projects/vasna-polygon.svg" alt="" className="block h-full w-full max-w-none" />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div data-vasna-art="board" className="pointer-events-none absolute" style={{ left: 100.97, top: 13, width: 341, height: 350 }}>
-        <img
-          src="/images/projects/vasna-board-photo.png"
-          alt=""
-          className="absolute inset-0 h-full w-full object-contain object-bottom"
-        />
-      </div>
-    </>
+    <img
+      src="/images/projects/vasna-thumbnail.jpg"
+      alt=""
+      className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+    />
   );
 }
 
