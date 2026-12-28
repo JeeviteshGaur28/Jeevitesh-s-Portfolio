@@ -14,11 +14,11 @@ function SectionHeading() {
           >
             Who We Met?
           </p>
-          <p className="font-bricolage text-[26px] font-bold leading-[1.15] text-[#2e2117]" style={bricolageOptical}>
+          <h2 className="font-bricolage text-[26px] font-bold leading-[1.15] text-[#2e2117]" style={bricolageOptical}>
             Three People,
             <br />
             Three kinds of power
-          </p>
+          </h2>
         </div>
       }
       right={
@@ -49,10 +49,11 @@ function PersonaCard({
   quote: string;
 }) {
   return (
-    <div className="h-[335px] w-[340px] shrink-0 overflow-hidden rounded-[18px] bg-white shadow-[0px_10px_24px_0px_rgba(0,0,0,0.1)]">
+    <div data-vs-card="persona" className="h-[335px] w-[340px] shrink-0 overflow-hidden rounded-[18px] bg-white shadow-[0px_10px_24px_0px_rgba(0,0,0,0.1)]">
       <div className="flex h-[94px] items-end gap-[6px] px-[19px] pb-[10px]" style={{ backgroundColor: topColor }}>
         <p className="font-lato text-[75px] font-bold italic leading-none text-white opacity-90">{age}</p>
         <p
+          data-vs-small
           className="pb-[12px] font-bricolage text-[12px] font-semibold tracking-[1.5px] text-white"
           style={bricolageOptical}
         >
@@ -73,6 +74,7 @@ function PersonaCard({
 
       <div className="flex flex-col gap-[12px] px-[24px]">
         <p
+          data-vs-small
           className="font-bricolage text-[12px] font-semibold uppercase tracking-[1.2px] text-[rgba(37,29,24,0.5)]"
           style={bricolageOptical}
         >
@@ -86,9 +88,9 @@ function PersonaCard({
 
 export function WhoWeMet() {
   return (
-    <section className="bg-[#f3f0eb] py-[90px]">
+    <section id="people" data-vs-py="90" className="bg-[#f3f0eb] py-[90px]">
       <SectionHeading />
-      <div className="mx-auto mt-[90px] flex max-w-[1440px] justify-center gap-[70px] px-[149px]">
+      <div data-vs-cards data-vs-wrap data-vs-mt="90" className="mx-auto mt-[90px] flex max-w-[1440px] justify-center gap-[70px] px-[149px]">
         <PersonaCard
           topColor="#a05137"
           roleColor="#a05137"

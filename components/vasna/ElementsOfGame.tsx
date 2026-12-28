@@ -54,18 +54,18 @@ function ElementCard({ title, description, photo }: Element) {
 
 export function ElementsOfGame() {
   return (
-    <section className="bg-[#f3f0eb] py-[90px]">
-      <div className="mx-auto max-w-[1440px] px-[149px]">
+    <section id="elements" data-vs-py="90" className="bg-[#f3f0eb] py-[90px]">
+      <div data-vs-wrap className="mx-auto max-w-[1440px] px-[149px]">
         <div className="flex flex-col items-start gap-[10px]">
-          <p className="font-lato text-[12px] font-bold uppercase tracking-[2px] text-[#c76647]">
+          <p data-vs-small className="font-lato text-[12px] font-bold uppercase tracking-[2px] text-[#c76647]">
             What&rsquo;s inside the box?
           </p>
-          <p className="font-bricolage text-[26px] font-semibold text-[#0a0a0a]" style={bricolageOptical}>
+          <h2 className="font-bricolage text-[26px] font-semibold text-[#0a0a0a]" style={bricolageOptical}>
             Elements of the Game
-          </p>
+          </h2>
         </div>
 
-        <div className="mt-[70px] grid grid-cols-3 gap-[26px]">
+        <div data-vs-grid3 data-vs-elements data-vs-mt="70" className="mt-[70px] grid grid-cols-3 gap-[26px]">
           {ELEMENTS.map((el) => (
             <ElementCard key={el.title} {...el} />
           ))}

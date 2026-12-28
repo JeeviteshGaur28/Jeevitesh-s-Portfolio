@@ -7,8 +7,8 @@ const frauncesOptical = { fontVariationSettings: '"SOFT" 0, "WONK" 1' } as const
 // (#9D4738) are taken directly from the Figma asset's own geometry.
 export function DividerOutcome() {
   return (
-    <section className="bg-[#f3f0eb] pb-[70px] pt-[70px]">
-      <div className="mx-auto max-w-[1440px] px-[149px]">
+    <section data-vs-py="70" className="bg-[#f3f0eb] pb-[70px] pt-[70px]">
+      <div data-vs-wrap className="mx-auto max-w-[1440px] px-[149px]">
         <div className="h-px w-full bg-[rgba(37,29,24,0.15)]" />
       </div>
 

@@ -38,23 +38,24 @@ function Timeline() {
 
 export function DayInLife() {
   return (
-    <section className="bg-[#f3f0eb] py-[90px]">
-      <div className="mx-auto flex max-w-[1440px] flex-col items-center gap-[8px] px-[149px] text-center">
+    <section id="day" data-vs-py="90" className="bg-[#f3f0eb] py-[90px]">
+      <div data-vs-wrap className="mx-auto flex max-w-[1440px] flex-col items-center gap-[8px] px-[149px] text-center">
         <p
           className="font-bricolage text-[14px] font-semibold uppercase tracking-[2px] text-[#c76647]"
           style={bricolageOptical}
         >
           A day in the market
         </p>
-        <p className="font-bricolage text-[26px] font-medium leading-[1.1] text-[#251d18]" style={bricolageOptical}>
+        <h2 className="font-bricolage text-[26px] font-medium leading-[1.1] text-[#251d18]" style={bricolageOptical}>
           From 7 AM to 9 PM, the market has a rhythm.
-        </p>
+        </h2>
       </div>
 
       <SplitRow
+        data-vs-mt="70"
         className="mt-[70px]"
         left={
-          <div className="h-[590px] w-[443px] shadow-[0px_14px_34px_8px_rgba(0,0,0,0.19)]">
+          <div data-vs-day-photo className="h-[590px] w-[443px] shadow-[0px_14px_34px_8px_rgba(0,0,0,0.19)]">
             <img
               src="/images/vasna/day-in-life.png"
               alt="A vendor at his stall under a red awning at Vasna Market"

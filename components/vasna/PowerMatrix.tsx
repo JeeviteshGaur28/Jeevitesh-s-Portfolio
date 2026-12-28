@@ -12,13 +12,14 @@ function TextBlock() {
         >
           Mapping the power
         </p>
-        <p className="font-bricolage text-[26px] font-medium leading-[1.12] text-[#251d18]" style={bricolageOptical}>
+        <h2 className="font-bricolage text-[26px] font-medium leading-[1.12] text-[#251d18]" style={bricolageOptical}>
           Not everyone in the market holds the same power.
-        </p>
+        </h2>
       </div>
 
       <div className="flex flex-col gap-[8px]">
         <p
+          data-vs-small
           className="font-bricolage text-[12px] font-semibold uppercase tracking-[1.5px] text-[#251d18]"
           style={bricolageOptical}
         >
@@ -30,7 +31,7 @@ function TextBlock() {
         </p>
       </div>
 
-      <p className="max-w-[400px] font-lato text-[12px] font-bold uppercase tracking-[1px] text-[#c76647]">
+      <p data-vs-small className="max-w-[400px] font-lato text-[12px] font-bold uppercase tracking-[1px] text-[#c76647]">
         From our stakeholder mapping session — darker rings, more influence
       </p>
     </div>
@@ -39,12 +40,13 @@ function TextBlock() {
 
 export function PowerMatrix() {
   return (
-    <section className="bg-[#f3f0eb]">
+    <section id="power" className="bg-[#f3f0eb]">
       <SplitRow
+        data-vs-py="80"
         className="items-center py-[80px]"
         left={<TextBlock />}
         right={
-          <div className="h-[435px] w-[519px] overflow-hidden rounded-[18px] shadow-[0px_14px_34px_0px_rgba(0,0,0,0.16)]">
+          <div data-vs-pm-photo className="h-[435px] w-[519px] overflow-hidden rounded-[18px] shadow-[0px_14px_34px_0px_rgba(0,0,0,0.16)]">
             <img
               src="/images/vasna/stakeholder-map.png"
               alt="Stakeholder power map: nested rings showing shopkeepers and AMC at the highest-influence center, out to residents and transporters at the lowest-influence edge"

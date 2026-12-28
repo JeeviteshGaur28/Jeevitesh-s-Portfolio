@@ -1,0 +1,41 @@
+/* Vasna colours for the shared section dial
+   (components/shipturtle/SectionNav.tsx), set on the wrapper in
+   SectionDial.tsx; the dial, pill and sheet inherit them.
+   Light: the page's terracotta eyebrow (#b85536) as the accent and its
+   dark-brown ink on cream. Two sections are dark teal (Research Findings,
+   the finished game): while the dial or the pill is over one, it flips to
+   cream with the gold of "The finished game" eyebrow (#d9a237). */
+.vasna {
+  --sn-accent: #b85536;
+  --sn-ink: #2e2117;
+  --sn-muted: #7a6a5f;
+  --sn-halo: #f3f0eb;
+  --sn-pill-bg: #1d3c3c;
+  --sn-pill-ink: #f6eedd;
+  --sn-pill-arrows: #d9a237;
+  --sn-pill-shadow: rgba(29, 60, 60, 0.28);
+  --sn-sheet-bg: #f3f0eb;
+  --sn-sheet-close: #e6ded1;
+  --sn-sheet-num: #7a6a5f;
+  --sn-current-bg: rgba(184, 85, 54, 0.12);
+  /* the sheet title asks for Instrument Serif, which this page doesn't
+     load: point it at Fraunces, Vasna's display face */
+  --font-instrument-serif: var(--font-fraunces);
+}
+
+/* the sheet keeps the light accent, so only flip it while the dial shows */
+@media (min-width: 1280px) and (hover: hover) {
+  .vasna[data-dial-dark] {
+    --sn-accent: #d9a237;
+    --sn-ink: #f6eedd;
+    --sn-muted: rgba(246, 238, 221, 0.72);
+    --sn-halo: #1d3c3c;
+  }
+}
+
+.vasna[data-pill-dark] {
+  --sn-pill-bg: #f6eedd;
+  --sn-pill-ink: #1d3c3c;
+  --sn-pill-arrows: #b85536;
+  --sn-pill-shadow: rgba(0, 0, 0, 0.32);
+}

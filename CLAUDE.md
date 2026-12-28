@@ -161,7 +161,7 @@ One look everywhere, in landing-page colours (not a case study's tokens). Change
   never a raw hex, radius or spacing value. Never reuse another case study's tokens.
 
 ### Older case studies (Kuldhara, Vasna, Buried in the Crowd)
-Fixed 1440 canvases, **not responsive** (Vasna and Buried sit inside ScaleStage). Page backgrounds: Kuldhara
+Fixed 1440 canvases (Vasna and Buried sit inside ScaleStage); Buried is **not responsive**. Page backgrounds: Kuldhara
 `#FFF9F0`, Vasna `#193C3C`, Buried `#E9E4D7`. Kuldhara also uses `font-fraunces` (self-hosted on purpose for the
 correct `&` glyph, so don't switch it to next/font/google). Each has its own footer; the top chrome is the shared
 one (`<FixedBack pageBg />` + `<CaseStudyNav />`). Don't use them as templates for new work.
@@ -172,6 +172,15 @@ one (`<FixedBack pageBg />` + `<CaseStudyNav />`). Don't use them as templates f
   their in-picture labels, and below 600 the pipeline becomes a list. Process becomes a grid (two columns with
   the spine from 1200, one below). It has the section dial (`SectionNav` with Kuldhara colours in
   `components/kuldhara/SectionNav.module.css`) and its hero is one flattened image (`HeroPhoto.tsx`).
+- **Vasna is responsive the same way**: `app/work/vasna/vasna-responsive.css` below 1440 through `data-vs-*` hooks
+  (ScaleStage still scales it from 1440 up). `SplitRow` stacks below 960; the hero collage and the game-board
+  photo are scaling boards (`data-vs-fit` / `data-vs-board`); Final Board, Team Members and the footer re-flow
+  from absolute positions. Team Members is live HTML from Figma 1874:896 (portraits in
+  `public/images/vasna/team/`). The footer is the grayscale collage with the Kuldhara footer's details and its
+  own `NextProject` (next entry: Kuldhara). It has the section dial (`components/vasna/SectionDial.tsx`: the
+  shared `SectionNav` with a 14-entry list, ids on the section wrappers, titles as `<h2>`). Its colours sit on a
+  wrapper (`components/vasna/SectionNav.module.css`) and flip to cream while a `data-vs-dark` (teal) section is
+  under the dial or the pill.
 
 ### ShipTurtle (`/work/shipturtle`): the responsive template for new case studies
 Fully responsive and NOT wrapped in ScaleStage. Page background `#ECECEC` (`--st-bg`).

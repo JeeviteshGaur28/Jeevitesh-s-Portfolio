@@ -1,0 +1,697 @@
+/* Vasna-only responsive layer (imported by app/work/vasna/page.tsx).
+
+   The page is authored as the 1440 Figma canvas (exact px classes and
+   absolute positions). Like Kuldhara's kuldhara-responsive.css, nothing here
+   applies at 1440 and up: every rule starts below 1440 and targets data-vs-*
+   hooks with !important, so the 1440 classes stay as they are. From 1440 up
+   ScaleStage scales the canvas as before.
+
+   How it adapts (ShipTurtle's rules: one column below 960, text >= 13px,
+   44px tap targets, no sideways scroll at 360):
+   - Side padding shrinks from the canvas's 149px to 20px (--vs-side keeps
+     the 1142px content column centred while it fits). Section spacing
+     shrinks in proportion (data-vs-py / data-vs-mt carry the 1440 value).
+   - Split rows (SplitRow.tsx) narrow their gutter, then stack below 960.
+   - The hero collage and the game-board photo are fixed layouts with no
+     text, so they scale as one picture: data-vs-fit sizes the box,
+     data-vs-board scales the contents by 100cqw / board width
+     (tan(atan2()) turns that into a number).
+   - Card rows wrap (three, two, one across); three-up grids stack below 960.
+   - The final board, team and footer re-flow from absolute positions.
+   Breakpoints: <1440, <960, <768, <600. */
+
+@media (max-width: 1439.98px) {
+  [data-vs-main] {
+    --vs-pad: clamp(20px, 5vw, 72px);
+    /* the 1142px column centred, never closer than --vs-pad to the edge */
+    --vs-side: max(var(--vs-pad), calc((100% - 1142px) / 2));
+    width: auto !important;
+    overflow-x: clip;
+  }
+
+  /* ---------- type and rhythm ---------- */
+
+  /* the canvas's 11-12px labels go up to 13px */
+  [data-vs-main] [data-vs-small] {
+    font-size: 13px !important;
+  }
+
+  [data-vs-wrap],
+  [data-vs-split] {
+    padding-left: var(--vs-side) !important;
+    padding-right: var(--vs-side) !important;
+  }
+
+  [data-vs-py="110"] {
+    padding-top: clamp(64px, 7.64vw, 110px) !important;
+    padding-bottom: clamp(64px, 7.64vw, 110px) !important;
+  }
+
+  [data-vs-py="90"] {
+    padding-top: clamp(56px, 6.25vw, 90px) !important;
+    padding-bottom: clamp(56px, 6.25vw, 90px) !important;
+  }
+
+  [data-vs-py="80"] {
+    padding-top: clamp(48px, 5.56vw, 80px) !important;
+    padding-bottom: clamp(48px, 5.56vw, 80px) !important;
+  }
+
+  [data-vs-py="70"] {
+    padding-top: clamp(44px, 4.86vw, 70px) !important;
+    padding-bottom: clamp(44px, 4.86vw, 70px) !important;
+  }
+
+  [data-vs-mt="90"] {
+    margin-top: clamp(40px, 6.25vw, 90px) !important;
+  }
+
+  [data-vs-mt="70"] {
+    margin-top: clamp(36px, 4.86vw, 70px) !important;
+  }
+
+  /* ---------- split rows ---------- */
+
+  [data-vs-split] {
+    grid-template-columns: minmax(0, 1fr) clamp(32px, 6.67vw, 96px) minmax(0, 1fr) !important;
+  }
+
+  /* ---------- scaled boards (hero collage, game board) ---------- */
+
+  /* the board is taken out of the flow: an aspect-ratio box never gets
+     shorter than its content, and the board's layout size is unscaled */
+  [data-vs-fit] {
+    position: relative;
+    container-type: inline-size;
+    width: 100% !important;
+    max-width: var(--vs-bw);
+    height: auto !important;
+    aspect-ratio: var(--vs-ar);
+  }
+
+  [data-vs-board] {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    transform: scale(tan(atan2(100cqw, var(--vs-bw))));
+    transform-origin: 0 0;
+  }
+
+  /* ---------- hero ---------- */
+
+  [data-vs-hero] {
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* the top-right triangle stays on the right edge, the same sliver showing */
+  [data-vs-hero-poly] {
+    left: auto !important;
+    right: -211.65px;
+  }
+
+  [data-vs-hero-head] {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+    max-width: 560px;
+    margin: 0 var(--vs-pad) 0 max(var(--vs-pad), 8.47vw);
+    padding-top: clamp(104px, 10.83vw, 156px);
+    gap: clamp(28px, 4.44vw, 64px) !important;
+  }
+
+  [data-vs-hero-title] {
+    font-size: clamp(48px, calc(24px + 5vw), 96px) !important;
+    white-space: normal !important;
+  }
+
+  [data-vs-hero-body] {
+    width: auto !important;
+    max-width: 520px;
+    font-size: clamp(17px, calc(14px + 0.42vw), 20px) !important;
+  }
+
+  /* the 1440 x 417 strip of the collage, scaled to the screen width */
+  [data-vs-hero-fit] {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    width: 100%;
+    height: auto !important;
+    aspect-ratio: 1440 / 417;
+    margin-top: clamp(16px, 2.5vw, 32px);
+    container-type: inline-size;
+  }
+
+  [data-vs-hero-board] {
+    transform: scale(tan(atan2(100cqw, 1440px)));
+    transform-origin: 0 0;
+  }
+
+  /* ---------- about the project ---------- */
+
+  [data-vs-about] {
+    padding-top: clamp(80px, 12.15vw, 175px) !important;
+    padding-bottom: clamp(64px, 9.72vw, 140px) !important;
+  }
+
+  [data-vs-about-facts],
+  [data-vs-about-copy] {
+    width: 100% !important;
+    flex-shrink: 1 !important;
+  }
+
+  [data-vs-about-facts] {
+    max-width: 439px;
+  }
+
+  [data-vs-about-copy] {
+    max-width: 508px;
+  }
+
+  [data-vs-about-grid] {
+    grid-template-columns: 91px minmax(0, 320px) !important;
+  }
+
+  /* ---------- research question ---------- */
+
+  [data-vs-rq] {
+    padding-bottom: clamp(56px, 6.25vw, 90px) !important;
+  }
+
+  [data-vs-rq-card] {
+    padding: clamp(28px, 3.13vw, 45px) clamp(20px, 6.94vw, 100px) !important;
+  }
+
+  [data-vs-rq-text] {
+    font-size: clamp(18px, calc(15px + 0.35vw), 20px) !important;
+  }
+
+  /* ---------- card rows (who we met, interviews) ---------- */
+
+  /* three across while they fit at 280px or more, then two, then one; a
+     lone card centres on its row */
+  [data-vs-cards] {
+    flex-wrap: wrap;
+    gap: 24px clamp(16px, 2.5vw, 40px) !important;
+  }
+
+  [data-vs-card] {
+    flex: 1 1 280px;
+    width: auto !important;
+    max-width: 340px;
+    height: auto !important;
+  }
+
+  [data-vs-card="persona"] {
+    padding-bottom: 28px;
+  }
+
+  [data-vs-interview-photo] {
+    height: auto !important;
+    aspect-ratio: 340 / 179;
+  }
+
+  /* ---------- photos in split rows ---------- */
+
+  [data-vs-pm-photo] {
+    width: 100% !important;
+    max-width: 519px;
+    height: auto !important;
+    aspect-ratio: 519 / 435;
+  }
+
+  [data-vs-day-photo] {
+    width: 100% !important;
+    max-width: 443px;
+    height: auto !important;
+    aspect-ratio: 443 / 590;
+  }
+
+  /* ---------- the creative outcome ---------- */
+
+  [data-vs-go-title] {
+    font-size: clamp(40px, calc(16px + 3.33vw), 64px) !important;
+  }
+
+  /* ---------- design decisions, iterations, user testing ---------- */
+
+  [data-vs-dd-head] {
+    padding-bottom: clamp(40px, 4.86vw, 70px) !important;
+  }
+
+  /* photo boxes keep their 1440 shape as the columns narrow (a 1440 column
+     is 364.67px wide in Iterations and 363.33px in User Testing) */
+  [data-vs-iter-top] {
+    height: auto !important;
+    aspect-ratio: 364.67 / 221;
+  }
+
+  [data-vs-iter-bottom] {
+    height: auto !important;
+    aspect-ratio: 364.67 / 256;
+  }
+
+  [data-vs-ut-photo] {
+    height: auto !important;
+    aspect-ratio: 363.33 / 238;
+  }
+
+  /* ---------- the finished game ---------- */
+
+  /* copy and download pill on the left, the board on the right */
+  [data-vs-fb] {
+    height: auto !important;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    grid-template-areas:
+      "text photo"
+      "cta  photo";
+    align-items: center;
+    column-gap: clamp(24px, 3vw, 48px);
+    --vs-fb-left: max(var(--vs-pad), 8.33vw);
+    padding: clamp(56px, 5.56vw, 80px) var(--vs-pad) clamp(56px, 5.56vw, 80px) var(--vs-fb-left);
+  }
+
+  /* positioned (z-index 1) so the copy paints over the corner triangle */
+  [data-vs-fb-text] {
+    grid-area: text;
+    align-self: end;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  [data-vs-fb-text] > * {
+    position: static !important;
+    width: auto !important;
+  }
+
+  [data-vs-fb-title] {
+    margin-top: clamp(16px, 2.3vw, 33px);
+    font-size: clamp(36px, calc(16px + 2.5vw), 52px) !important;
+  }
+
+  [data-vs-fb-text] > p:last-child {
+    max-width: 440px;
+    margin-top: clamp(20px, 4vw, 58px);
+  }
+
+  [data-vs-fb-photo] {
+    grid-area: photo;
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 796 / 737;
+  }
+
+  /* the pill still runs in from the left edge, text and button inside */
+  [data-vs-fb-cta] {
+    grid-area: cta;
+    align-self: start;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 25px;
+    box-sizing: border-box;
+    width: calc(100% + var(--vs-fb-left));
+    max-width: 588px;
+    min-height: clamp(120px, 13.8vw, 199px);
+    margin-top: clamp(32px, 5vw, 72px);
+    margin-left: calc(-1 * var(--vs-fb-left));
+    padding: 20px clamp(40px, 6.46vw, 93px) 20px var(--vs-pad);
+  }
+
+  [data-vs-fb-pill] {
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  [data-vs-fb-cta-text] {
+    position: relative !important;
+    right: auto !important;
+    top: auto !important;
+    width: auto !important;
+    max-width: 297px;
+    font-size: clamp(16px, calc(12px + 0.56vw), 20px) !important;
+  }
+
+  [data-vs-fb-button] {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    flex-shrink: 0;
+  }
+
+  /* ---------- team members ---------- */
+
+  [data-vs-tm] {
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(64px, 7.64vw, 110px) var(--vs-pad) 40px;
+  }
+
+  /* dotted rule | "Team Members" | dotted rule, the sentence under all three */
+  [data-vs-tm-head] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas:
+      "left  title right"
+      "text  text  text";
+    column-gap: clamp(12px, 2vw, 24px);
+    width: 100%;
+    max-width: 1201px;
+  }
+
+  [data-vs-tm-headblock] {
+    display: contents !important;
+  }
+
+  /* level with "Members", 9px above the title's bottom as in Figma */
+  [data-vs-tm-line] {
+    position: static !important;
+    width: auto !important;
+    align-self: end;
+    margin-bottom: 9px;
+  }
+
+  [data-vs-tm-line="left"] {
+    grid-area: left;
+  }
+
+  [data-vs-tm-line="right"] {
+    grid-area: right;
+  }
+
+  [data-vs-tm-title] {
+    grid-area: title;
+    width: auto !important;
+    text-align: center;
+  }
+
+  [data-vs-tm-text] {
+    grid-area: text;
+    justify-self: center;
+    max-width: 541px;
+    margin-top: 18px;
+    text-align: center;
+  }
+
+  /* six across with a wider gap between the two trios (as at 1440) */
+  [data-vs-tm-photos] {
+    --vs-tm-gut: clamp(16px, 6.1vw, 88px);
+    position: static !important;
+    display: flex;
+    justify-content: center;
+    column-gap: 8px;
+    width: 100% !important;
+    max-width: 760px;
+    height: auto !important;
+    margin-top: clamp(44px, 4vw, 50px) !important;
+  }
+
+  [data-vs-tm-member] {
+    position: static !important;
+    flex: none;
+    width: min(107.35px, calc((100% - 40px - var(--vs-tm-gut)) / 6)) !important;
+  }
+
+  [data-vs-tm-member]:nth-child(4) {
+    margin-left: var(--vs-tm-gut);
+  }
+
+  [data-vs-tm-dots] {
+    position: static !important;
+    margin-top: clamp(48px, 5.56vw, 80px);
+  }
+
+  [data-vs-tm-thanks] {
+    position: static !important;
+    width: 100% !important;
+    max-width: 1091px;
+    height: auto !important;
+    margin-top: clamp(40px, 3.82vw, 55px);
+  }
+
+  [data-vs-tm-thanks-line] {
+    flex: 1 1 0;
+    width: auto !important;
+    min-width: 0;
+  }
+
+  /* ---------- footer ---------- */
+
+  [data-vs-footer-inner] {
+    padding-left: var(--vs-side) !important;
+    padding-right: var(--vs-side) !important;
+  }
+
+  [data-vs-footer-legal] {
+    left: var(--vs-side) !important;
+    right: var(--vs-side) !important;
+  }
+
+  [data-vs-footer-name] {
+    font-size: clamp(34px, calc(18px + 2.1vw), 48px) !important;
+    line-height: 1.2 !important;
+  }
+
+  /* the collage keeps its shape. The copy's side padding shrinks faster
+     than the photo, so the boy on the left would reach the links: the
+     collage starts just under them instead of tucking 32px up */
+  [data-vs-footer-photo] {
+    margin-top: clamp(12px, 1.5vw, 20px) !important;
+  }
+
+  [data-vs-footer-photo] > img {
+    height: auto !important;
+    aspect-ratio: 1439 / 484;
+  }
+}
+
+/* ---------- below 960: one column ---------- */
+
+@media (max-width: 959.98px) {
+  [data-vs-split] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: clamp(28px, 5vw, 40px);
+  }
+
+  [data-vs-split-gutter] {
+    display: none;
+  }
+
+  [data-vs-grid3] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* the triangle pokes 92px (at full size) above the board */
+  [data-vs-go-fit] {
+    align-self: center;
+    margin-top: min(92px, 13.59%);
+  }
+
+  /* "Board & Visual" was mirrored against the middle; stacked, it reads
+     left to right like "Mechanics" */
+  [data-vs-dd-col="right"] {
+    align-items: flex-start !important;
+  }
+
+  [data-vs-dd-col="right"] p {
+    text-align: left !important;
+  }
+
+  [data-vs-dd-col="right"] [data-vs-dd-row] {
+    flex-direction: row !important;
+  }
+
+  /* each stage stacks: milestone, then its two photos side by side */
+  [data-vs-iter-grid] {
+    grid-auto-flow: row !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: none !important;
+    row-gap: 24px !important;
+    border-top: 0 !important;
+  }
+
+  [data-vs-iter-milestone] {
+    border-top: 2px dashed #b0b0b0;
+  }
+
+  [data-vs-iter-milestone]:not(:first-child) {
+    margin-top: 32px;
+  }
+
+  [data-vs-iter-photos] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px !important;
+  }
+
+  [data-vs-iter-top],
+  [data-vs-iter-bottom] {
+    aspect-ratio: 3 / 2 !important;
+  }
+
+  [data-vs-elements] {
+    row-gap: 48px !important;
+  }
+
+  [data-vs-elements] > * {
+    width: 100%;
+    max-width: 480px;
+    justify-self: center;
+  }
+
+  /* the finished game: copy, board, then the pill */
+  [data-vs-fb] {
+    --vs-fb-left: var(--vs-pad);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "text"
+      "photo"
+      "cta";
+  }
+
+  [data-vs-fb-photo] {
+    justify-self: center;
+    max-width: 640px;
+    margin-top: clamp(24px, 5vw, 40px);
+  }
+
+  [data-vs-fb-cta] {
+    margin-top: clamp(16px, 4vw, 32px);
+  }
+}
+
+/* ---------- below 768: footer stacks ---------- */
+
+@media (max-width: 767.98px) {
+  [data-vs-footer-row] {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 28px;
+  }
+
+  [data-vs-footer-next] {
+    margin-bottom: 0 !important;
+  }
+
+  [data-vs-footer-links] {
+    flex-wrap: wrap;
+    column-gap: 28px !important;
+  }
+
+  /* the copyright moves above the collage (in ink, no dark band), so the
+     photo still closes the page */
+  [data-vs-footer-photo] {
+    display: flex;
+    flex-direction: column-reverse;
+    margin-top: 32px !important;
+  }
+
+  [data-vs-footer-photo] > [aria-hidden] {
+    display: none;
+  }
+
+  [data-vs-footer-legal] {
+    position: static !important;
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 2px;
+    padding: 0 var(--vs-side) 24px;
+    color: #2e2117 !important;
+  }
+}
+
+/* ---------- below 600: phones ---------- */
+
+@media (max-width: 599.98px) {
+  /* the top-right triangle at 60%, so its sliver doesn't crowd the title */
+  [data-vs-hero-poly] {
+    transform: scale(0.6);
+    transform-origin: 100% 0;
+  }
+
+  /* the three stats as a short list (wrapped, a "·" started a line) */
+  [data-vs-go-stats] {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 6px !important;
+  }
+
+  [data-vs-go-dot] {
+    display: none;
+  }
+
+  [data-vs-about-grid] {
+    grid-template-columns: 84px minmax(0, 1fr) !important;
+    column-gap: 18px !important;
+  }
+
+  [data-vs-about-badge] {
+    border-radius: 24px !important;
+  }
+
+  [data-vs-about-badge-text] {
+    white-space: normal !important;
+  }
+
+  [data-vs-iter-photos] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-vs-iter-top] {
+    aspect-ratio: 364.67 / 221 !important;
+  }
+
+  [data-vs-iter-bottom] {
+    aspect-ratio: 364.67 / 256 !important;
+  }
+
+  /* team: two rows of three; 48px between rows leaves room for the next
+     row's heads, which stand above their cards */
+  [data-vs-tm-photos] {
+    flex-wrap: wrap;
+    column-gap: 12px;
+    row-gap: 48px;
+    max-width: 360px;
+  }
+
+  [data-vs-tm-member] {
+    width: min(107.35px, calc((100% - 24px) / 3)) !important;
+  }
+
+  [data-vs-tm-member]:nth-child(4) {
+    margin-left: 0;
+  }
+
+  /* no room for the rules: the line alone, centred */
+  [data-vs-tm-thanks] {
+    justify-content: center;
+  }
+
+  [data-vs-tm-thanks-dot],
+  [data-vs-tm-thanks-line] {
+    display: none;
+  }
+
+  [data-vs-tm-thanks-text] {
+    width: auto !important;
+    margin-left: 0 !important;
+    white-space: normal !important;
+    text-align: center;
+  }
+}

@@ -6,12 +6,12 @@ const frauncesOptical = { fontVariationSettings: '"SOFT" 0, "WONK" 1' } as const
 function HeaderBlock() {
   return (
     <div className="flex flex-col gap-[10px]">
-      <p className="font-lato text-[12px] font-bold uppercase tracking-[1.2px] text-[#b85536]">
+      <p data-vs-small className="font-lato text-[12px] font-bold uppercase tracking-[1.2px] text-[#b85536]">
         What we chose, and why?
       </p>
-      <p className="font-bricolage text-[26px] font-semibold text-[#0a0a0a]" style={bricolageOptical}>
+      <h2 className="font-bricolage text-[26px] font-semibold text-[#0a0a0a]" style={bricolageOptical}>
         Design Decisions
-      </p>
+      </h2>
     </div>
   );
 }
@@ -60,7 +60,7 @@ const MECHANICS: Point[] = [
 function PointColumn({ title, points, align }: { title: string; points: Point[]; align: "left" | "right" }) {
   const isRight = align === "right";
   return (
-    <div className={`flex flex-col ${isRight ? "items-end" : "items-start"}`}>
+    <div data-vs-dd-col={align} className={`flex flex-col ${isRight ? "items-end" : "items-start"}`}>
       <p
         className={`font-lato text-[13px] font-bold uppercase tracking-[0.78px] text-[#b85536] ${isRight ? "text-right" : ""}`}
       >
@@ -70,6 +70,7 @@ function PointColumn({ title, points, align }: { title: string; points: Point[];
         {points.map((point, i) => (
           <div
             key={point.number}
+            data-vs-dd-row
             className={`flex items-start gap-[16px] py-[28px] ${i > 0 ? "border-t border-[rgba(37,29,24,0.1)]" : ""} ${isRight ? "flex-row-reverse" : ""}`}
           >
             <p
@@ -92,13 +93,13 @@ function PointColumn({ title, points, align }: { title: string; points: Point[];
 
 export function DesignDecisions() {
   return (
-    <section className="bg-[#f3f0eb] py-[90px]">
-      <SplitRow className="pb-[70px]" left={<HeaderBlock />} right={<WhyBoardGame />} />
+    <section id="decisions" data-vs-py="90" className="bg-[#f3f0eb] py-[90px]">
+      <SplitRow data-vs-dd-head className="pb-[70px]" left={<HeaderBlock />} right={<WhyBoardGame />} />
       <SplitRow
         left={<PointColumn title="Board & Visual" points={BOARD_VISUAL} align="right" />}
         right={<PointColumn title="Mechanics" points={MECHANICS} align="left" />}
       />
-      <div className="mx-auto mt-[50px] max-w-[1440px] px-[149px]">
+      <div data-vs-wrap className="mx-auto mt-[50px] max-w-[1440px] px-[149px]">
         <div className="h-px w-full bg-[rgba(37,29,24,0.1)]" />
       </div>
     </section>

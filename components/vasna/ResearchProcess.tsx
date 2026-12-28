@@ -7,6 +7,7 @@ export function ResearchProcess() {
   return (
     <section className="bg-[#f3f0eb]">
       <SplitRow
+        data-vs-py="80"
         className="py-[80px]"
         left={
           <div className="flex flex-col gap-[8px]">

@@ -2,8 +2,8 @@ const bricolageOptical = { fontVariationSettings: '"opsz" 14, "wdth" 100' } as c
 
 function InterviewCard({ photo, alt, quote, tag }: { photo: string; alt: string; quote: string; tag: string }) {
   return (
-    <div className="h-[336px] w-[340px] shrink-0 overflow-hidden rounded-[18px] bg-white shadow-[0px_8px_24px_0px_rgba(26,18,10,0.12)]">
-      <div className="h-[179px] w-full overflow-hidden">
+    <div data-vs-card className="h-[336px] w-[340px] shrink-0 overflow-hidden rounded-[18px] bg-white shadow-[0px_8px_24px_0px_rgba(26,18,10,0.12)]">
+      <div data-vs-interview-photo className="h-[179px] w-full overflow-hidden">
         <img src={photo} alt={alt} className="h-full w-full object-cover" />
       </div>
       <div className="flex flex-col gap-[16px] px-[22px] py-[24px]">
@@ -12,6 +12,7 @@ function InterviewCard({ photo, alt, quote, tag }: { photo: string; alt: string;
           <p className="font-lato text-[16px] italic leading-[1.4] text-[#2e2117]">{quote}</p>
         </div>
         <p
+          data-vs-small
           className="pl-[36px] font-bricolage text-[11px] font-semibold uppercase tracking-[0.66px] text-[#b85536]"
           style={bricolageOptical}
         >
@@ -24,7 +25,7 @@ function InterviewCard({ photo, alt, quote, tag }: { photo: string; alt: string;
 
 export function Interviews() {
   return (
-    <section className="bg-[#f3f0eb] px-[149px] py-[90px]">
+    <section id="interviews" data-vs-wrap data-vs-py="90" className="bg-[#f3f0eb] px-[149px] py-[90px]">
       <div className="mx-auto flex max-w-[1142px] flex-col items-center gap-[8px] text-center">
         <p
           className="font-lato text-[14px] font-bold uppercase tracking-[1.12px] text-[#b85536]"
@@ -32,12 +33,12 @@ export function Interviews() {
         >
           On - Field Interviews
         </p>
-        <p className="font-bricolage text-[26px] font-medium text-[#2e2117]" style={bricolageOptical}>
+        <h2 className="font-bricolage text-[26px] font-medium text-[#2e2117]" style={bricolageOptical}>
           In their own words
-        </p>
+        </h2>
       </div>
 
-      <div className="mx-auto mt-[90px] flex max-w-[1142px] justify-center gap-[59px]">
+      <div data-vs-cards data-vs-mt="90" className="mx-auto mt-[90px] flex max-w-[1142px] justify-center gap-[59px]">
         <InterviewCard
           photo="/images/vasna/interview-1.png"
           alt="Two women shopping and chatting at Vasna Market"

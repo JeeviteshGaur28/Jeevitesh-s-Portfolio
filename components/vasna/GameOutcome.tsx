@@ -16,6 +16,7 @@ function TextBlock() {
           The creative outcome
         </p>
         <h2
+          data-vs-go-title
           className="font-fraunces text-[64px] font-black leading-[1.04] text-[#2e2117]"
           style={frauncesOptical}
         >
@@ -33,11 +34,12 @@ function TextBlock() {
         and the hindrances that affect the market flow.
       </p>
 
-      <div className="flex flex-wrap items-center gap-[10px]">
+      <div data-vs-go-stats className="flex flex-wrap items-center gap-[10px]">
         {STATS.map((stat, i) => (
           <div key={stat} className="flex items-center gap-[10px]">
-            {i > 0 && <span className="text-[#b85536]">·</span>}
+            {i > 0 && <span data-vs-go-dot className="text-[#b85536]">·</span>}
             <p
+              data-vs-small
               className="whitespace-nowrap font-bricolage text-[12px] font-medium uppercase tracking-[0.48px] text-[#b85536]"
               style={bricolageOptical}
             >
@@ -56,20 +58,29 @@ function TextBlock() {
 // top -92px relative to the board box), so most of it pokes out above
 // the board into the empty cream space, only its bottom corner tucking
 // behind the board's own top-right corner.
+// Below 1440 the 677 x 707 box is a board that scales as one picture to its
+// column (data-vs-fit / data-vs-board, --vs-bw and --vs-ar on the box).
 function BoardPhoto() {
   return (
-    <div className="relative h-[707px] w-[677px]">
-      <img
-        src="/images/vasna/outcome-polygon.svg"
-        alt=""
-        className="absolute -rotate-[12.34deg]"
-        style={{ left: 225, top: -92, width: 407 }}
-      />
-      <img
-        src="/images/vasna/board-photo.png"
-        alt="The finished Hop & Shop board game, laid out with its triangular board and character cards"
-        className="absolute left-1/2 top-1/2 w-[642px] -translate-x-1/2 -translate-y-1/2 -rotate-3 drop-shadow-[0px_20px_40px_rgba(26,18,10,0.3)]"
-      />
+    <div
+      data-vs-fit
+      data-vs-go-fit
+      className="relative h-[707px] w-[677px]"
+      style={{ "--vs-bw": "677px", "--vs-ar": "677 / 707" } as React.CSSProperties}
+    >
+      <div data-vs-board className="absolute inset-0 h-[707px] w-[677px]">
+        <img
+          src="/images/vasna/outcome-polygon.svg"
+          alt=""
+          className="absolute -rotate-[12.34deg]"
+          style={{ left: 225, top: -92, width: 407 }}
+        />
+        <img
+          src="/images/vasna/board-photo.png"
+          alt="The finished Hop & Shop board game, laid out with its triangular board and character cards"
+          className="absolute left-1/2 top-1/2 w-[642px] -translate-x-1/2 -translate-y-1/2 -rotate-3 drop-shadow-[0px_20px_40px_rgba(26,18,10,0.3)]"
+        />
+      </div>
     </div>
   );
 }
@@ -82,12 +93,13 @@ function BoardPhoto() {
 export function GameOutcome() {
   return (
     <section
+      id="outcome"
       style={{
         background:
           "linear-gradient(to bottom, #f3f0eb 0px, #f6eedd 140px, #f6eedd calc(100% - 140px), #f3f0eb 100%)",
       }}
     >
-      <SplitRow className="items-center py-[110px]" left={<TextBlock />} right={<BoardPhoto />} />
+      <SplitRow data-vs-py="110" className="items-center py-[110px]" left={<TextBlock />} right={<BoardPhoto />} />
     </section>
   );
 }

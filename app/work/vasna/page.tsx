@@ -18,8 +18,11 @@ import { UserTesting } from "@/components/vasna/UserTesting";
 import { ElementsOfGame } from "@/components/vasna/ElementsOfGame";
 import { FinalBoard } from "@/components/vasna/FinalBoard";
 import { TeamMembers } from "@/components/vasna/TeamMembers";
-import { FooterImages } from "@/components/vasna/FooterImages";
-import { ContactArea } from "@/components/vasna/ContactArea";
+import { Footer } from "@/components/vasna/Footer";
+import { SectionDial } from "@/components/vasna/SectionDial";
+// below-1440 layer (phones, tablets, laptops), keyed on data-vs-* hooks so
+// the 1440 canvas classes stay untouched, like Kuldhara's
+import "./vasna-responsive.css";
 
 export const metadata: Metadata = {
   title: "Hop & Shop in Vasna — Case Study",
@@ -37,8 +40,11 @@ export default function VasnaCaseStudy() {
       <FixedBack pageBg="#193C3C" />
       <CaseStudyNav />
 
+      {/* ScaleStage only acts from 1440 up (it scales the canvas to wider
+          screens); below that vasna-responsive.css lets <main> follow the
+          screen width. */}
       <ScaleStage>
-        <main className="mx-auto w-[1440px]">
+        <main data-vs-main className="mx-auto w-[1440px]">
           <Hero />
           <AboutProject />
           <ResearchQuestion />
@@ -56,10 +62,12 @@ export default function VasnaCaseStudy() {
           <ElementsOfGame />
           <FinalBoard />
           <TeamMembers />
-          <FooterImages />
-          <ContactArea />
+          <Footer />
         </main>
       </ScaleStage>
+
+      {/* the section dial (fixed, so outside ScaleStage too) */}
+      <SectionDial />
     </>
   );
 }

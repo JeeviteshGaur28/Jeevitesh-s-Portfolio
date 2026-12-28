@@ -41,8 +41,8 @@ function FindingCard({ number, quote, evidence }: Finding) {
 
 export function ResearchFindings() {
   return (
-    <section className="bg-[#1d3c3c] py-[90px]">
-      <div className="mx-auto max-w-[1440px] px-[149px]">
+    <section id="findings" data-vs-dark data-vs-py="90" className="bg-[#1d3c3c] py-[90px]">
+      <div data-vs-wrap className="mx-auto max-w-[1440px] px-[149px]">
         <div className="flex flex-col gap-[8px]">
           <p
             className="font-bricolage text-[16px] font-semibold uppercase tracking-[2px] text-[#b89158]"
@@ -50,12 +50,12 @@ export function ResearchFindings() {
           >
             Insights
           </p>
-          <p className="font-bricolage text-[32px] font-medium leading-[1.1] text-[#f3f0eb]" style={bricolageOptical}>
+          <h2 className="font-bricolage text-[32px] font-medium leading-[1.1] text-[#f3f0eb]" style={bricolageOptical}>
             Research Findings
-          </p>
+          </h2>
         </div>
 
-        <div className="mt-[70px] grid grid-cols-3 gap-[16px]">
+        <div data-vs-grid3 data-vs-mt="70" className="mt-[70px] grid grid-cols-3 gap-[16px]">
           {FINDINGS.map((finding) => (
             <FindingCard key={finding.number} {...finding} />
           ))}

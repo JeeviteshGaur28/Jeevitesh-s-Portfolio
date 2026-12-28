@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 const bricolageOptical = { fontVariationSettings: '"opsz" 14, "wdth" 100' } as const;
 const frauncesOptical = { fontVariationSettings: '"SOFT" 0, "WONK" 1' } as const;
 
@@ -50,7 +52,7 @@ function TickMark() {
 
 function Milestone({ number, label }: { number: string; label: string }) {
   return (
-    <div className="relative flex flex-col items-start gap-[8px] pt-[46px]">
+    <div data-vs-iter-milestone className="relative flex flex-col items-start gap-[8px] pt-[46px]">
       <TickMark />
       <p className="font-lato text-[36px] font-extrabold italic tracking-[0.432px] text-[#c76647]">{number}</p>
       <p className="font-fraunces text-[20px] font-semibold text-[#251d18]" style={frauncesOptical}>
@@ -62,15 +64,15 @@ function Milestone({ number, label }: { number: string; label: string }) {
 
 function StagePhotos({ topPhoto, bottomPhoto, topRotated }: Stage) {
   return (
-    <div className="flex flex-col gap-[16px]">
-      <div className="h-[221px] w-full overflow-hidden rounded-[8px]">
+    <div data-vs-iter-photos className="flex flex-col gap-[16px]">
+      <div data-vs-iter-top className="h-[221px] w-full overflow-hidden rounded-[8px]">
         <img
           src={topPhoto}
           alt=""
           className={`h-full w-full object-cover ${topRotated ? "rotate-90 scale-[1.65]" : ""}`}
         />
       </div>
-      <div className="h-[256px] w-full overflow-hidden rounded-[8px] bg-white">
+      <div data-vs-iter-bottom className="h-[256px] w-full overflow-hidden rounded-[8px] bg-white">
         <img src={bottomPhoto} alt="" className="h-full w-full object-cover" />
       </div>
     </div>
@@ -79,29 +81,31 @@ function StagePhotos({ topPhoto, bottomPhoto, topRotated }: Stage) {
 
 export function Iterations() {
   return (
-    <section className="bg-[#f3f0eb] py-[90px]">
-      <div className="mx-auto max-w-[1440px] px-[149px]">
+    <section id="iterations" data-vs-py="90" className="bg-[#f3f0eb] py-[90px]">
+      <div data-vs-wrap className="mx-auto max-w-[1440px] px-[149px]">
         <div className="flex flex-col items-start gap-[10px]">
-          <p className="font-lato text-[12px] font-bold uppercase tracking-[2px] text-[#c76647]">
+          <p data-vs-small className="font-lato text-[12px] font-bold uppercase tracking-[2px] text-[#c76647]">
             From paper to playtest
           </p>
-          <p className="font-bricolage text-[26px] font-semibold text-[#0a0a0a]" style={bricolageOptical}>
+          <h2 className="font-bricolage text-[26px] font-semibold text-[#0a0a0a]" style={bricolageOptical}>
             Iterations
-          </p>
+          </h2>
         </div>
 
-        <div className="relative mt-[70px]">
-          <div className="border-t-2 border-dashed border-[#b0b0b0]" />
-          <div className="grid grid-cols-3 gap-[24px]">
-            {STAGES.map((stage) => (
-              <Milestone key={stage.number} number={stage.number} label={stage.label} />
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-[40px] grid grid-cols-3 gap-[24px]">
+        {/* One grid, filled column by column (milestone above its photos), so
+            below 960 each stage stacks as milestone -> photos. At 1440 it is
+            the same picture as before: the dashed line on top, the milestones
+            in row one and the photos 40px under them in row two. */}
+        <div
+          data-vs-iter-grid
+          data-vs-mt="70"
+          className="relative mt-[70px] grid grid-flow-col grid-cols-3 grid-rows-[auto_auto] gap-x-[24px] gap-y-[40px] border-t-2 border-dashed border-[#b0b0b0]"
+        >
           {STAGES.map((stage) => (
-            <StagePhotos key={stage.number} {...stage} />
+            <Fragment key={stage.number}>
+              <Milestone number={stage.number} label={stage.label} />
+              <StagePhotos {...stage} />
+            </Fragment>
           ))}
         </div>
       </div>
